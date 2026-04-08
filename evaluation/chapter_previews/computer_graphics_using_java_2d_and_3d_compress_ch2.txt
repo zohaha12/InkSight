@@ -1,0 +1,1386 @@
+BOOK:    computer_graphics_using_java_2d_and_3d_compress
+CHAPTER: 2 — 2D Graphics: Basics
+PAGES:   47-84
+=================================================================
+
+--- Page 47 ---
+[Page 31]
+Chapter 2. 2D Graphics: Basics
+(This item omitted from WebBook edition)
+Objectives
+To understand the architecture and operations of a 2D graphics system.
+To understand 2D coordinate systems and equations of graphs.
+To be able to identify the various coordinate spaces in a rendering pipeline.
+To understand Java 2D program structure and the Graphics2D  object.
+To graph equations with Java programs.
+To use basic 2D geometric primitives.
+To construct custom shapes using the GeneralPath  class.
+To construct geometric shapes through constructive area geometry.
+[Page 32]
+2.1. Introduction
+This chapter introduces basic concepts of 2D computer graphics systems and the Java 2D package. A 2D
+graphics system models the virtual world with a two-dimensional space. Compared to 3D graphics, 2D graphics
+is simpler in both modeling and rendering. 2D objects are easier to create and manipulate. The 2D rendering
+usually does not involve any complicated projections such as those in 3D graphics. Even though a 2D model
+cannot completely capture the full nature of a 3D space, 2D computer graphics is widely applied because of its
+simplicity and efficiency. It is an essential ingredient of modern GUI-based programs.
+The key concepts related to 2D graphics include the rendering pipeline, the object space, the world space, the
+device space, coordinate systems, graphics primitives, geometric transformations, colors, clipping, composition
+rules, and other topics. Java 2D provides comprehensive support for 2D graphics. This chapter covers the basic
+structures of Java 2D programs and the geometric-object models. Additional topics for 2D graphics and Java 2D
+programming will be discussed in the next two chapters.
+
+--- Page 48 ---
+[Page 32 (continued)]
+2.2. 2D Rendering Process
+In 2D graphics, the virtual world space and the viewing space are both two dimensional. The rendering involves
+composing various objects through some relatively straightforward transformations. Often the 2D world space is
+not even needed in order to explicitly model the relationships among the graphics objects. However, to achieve
+the clarity of system structures and to keep the analogy with 3D graphics, the notion of a virtual world space
+will be retained.
+Conceptually, a graphics object can be defined in its own object space  and then placed in the 2D world space  by
+an object transformation. A 2D rendering takes a snapshot of the world and produces an image representing a
+particular view in a device space.
+Figure 2.1  shows a typical procedure for 2D graphics rendering.
+Figure 2.1. A 2D graphics object is processed in a pipeline of transformation and viewing.
+The essential components of a 2D graphics system include the 2D object model to be rendered, the geometric
+transformations applied to the objects, and the rendering engine that creates a particular view of the virtual
+world on a display device. The basic steps for rendering graphics in a simple 2D graphics program can be
+outlined as follows:
+Construct the 2D objects.1.
+Apply transformations to the objects.2.
+Apply color and other rendering properties.3.
+Render the scene on a graphics device.4.
+The graphics objects in the model are two dimensional. Besides geometric objects constructed from basic
+primitives such as lines, polygons, and ellipses, the model may also include objects such as texts and images.
+The transformations involved in 2D graphics are usually affine transforms. The object transformations change
+the shapes and locations of the visual objects to which the transforms are applied. The viewing transformations
+do not change the virtual world model, but they change the views of the entire scene on the world space. For
+example, in a virtual model with a circle and a triangle, a translation applied to the circle as an object
+transformation will move only the circle without changing the triangle. A translation as a viewing transformation,
+on the other hand, will move the entire view.
+[Page 33]
+In addition to the geometry, many other attributes will affect the rendering of a scene. Colors, transparency,
+textures, and line styles are examples of such attributes. A 2D graphics system will render a scene based on
+the geometry information, transformation, and a graphics context involving other attributes.
+
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 49 ---
+[Page 33 (continued)]
+2.3. 2D Geometry and Coordinate Systems
+The fundamental components of a graphics model are geometric objects. In order to represent geometry
+precisely and efficiently in computers, coordinate systems  are employed. The most commonly used 2D
+coordinate system employs rectangular (Cartesian) coordinates, as illustrated in Figure 2.2 .
+Figure 2.2. The 2D coordinate system with the x-axis and y-axis.
+Two perpendicular axes are placed in the plane. Each axis is labeled with the set of real numbers. The horizontal
+axis is customarily called the x-axis and the vertical axis the y-axis. The intersection of the axes is identified with
+the number 0 on both axes and is called the origin. Each point on the plane is associated with a pair of real
+numbers ( x, y) known as the x-coordinate and the y-coordinate. The coordinates measure the horizontal and
+vertical position of the point relative to the axes.
+A 2D geometric object is a set of points in the plane. The number of points in the set that constitutes the
+geometric object is usually infinite. To effectively represent such an object, an equation is used to define the
+relation that the x- and y-coordinates of a point in the object must satisfy.
+For example, a line (see Figure 2.3 ) can be represented by a polynomial equation of degree 1 (a linear
+equation):
+Figure 2.3. A line can be represented by a linear equation.
+
+--- Page 50 ---
+[Page 34]
+A circle  centered at the origin with radius R is represented by the equation:
+x2 + y2 = R2
+More generally, an ellipse  centered at ( x0, y0) has the standard equation:
+Another common type of equation to represent a curve is the parametric equation . Instead of an equation
+relating x and y, a third variable, t, is introduced. Both x and y are expressed as functions of t.
+x
+=
+f(t)
+y
+=
+g(t)
+An advantage of parametric equations is that they provide explicit functional forms for evaluating the
+coordinates. The ellipse shown in Figure 2.4  can also be expressed using the parametric equation:
+x
+=
+x0 + a cos t
+y
+=
+y0 + b sin t
+Figure 2.4. An ellipse can be represented by a quadratic equation.
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 51 ---
+The collection of all points or coordinates is also known as a space . Three types of spaces are typically involved
+in a graphics system: object space , world space , and device space . Each space is usually characterized by its
+own coordinate system. Geometric objects in one space can be mapped to another by transformations.
+An object coordinate system, also known as local or modeling coordinate system , is associated with the
+definition of a particular graphics object or primitive. In constructing such an object, it is usually convenient to
+choose a coordinate system that is natural to the object without concerning its final destination and appearance
+in the world space. For example, when we define a circle primitive, we may choose to have the origin of the
+coordinate system at the center of the circle and simply define a unit circle (a circle of radius 1). The circle can
+later be placed anywhere in the world space through a transformation called translation . Its radius can be
+changed to any value by scaling. It can even be transformed to an ellipse by using a nonuniform scaling.
+The world coordinate system,  or user coordinate system , defines a common reference space for all the objects
+in a graphics model. It represents the virtual world shared by the modeling and rendering subsystems.
+Geometric objects are placed into this space through object transforms. The rendering system takes a snapshot
+of the space and produces a rendered image on an output device.
+[Page 35]
+The device coordinate system  represents the display space of an output device such as a screen or a printer.
+Figure 2.5  shows a typical example of such a coordinate system. The origin is located at the upper left corner,
+and the positive direction of the y-axis is pointing downward. The coordinate values are usually integers only.
+This choice is obviously different from the usual mathematical representation, but it is more natural for most
+computer display devices.
+Figure 2.5. Java 2D's coordinate system originates from origin (0, 0) with the x-axis increasing
+rightward and the y-axis increasing downward.
+
+--- Page 52 ---
+By default, Java 2D's world coordinates coincide with the device coordinates. With the available transformation
+facilities in a graphics system, it is easy to define a different world space that may be more appropriate for a
+particular application.
+
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 53 ---
+[Page 35 (continued)]
+2.4. The Graphics2D  Class
+In Java 2D, the rendering engine is accessed through the class Graphics2D . In early versions of Java, graphics
+drawings are obtained through the class java.awt.Graphics . The Graphics  class contains basic methods for
+rendering graphics primitives and controlling the rendering modes. Java 2D uses the more extensive
+Graphics2D  class for its graphics rendering. Graphics2D  extends the Graphics  class to maintain compatibility
+with the early AWT rendering in GUI components.
+Graphics  and Graphics2D  classes are abstract, because their implementations will necessarily be platform
+dependent. Consequently, you cannot directly instantiate the Graphics2D  class. There are two ways to retrieve
+a Graphics2D  object. It can be obtained as the parameter in the paintComponent  method or by calling the
+getGraphics  method. The standard approach to draw graphics in a JComponent  object is to override the
+paintComponent  method:
+void
+paintComponent(Graphics g)
+The parameter g is declared to be Graphics , but it is also a Graphics2D  object. It can be cast to a Graphics2D
+object. The paintComponent  method is called automatically by Java Virtual Machine whenever the display needs
+to be redrawn, such as when the window is restored after it is minimized. Therefore the drawing made in the
+method will appear to be persistent.
+Java does not explicitly provide a "retained-mode" modeling facility for 2D graphics. The custom code in the
+paintComponent  method may be regarded implicitly as a model for the graphics system.
+Another way to obtain a reference to a Graphics2D  object is to call the method getGraphics  in the class
+Component .
+Graphics getGraphics()
+[Page 36]
+Again the Graphics  object returned from the method can be cast to a Graphics2D , and it can be used to
+perform graphics rendering. However, usually the drawings obtained this way will not be persistent.
+In AWT, the Graphics  class provides the methods to control all aspects of rendering. It contains methods to set
+colors and fonts, to translate the coordinates, to set XOR mode, and to draw primitives such as lines and ovals
+directly. Some of the methods in Graphics  are listed below.
+void
+setColor(Color c)
+void
+setFont(Font f)
+void
+setXORMode(Color c)
+void
+setPaintMode()
+void
+translate(
+int
+x,
+int
+y)
+void
+drawLine(
+int
+x1,
+int
+y1,
+int
+x2,
+int
+y2)
+void
+drawRect(
+int
+x1,
+int
+y1,
+int
+width,
+int
+height)
+void
+drawOval(
+int
+x1,
+int
+y1,
+int
+width,
+int
+height)
+void
+drawArc(
+int
+x1,
+int
+y1,
+int
+width,
+
+int
+height,
+int
+start,
+int
+arc)
+void
+drawRoundRect(
+int
+x1,
+int
+y1,
+
+int
+width,
+int
+height,
+int
+arcW,
+int
+arcH)
+void
+drawPolygon(
+int
+[] xPoints,
+int
+[] yPoints,
+int
+nPoints)
+void
+fillRect(
+int
+x1,
+int
+y1,
+int
+width,
+int
+height)
+
+--- Page 54 ---
+void
+fillOval(
+int
+x1,
+int
+y1,
+int
+width,
+int
+height)
+void
+fillArc(
+int
+x1,
+int
+y1,
+int
+width,
+
+int
+height,
+int
+start,
+int
+arc)
+void
+fillRoundRect(
+int
+x1,
+int
+y1,
+int
+width,
+
+int
+height,
+int
+arcW,
+int
+arcH)
+void
+fillPolygon(
+int
+[] xPoints,
+int
+[] yPoints,
+int
+nPoints)
+void
+drawString(String str,
+int
+x,
+int
+y)
+There is no clear separation between the modeler and the renderer in AWT. For example, a single method
+drawOval  is responsible for both defining (modeling) an ellipse and drawing (rendering) the ellipse.
+Java 2D, on the other hand, is required to handle much more sophisticated graphics objects. Therefore, instead
+of bundling all rendering functions into a single class, the modeling and transformation features are
+implemented with additional classes separated from the Graphics2D  class. Graphics2D  provides some generic
+methods such as draw(Shape)  and fill(Shape)  to render separately defined objects. The objects to be drawn
+are implemented as Shape  objects. Similarly, the transformations can be constructed with the AffineTransform
+class. Graphics2D  provides the method setTransform(AffineTransform)  to set the current transformation to
+the separately defined transformation object. A partial list of Graphics2D  methods is given below.
+void
+draw(Shape s)
+void
+fill(Shape s)
+void
+setTransform(AffineTransform Tx)
+void
+transform(AffineTransform Tx)
+void
+setPaint(Paint p)
+void
+setStroke(Stroke s)
+void
+clip(Shape s)
+void
+setComposite(Composite c)
+void
+addRenderingHints(Map hints)
+The separation of modeling and rendering is more apparent in Graphics2D . For example, to draw an ellipse you
+will create an instance of Ellipse2D  (which implements the Shape  interface) and call the draw method to render
+it.
+[Page 37]
+A typical Java 2D graphics program uses the JPanel  class as the drawing canvas. By overriding the
+paintComponent  method, custom painting is achieved. The associated Graphics2D  object can be configured for
+proper settings such as colors, paints, strokes, and transformations. A graphical object is constructed as an
+instance of a class implementing the Shape  interface. It can be rendered through the Graphics2D  object.
+Listing 2.1  shows a simple Java 2D program. It illustrates the basic structure of a Java 2D program and the use
+of the Graphics2D class. The program displays a transformed circle and a text string with a blue color, as shown
+in Figure 2.6 .
+Listing 2.1. Hello2D.java
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 55 ---
+1 package chapter2;
+3 import java.awt.*;
+4 import java.awt.event.*;
+5 import javax.swing.*;
+6 import java.awt.geom.*;
+8 public class Hello2D extends JApplet {
+9   public static void main(String s[]) {
+10     JFrame frame = new JFrame();
+11     frame.setTitle("Hello 2D");
+12     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+13     JApplet applet = new Hello2D();
+14     applet.init();
+15     frame.getContentPane().add(applet);
+16     frame.pack();
+17     frame.setVisible(true);
+18   }
+20   public void init() {
+21     JPanel panel = new Hello2DPanel();
+22     getContentPane().add(panel);
+23   }
+24 }
+26 class Hello2DPanel extends JPanel {
+27   public Hello2DPanel() {
+28     setPreferredSize(new Dimension(640, 480));
+29   }
+31   public void paintComponent(Graphics g) {
+32     super.paintComponent(g);
+33     Graphics2D g2 = (Graphics2D)g;
+34     g2.setColor(Color.blue);
+35     Ellipse2D e = new Ellipse2D.Double(-100, -50, 200, 100);
+36     AffineTransform tr = new AffineTransform();
+37     tr.rotate(Math.PI / 6.0);
+38     Shape shape = tr.createTransformedShape(e);
+39     g2.translate(300,200);
+40     g2.scale(2,2);
+41     g2.draw(shape);
+42     g2.drawString("Hello 2D", 0, 0);
+43   }
+44 }
+
+[Page 38]
+Figure 2.6. A simple Java 2D application draws a rotated ellipse and a text string.
+
+--- Page 56 ---
+The program is written to run as both an applet and an application. The Hello2D  class extends JApplet . A main
+method is also included that creates a JFrame  window and adds an instance of Hello2D  to the window. The
+applet contains an instance of the Hello2DPanel . The Hello2DPanel  class extends the JPanel  class and
+overrides the paintComponent  method to draw the graphics display.
+The main graphics functions are carried out inside the paintComponent  method (line 31). The paintComponent
+method of the superclass is invoked first to handle the necessary cleanup operations. The Graphics  object g is
+cast into a Graphics2D  object g2 to use the Java 2D features (line 33). The parameter g is declared as
+Graphics , but it is actually a Graphics2D  object in all versions of Java that include Java 2D. The drawing color is
+then set to blue by calling the method setColor()  in the Graphics  object. More sophisticated drawing
+attributes that exist in the Graphics2D  class will be introduced later in this chapter.
+An ellipse is created using the Ellipse2D.Double  class (line 35). A rotation of p/6 is constructed as an
+AffineTransfrom  object. The rotation is an object transformation applied only to the ellipse. The transformed
+shape is obtained by calling the createTransformedShape  method of the AffineTransform  object.
+The viewing transformation consists of a translation by (300, 200) and a scaling of factor 2. The transformation
+is achieved by directly calling the methods translate  and scale  in the Graphics2D  object.
+Using the draw method the rotated ellipse is drawn to the screen (line 41). A string "Hello 2D" is drawn with the
+method drawString  in the Graphics2D  object.
+
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 57 ---
+[Page 38 (continued)]
+2.5. Graphing Equations
+Mathematical equations are important in modeling graphics objects. Conversely, graphical plots offer a useful
+tool for studying mathematical functions and equations. Plotting an equation is a simple graphics application.
+A simple way to graph an equation is to generate a sequence of coordinates satisfying the equation and then
+plot the points. For a function of the form y = f(x), it is straightforward to choose a set of x-coordinates and
+calculate the corresponding y-coordinates. An equation of the implicit form F(x,y) = 0 is more difficult to
+calculate, because, given a value of the x- (or y- ) coordinate, it would in general require solving an equation to
+find the other coordinate. Certain equations can be expressed in the parametric form that is convenient for
+calculations.
+[Page 39]
+A sample run of the program is shown in Figure 2.7 .
+Figure 2.7. A spirograph plot using a parametric equation.
+Listing 2.2  plots a spirograph based on a parametric equation. Consider a circle rolling on another circle. The
+curve formed by a pen attached to the rolling circle is called an epicycloid  or spirograph . Using the angle of
+rolling as the parameter, a parametric equation can be derived:
+
+--- Page 58 ---
+x
+=
+(r1 + r2) cos t - p cos(( r1 + r2)t/r2)
+y
+=
+(r1 + r2) sin t - p sin(( r1 + r2)t/r2)
+The radii of the fixed circle and the rolling circle are denoted by r1 and r2. The offset of the pen position
+relative to the center of the rolling circle is p. A variety of curves can be generated by changing the values of
+r1, r2, and p.
+Listing 2.2. Spirograph.java
+(This item is displayed on pages 39 - 40 in the print version)
+1 package chapter2;
+3 import java.awt.*;
+4 import java.awt.event.*;
+5 import javax.swing.*;
+6 import java.awt.geom.*;
+8 public class Spirograph extends JApplet {
+9   public static void main(String s[]) {
+10     JFrame frame = new JFrame();
+11     frame.setTitle("Spirograph");
+12     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+13     JApplet applet = new Spirograph();
+14     applet.init();
+15     frame.getContentPane().add(applet);
+16     frame.pack();
+17     frame.setVisible(true);
+18   }
+[Page 40]
+20   public void init() {
+21     JPanel panel = new SpiroPanel();
+22     getContentPane().add(panel);
+23   }
+24 }
+26 class SpiroPanel extends JPanel{
+27   int nPoints = 1000;
+28   double r1 = 60;
+29   double r2 = 50;
+30   double p = 70;
+32   public SpiroPanel() {
+33     setPreferredSize(new Dimension(400, 400));
+34     setBackground(Color.white);
+35   }
+37   public void paintComponent(Graphics g) {
+38     super.paintComponent(g);
+39     Graphics2D g2 = (Graphics2D)g;
+40     g2.translate(200,200);
+41     int x1 = (int)(r1 + r2 - p);
+42     int y1 = 0;
+43     int x2;
+44     int y2;
+45     for (int i = 0; i < nPoints; i++) {
+46       double t = i * Math.PI / 90;
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 59 ---
+47       x2 = (int)((r1+r2)*Math.cos(t)-p*Math.cos((r1+r2)*t/r2));
+48       y2 = (int)((r1+r2)*Math.sin(t)-p*Math.sin((r1+r2)*t/r2));
+49       g2.drawLine(x1, y1, x2, y2);
+50       x1 = x2;
+51       y1 = y2;
+52     }
+53   }
+54 }
+
+The SpiroPanel  class is defined as a subclass of JPanel . The plotting is performed inside the paintComponent
+method (line 37). The variable nPoints  defines the number of points to evaluate. The variables for the
+parametric equation are set to the values:
+r1 = 60
+r2 = 50
+p
+
+= 70
+The parameter t is initialized to 0 and incremented by p/90 for each point. The x- and y-coordinates are
+calculated based on the parametric equation. A line segment is drawn between two adjacent points.
+
+--- Page 60 ---
+[Page 40 (continued)]
+2.6. Geometric Models
+2D graphics objects that constitute a virtual world model may include geometric shapes, text objects, and
+images. More detailed discussions on fonts, texts, and images will be presented later in Chapters 3  and 4. This
+section will focus on the geometric objects.
+2.6.1. Shapes
+In Java 2D, a geometric object can be rendered by Graphics2D  if it implements the Shape  interface.
+Graphics2D  contains draw(Shape s)  and fill(Shape s)  methods that draws the outline of the shape or fills
+the interior of the shape. Java 2D provides facilities to construct basic shapes and to combine them to form
+more complex shapes. The Shape  class hierarchy is shown in Figure 2.8 .
+[Page 41]
+Figure 2.8. Java 2D defines various shapes.
+The classes Line2D , QuadCurve2D , CubicCurve2D , Rectangle2D , RoundRectangle2D , Arc2D , and Ellipse2D  are
+abstract classes. Each has two concrete inner subclasses  named X.Double  and X.Float  that represent the
+coordinates using double  or float  data types, respectively. For example, Line2D.Double  and Line2D.Float
+are subclasses of Line2D  and they are also inner classes of Line2D . The two inner subclasses both represent
+lines, but they differ in their data types for coordinate representation. To create a Line2D  object with double
+data type, you may use the following constructor:
+Line2D line =
+new
+Line2D.Double(x1, y1, x2, y2);
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 61 ---
+QuadCurve2D  represents a quadratic curve , which is mathematically defined as a quadratic polynomial and
+specified by three control points. The first and last control points are the endpoints of the curve. The middle
+control point usually is not on the curve but instead defines the trend of the quadratic curve, as shown in Figure
+2.9. A QuadCurve2D  object may be created using a constructor as shown below. The coordinates of the three
+control points are specified with the six parameters.
+QuadCurve2D quad =
+new
+QuadCurve2D.Double(x1, y1, x2, y2, x3, y3);
+Figure 2.9. A quadratic curve is specified by three control points.
+[Page 42]
+CubicCurve2D  represents a cubic Bzier curve , which is defined as a cubic polynomial and specified by four
+control points. As in the quadratic curves, the first and last control points are the endpoints of the curve. The
+middle two control points define the shape of the curve but are not necessarily on the curve, as shown in Figure
+2.10. An example of constructing a CubicCurve2D  object is given below.
+CubicCurve2D cubic =
+new
+CubicCurve2D.Float(x1,y1,x2,y2,x3,y3,x4,y4);
+Figure 2.10. A cubic Bzier curve is specified by four control points.
+The Rectangle2D  class defines rectangles  with horizontal and vertical sides. The Rectangle  class defined in JDK
+1.1 has been integrated into Java 2D. Rectangle  is now a subclass of Rectangle2D . Rectangle  uses integer
+coordinates. Rectangle2D.Double  and Rectangle2D.Float , the other subclasses of Rectangle2D , use double
+and float , respectively, to represent coordinates. The following code fragment creates three Rectangle2D
+objects with different data type. The upper left corner of the rectangles is (20, 30) and the dimension is (100,
+80).
+
+--- Page 62 ---
+Rectangle2D ri =
+new
+Rectangle(20,30,100,80);
+Rectangle2D rd =
+new
+Rectangle2D.Double(20.0,30.0,100.0,80.0);
+Rectangle2D rf =
+new
+Rectangle2D.Float(20f,30f,100f,80f);
+RoundRectangle2D  defines rectangles with round corners . The constructor for a RoundRectangle2D  object may
+contain two more parameters that specify the width and height of the arch. For example, the arch in the
+following round rectangle has dimension 5 by 5:
+RoundRectangle2D rrect =
+new
+RoundRectangle2D.Double(20,30,100,80,5,5);
+Ellipse2D  represents a full ellipse . The parametric equation of the ellipse centered at the origin can be written
+as
+x
+=
+a cos θ
+y
+=
+b sin θ
+The parameter θ varies from 0 to 2p or 0 to 360 degrees. The location and size of an Ellipse2D  object are
+specified using its bounding rectangle. An Ellipse2D  object with float  data type can be created with the
+following constructor. The upper left corner of the bounding rectangle is (20, 30) and the dimension is (100,
+80).
+Ellipse2D ellipse =
+new
+Ellipse2D.Float(20f, 30f, 100f, 80f);
+[Page 43]
+Arc2D  defines an elliptic arc. The underlying ellipse is defined in the same way as Ellipse2D  and can be
+represented with the same parametric equation. The portion of the arc is specified by a range on the parameter
+θ. Arc2D  defines three ways to close an arc: OPEN, CHORD , and PIE. For example, the following code constructs
+an arc with the parameter ranging from θ = 30 degrees to θ = 75 degrees, and the arc is closed with a pie
+shape.
+Arc2D arc =
+new
+Arc2D.Float(20f, 30f, 100f, 80f, 30f, 45f, Arc2D.PIE);
+Note
+The angle θ is specified in degrees instead of radians. The parameter θ in general
+does not correspond to the radial angle of a given point. For example, when θ = 45
+degrees, the line from the center to the point on the ellipse corresponds to the
+diagonal of the bounding rectangle, as shown in Figure 2.11 . Clearly the angle of
+the line is not 45 degrees, unless the ellipse is a circle.
+Figure 2.11. The geometric angle of the radial line for a point on the ellipse is not necessarily equal
+to the parameter value.
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 63 ---
+The classes Rectangle2D , RoundRectangle2D , Ellipse2D , and Arc2D  provide only for the construction of
+objects that have their bounding rectangles parallel to the x- and y- axes. However, this is not a severe
+limitation, because the general "rotated" versions of these objects can be obtained easily with proper
+transformations. A detailed discussion of transformations will be given in the next chapter.
+The Polygon  class, similar to the Rectangle  class, comes from the old AWT, and it supports only integer
+coordinates. To construct a Polygon  object you may use the following constructor:
+Polygon(
+int
+[] xcoords,
+int
+[] ycoords,
+int
+npoints);
+The two integer arrays define the vertices of the polygon. The first point and last point are joined to form a
+closed path.
+2.6.2. Example
+Listing 2.3  is an interactive drawing program. It allows a user to draw various geometric shapes in Java 2D,
+including rectangles, round rectangles, ellipses, arcs, lines, quadratic curves, cubic curves, and polygons ( Figure
+2.12). A menu is used to select drawing shapes, and the user draws a particular shape on the screen by
+dragging the mouse. The drawings are persistentthat is, they will not disappear when the window is repainted.
+[Page 44]
+Listing 2.3. DrawShapes.java
+(This item is displayed on pages 44 - 48 in the print version)
+1 package chapter2;
+3 import java.awt.*;
+4 import java.awt.geom.*;
+5 import java.awt.event.*;
+6 import java.util.*;
+7 import javax.swing.*;
+9 public class DrawShapes extends JApplet implements ActionListener {
+10   public static void main(String s[]) {
+11     JFrame frame = new JFrame();
+12     frame.setTitle("Drawing Geometric Shapes");
+13     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+14     JApplet applet = new DrawShapes();
+15     applet.init();
+16     frame.getContentPane().add(applet);
+17     frame.pack();
+
+--- Page 64 ---
+18     frame.setVisible(true);
+19   }
+21   JavaDraw2DPanel panel = null;
+23   public void init() {
+24     JMenuBar mb = new JMenuBar();
+25     setJMenuBar(mb);
+26     JMenu menu = new JMenu("Objects");
+27     mb.add(menu);
+28     JMenuItem mi = new JMenuItem("Rectangle");
+29     mi.addActionListener(this);
+30     menu.add(mi);
+31     mi = new JMenuItem("RoundRectangle");
+32     mi.addActionListener(this);
+33     menu.add(mi);
+34     mi = new JMenuItem("Ellipse");
+35     mi.addActionListener(this);
+36     menu.add(mi);
+37     mi = new JMenuItem("Arc");
+38     mi.addActionListener(this);
+39     menu.add(mi);
+40     mi = new JMenuItem("Line");
+41     mi.addActionListener(this);
+42     menu.add(mi);
+43     mi = new JMenuItem("QuadCurve");
+44     mi.addActionListener(this);
+45     menu.add(mi);
+46     mi = new JMenuItem("CubicCurve");
+47     mi.addActionListener(this);
+48     menu.add(mi);
+49     mi = new JMenuItem("Polygon");
+50     mi.addActionListener(this);
+51     menu.add(mi);
+52     panel = new JavaDraw2DPanel();
+53     getContentPane().add(panel);
+54   }
+56   public void actionPerformed(ActionEvent ev) {
+57     String command = ev.getActionCommand();
+58     if ("Rectangle".equals(command)) {
+59       panel.shapeType = panel.RECTANGLE;
+[Page 45]
+60     } else if ("RoundRectangle".equals(command)) {
+61       panel.shapeType = panel.ROUNDRECTANGLE2D;
+62     } else if ("Ellipse".equals(command)) {
+63       panel.shapeType = panel.ELLIPSE2D;
+64     } else if ("Arc".equals(command)) {
+65       panel.shapeType = panel.ARC2D;
+66     } else if ("Line".equals(command)) {
+67       panel.shapeType = panel.LINE2D;
+68     } else if ("QuadCurve".equals(command)) {
+69       panel.shapeType = panel.QUADCURVE2D;
+70     } else if ("CubicCurve".equals(command)) {
+71       panel.shapeType = panel.CUBICCURVE2D;
+72     } else if ("Polygon".equals(command)) {
+73       panel.shapeType = panel.POLYGON;
+74     }
+75   }
+76 }
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 65 ---
+78 class JavaDraw2DPanel extends JPanel
+79   implements MouseListener, MouseMotionListener {
+80   private Vector shapes = new Vector();
+81   static final int RECTANGLE = 0;
+82   static final int ROUNDRECTANGLE2D = 1;
+83   static final int ELLIPSE2D = 2;
+84   static final int ARC2D = 3;
+85   static final int LINE2D = 4;
+86   static final int QUADCURVE2D = 5;
+87   static final int CUBICCURVE2D = 6;
+88   static final int POLYGON = 7;
+89   static final int GENERAL = 8;
+90   static final int AREA = 9;
+92   int shapeType = RECTANGLE;
+93   // vector of input points
+94   Vector points = new Vector();
+95   int pointIndex = 0;
+96   Shape partialShape = null;
+97   Point p = null;
+99   public JavaDraw2DPanel() {
+100     super();
+101     setBackground(Color.white);
+102     setPreferredSize(new Dimension(640, 480));
+103     addMouseListener(this);
+104     addMouseMotionListener(this);
+105   }
+107   public void paintComponent(Graphics g) {
+108     super.paintComponent(g);
+109     Graphics2D g2 = (Graphics2D)g;
+110     for (int i = 0; i < shapes.size(); i++) {
+111       Shape s = (Shape)shapes.get(i);
+112       g2.draw(s);
+113     }
+114   }
+115   public void mouseClicked(MouseEvent ev) {
+116   }
+118   public void mouseEntered(MouseEvent ev) {
+119   }
+[Page 46]
+121   public void mouseExited(MouseEvent ev) {
+122   }
+124   public void mousePressed(MouseEvent ev) {
+125     points.add(ev.getPoint());
+126     pointIndex++;
+127     p = null;
+128   }
+130   public void mouseReleased(MouseEvent ev) {
+131     Graphics g = getGraphics();
+132     Point p1 = (Point)(points.get(pointIndex-1));
+133     p = ev.getPoint();
+134     Shape s = null;
+135     switch (shapeType) {
+
+--- Page 66 ---
+136       case RECTANGLE:
+137         s = new Rectangle(p1.x, p1.y, p.x-p1.x, p.y-p1.y);
+138         break;
+139       case ROUNDRECTANGLE2D:
+140         s = new RoundRectangle2D.Float(p1.x, p1.y,
+141         p.x-p1.x, p.y-p1.y, 10, 10);
+142         break;
+143       case ELLIPSE2D:
+144         s = new Ellipse2D.Float(p1.x, p1.y, p.x-p1.x, p.y-p1.y);
+145         break;
+146       case ARC2D:
+147         s = new Arc2D.Float(p1.x, p1.y, p.x-p1.x,
+148         p.y-p1.y, 30, 120, Arc2D.OPEN);
+149         break;
+150       case LINE2D:
+151         s = new Line2D.Float(p1.x, p1.y, p.x, p.y);
+152         break;
+153       case QUADCURVE2D:
+154         if (pointIndex > 1) {
+155           Point p2 = (Point)points.get(0);
+156           s = new QuadCurve2D.Float(p2.x, p2.y, p1.x, p1.y, p.x, p.y);
+157         }
+158         break;
+159       case CUBICCURVE2D:
+160         if (pointIndex > 2) {
+161           Point p2 = (Point)points.get(pointIndex-2);
+162           Point p3 = (Point)points.get(pointIndex-3);
+163           s = new CubicCurve2D.Float(p3.x, p3.y, p2.x, p2.y,
+164           p1.x, p1.y, p.x, p.y);
+165         }
+166         break;
+167       case POLYGON:
+168         if (ev.isShiftDown()) {
+169           s = new Polygon();
+170           for (int i = 0; i < pointIndex; i++)
+171             ((Polygon)s).addPoint(((Point)points.get(i)).x,
+172             ((Point)points.get(i)).y);
+173             ((Polygon)s).addPoint(p.x, p.y);
+174         }
+176     }
+177     if (s != null) {
+178       shapes.add(s);
+179       points.clear();
+180       pointIndex = 0;
+[Page 47]
+181       p = null;
+182       repaint();
+183     }
+184   }
+186   public void mouseMoved(MouseEvent ev) {
+187   }
+189   public void mouseDragged(MouseEvent ev) {
+190     Graphics2D g = (Graphics2D)getGraphics();
+191     g.setXORMode(Color.white);
+192     Point p1 = (Point)points.get(pointIndex-1);
+193     switch (shapeType) {
+194       case RECTANGLE:
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 67 ---
+195         if (p != null) g.drawRect(p1.x, p1.y, p.x-p1.x, p.y-p1.y);
+196         p = ev.getPoint();
+197         g.drawRect(p1.x, p1.y, p.x-p1.x, p.y-p1.y);
+198         break;
+199       case ROUNDRECTANGLE2D:
+200         if (p != null) g.drawRoundRect(p1.x, p1.y,
+201         p.x-p1.x, p.y-p1.y,10,10);
+202         p = ev.getPoint();
+203         g.drawRoundRect(p1.x, p1.y, p.x-p1.x, p.y-p1.y,10,10);
+204         break;
+205       case ELLIPSE2D:
+206         if (p != null) g.drawOval(p1.x, p1.y, p.x-p1.x, p.y-p1.y);
+207         p = ev.getPoint();
+208         g.drawOval(p1.x, p1.y, p.x-p1.x, p.y-p1.y);
+209         break;
+210       case ARC2D:
+211         if (p != null) g.drawArc(p1.x, p1.y, p.x-p1.x, p.y-p1.y, 30, 120);
+212         p = ev.getPoint();
+213         g.drawArc(p1.x, p1.y, p.x-p1.x, p.y-p1.y, 30, 120);
+214         break;
+215       case LINE2D:
+216       case POLYGON:
+217         if (p != null) g.drawLine(p1.x, p1.y, p.x, p.y);
+218         p = ev.getPoint();
+219         g.drawLine(p1.x, p1.y, p.x, p.y);
+220         break;
+221       case QUADCURVE2D:
+222         if (pointIndex == 1) {
+223           if (p != null) g.drawLine(p1.x, p1.y, p.x, p.y);
+224           p = ev.getPoint();
+225           g.drawLine(p1.x, p1.y, p.x, p.y);
+226         } else {
+227           Point p2 = (Point)points.get(pointIndex-2);
+228           if (p != null) g.draw(partialShape);
+229           p = ev.getPoint();
+230           partialShape = new QuadCurve2D.Float(p2.x, p2.y,
+231           p1.x, p1.y, p.x, p.y);
+232           g.draw(partialShape);
+233         }
+234         break;
+235       case CUBICCURVE2D:
+236         if (pointIndex == 1) {
+237           if (p != null) g.drawLine(p1.x, p1.y, p.x, p.y);
+238           p = ev.getPoint();
+239           g.drawLine(p1.x, p1.y, p.x, p.y);
+240         } else if (pointIndex == 2) {
+[Page 48]
+241           Point p2 = (Point)points.get(pointIndex-2);
+242           if (p != null) g.draw(partialShape);
+243           p = ev.getPoint();
+244           partialShape = new QuadCurve2D.Float(p2.x, p2.y,
+245           p1.x, p1.y, p.x, p.y);
+246           g.draw(partialShape);
+247         } else {
+248           Point p2 = (Point)points.get(pointIndex-2);
+249           Point p3 = (Point)points.get(pointIndex-3);
+250           if (p != null) g.draw(partialShape);
+251           p = ev.getPoint();
+252           partialShape = new CubicCurve2D.Float(p3.x, p3.y,
+253           p2.x, p2.y, p1.x, p1.y, p.x, p.y);
+
+--- Page 68 ---
+254           g.draw(partialShape);
+255         }
+256         break;
+257     }
+258   }
+259 }
+
+Figure 2.12. Drawing basic shapes defined in Java 2D.
+This is a simple drawing program that does not have all the supporting features, such as file I/O, but does have
+the essential functionality of a typical drawing package. It allows users to draw an arbitrary number of basic
+shapes with the mouse operations.
+The DrawShapes  class defines an applet with a menu. The type of shape to be drawn is selected from the menu.
+The JavaDraw2DPanel , a subclass of JPanel , implements the actual drawing logic. The variable panel  holds an
+instance of the JavaDraw2DPanel  (line 52). The menu selection is handled in the DrawShapes  class. The action
+event handler sets the selected shape to the shapeType  variable in panel .
+[Page 49]
+The JavaDraw2DPanel  class contains a vector shapes  that holds all the shapes drawn by the user. When the
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 69 ---
+drawing of a particular figure is completed, it is added to the vector. Because the Vector  class defines a
+dynamic data structure, the number of shapes is virtually unlimited. The paintComponent  method is surprisingly
+simple. It traverses the vector and calls the draw method on each shape regardless of the types of shapes
+(lines 110112). This elegant approach is made possible by the powerful polymorphism support of Java and the
+Graphics2D  class.
+The JavaDraw2DPanel  class handles the mouse events to implement the drawing functions. The details of
+drawing a shape depend on the type of the shape. Rectangles, rounded rectangles, ellipses, arcs, and lines are
+defined by their bounding rectangles. They are drawn by dragging the mouse from one corner of the bounding
+rectangle to the opposite. Quadratic curves are defined by three control points, and they are drawn by
+dragging the mouse twice to define two line segments. Cubic curves are defined by four control points and are
+constructed with three mouse drags. The polygons may have arbitrary numbers of points and are constructed
+by dragging the mouse repeatedly and terminating with a double click.
+During the construction of a shape, "rubber-banding" is implemented to provide a visual clue. As the user drags
+the mouse, the shape corresponding to the current mouse location is displayed and updated continuously. This
+is done inside the mouse event handlers and through the use of XOR drawing mode. When the mouse button is
+pressed, the current mouse location is saved to the vector points  (line 125). When the mouse is dragged, a
+Graphics2D  object is retrieved (line 190) and its XOR mode is set by calling the setXORMode  method (line 191).
+A temporary shape is drawn based on the shape type and current points. This temporary shape is erased by
+subsequent calls and replaced with new a temporary shape, thus creating a dynamic "rubber-banding" effect.
+In the XOR mode, drawing the same figure a second time will erase the first drawing. When the mouse is
+released (line 130), a new point is created. If enough points are present for the current shape type, a new
+complete shape is constructed and added to the shapes  vector. If the number of points is not enough for the
+shape, a partial shape is defined.
+
+--- Page 70 ---
+[Page 49 (continued)]
+2.7. Constructive Area Geometry
+One way to create more complex shapes is to combine several existing shapes. This is known as constructive
+area geometry. The class Area is designed to perform constructive area geometry. Four operations are
+supported: union, intersection, difference, and symmetric difference. These set-theoretic operations are
+performed on the regions of two areas, resulting in a new area. The union of two sets consists of all points that
+belong to either set. The intersection of two sets consists of points that belong to both sets. The difference of
+two sets consists of points that belong to the first set but not the second set. The symmetric difference of two
+sets consists of the points that belong to exactly one of the two sets. An Area object can be constructed from
+any Shape  object using the following constructor:
+Area(Shape s)
+The four operations can be performed using the following methods of an Area object:
+void
+add(Area a)
+void
+intersect(Area a)
+void
+subtract(Area a)
+void
+exclusiveOr(Area a)
+The results of the operations are placed in the current Area object. The second Area object passed as a
+parameter to the methods will not be altered by the operations.
+Listing 2.4  shows a program demonstrating the effects of four operations of constructive area geometry. Two
+shapes are combined using the four operations to obtain four new shapes ( Figure 2.13 ).
+[Page 50]
+Listing 2.4. AreaGeometry.java
+1 package chapter2;
+3 import java.awt.*;
+4 import java.awt.event.*;
+5 import javax.swing.*;
+6 import java.awt.geom.*;
+8 public class AreaGeometry extends JApplet {
+9   public static void main(String s[]) {
+10     JFrame frame = new JFrame();
+11     frame.setTitle("Constructive Area Geometry");
+12     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+13     JApplet applet = new AreaGeometry();
+14     applet.init();
+15     frame.getContentPane().add(applet);
+16     frame.pack();
+17     frame.setVisible(true);
+18   }
+20   public void init() {
+21     JPanel panel = new AreaPanel();
+22     getContentPane().add(panel);
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 71 ---
+23   }
+24 }
+26 class AreaPanel extends JPanel {
+27   public AreaPanel() {
+28     setPreferredSize(new Dimension(760, 400));
+29   }
+31   public void paintComponent(Graphics g) {
+32     Graphics2D g2 = (Graphics2D)g;
+33     Shape s1 = new Ellipse2D.Double(0, 0, 100, 100);
+34     Shape s2 = new Ellipse2D.Double(60, 0, 100, 100);
+35     Area a1;
+36     Area a2 = new Area(s2);
+37     g2.translate(20, 50);
+38     g2.draw(s1);
+39     g2.draw(s2);
+40     g2.translate(0,200);
+41     a1 = new Area(s1);
+42     a1.add(a2);
+43     g2.fill(a1);
+44     g2.translate(180,0);
+45     a1 = new Area(s1);
+46     a1.intersect(a2);
+47     g2.fill(a1);
+48     g2.translate(180,0);
+49     a1 = new Area(s1);
+50     a1.subtract(a2);
+51     g2.fill(a1);
+52     g2.translate(180,0);
+53     a1 = new Area(s1);
+54     a1.exclusiveOr(a2);
+55     g2.fill(a1);
+56   }
+57 }
+
+[Page 51]
+Figure 2.13. Top row: Two shape objects. Bottom row: The results of four area operations: add,
+intersect , subtract , exclusiveOr .
+
+--- Page 72 ---
+Two overlapping circles s1 and s2 are used as the original shapes, and they are drawn on the top of the screen.
+Area objects a1 and a2 are created from the shapes (lines 35–36). Each of the four operations is applied to a1
+and a2 by calling the methods add, intersect , subtract , and exclusiveOr . The resulting areas are displayed
+as filled shapes in the bottom row (lines 42–55). Because the Area class implements the Shape  interface, the
+Area objects can be passed directly to the fill method of the Graphics2D  object.
+
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 73 ---
+[Page 51 (continued)]
+2.8. General Path
+The Graphics2D  engine internally uses five basic types of curve segments or operations to render the borders
+of any shape. The Shape  interface provides methods to retrieve a PathIterator  that is an interface describing
+the path of the shape border using the five types of segments. PathIterator  defines the five segment
+constants:
+A powerful way to construct custom shapes is to use the GeneralPath  class, which directly supports the path
+construction with the five basic curve segments known to Graphics2D . The following methods in the
+GeneralPath  class perform the segment constructions corresponding to the five segment types:
+void
+moveTo(
+float
+x,
+float
+y);
+void
+lineTo(
+float
+x,
+float
+y);
+void
+quadTo(
+float
+x1,
+float
+y1,
+float
+x2,
+float
+y2);
+void
+curveTo(
+float
+x1,
+float
+y1,
+float
+x2,
+float
+y2,
+float
+x3,
+float
+y3);
+void
+closePath();
+The process of the path construction can be viewed as drawing with a "pen." At any moment, the pen has a
+"current location." The moveTo  method moves the pen to the new location ( x, y) without drawing anything. The
+lineTo  method draws a line from the current location to the point ( x, y), and the pen takes the new point as its
+current location. The quadTo  method draws a quadratic curve from the current location to ( x2, y2) using ( x1,
+y1) as the middle control point. The curveTo  method draws a cubic curve from the current point to ( x3, y3)
+using ( x1, y1) and ( x2, y2) as its two middle control points. The closePath  method draws a line back to the
+point defined by the last moveTo  method.
+[Page 52]
+For example, the following code segment constructs the shape shown in Figure 2.14 .
+GeneralPath path =
+new
+GeneralPath();
+path.moveTo(-2f, 0f);
+path.quadTo(0f, 2f, 2f, 0f);
+path.quadTo(0f, -2f, -2f, 0f);
+path.moveTo(-1f, 0.5f);
+path.lineTo(-1f, -0.5f);
+path.lineTo(1f, 0.5f);
+path.lineTo(1f, -0.5f);
+path.closePath();
+Figure 2.14. A shape defined by a GeneralPath  object.
+
+--- Page 74 ---
+The path defines the boundary or outline of a shape. To completely define the shape, however, we must specify
+what constitutes the interior or the exterior of the shape. This information is needed, for example, in drawing a
+filled figure of the shape. Because multiple regions with complicated relationships may be formed from the path,
+the interior region problem is not always trivial. The winding rules  define the conditions in which a region is
+considered inside the shape. Two winding rules are defined by PathIterator :
+To determine whether a particular region formed by the path is in the interior, draw a line through the region
+and consider the number of crossings with the path from the outside to reach the region. With the even–odd
+rule, the region is in the interior if the number of crossings is odd and exterior if the number is even. Essentially
+the path is considered as the boundary separating the interior from the exterior, and consequently the
+designation of interior and exterior alternates every time the line crosses the path.
+With the nonzero rule , the direction of the path crossing is taken into consideration, and the crossing number
+can be positive or negative. If the line crosses the path from left to right as you view it in the direction of the
+path, the crossing number is increased by 1, otherwise it is decreased by 1. The region is interior if the signed
+crossing number is not zero. The nonzero rule essentially defines the left side of the path, when you move along
+the path, as the interior and the right side as the exterior.
+For example, Figure 2.15  shows a path that consists of two squares. With the even–odd rule, the inner square
+region is considered "outside" because the crossing number is even. With the nonzero rule, if the path is
+oriented as shown, the inner square is considered "inside" because the crossing number is not zero.
+[Page 53]
+Figure 2.15. Even–odd rule and nonzero rule for interior definition.
+Another example is given in Figure 2.16 . With the even–odd rule, both triangles in the region are considered to
+be in the exterior. They are holes in the curved region. With the nonzero rule, however, only one triangle is
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 75 ---
+considered a hole. The triangle on the right is considered to be inside, because the orientation of its path is in
+the same direction as the outer path and the crossing numbers do not cancel out as a line goes through them.
+Figure 2.16. Left: Even–odd rule. Right: Nonzero rule.
+The program in Listing 2.5  shows the construction of shapes using the GeneralPath  and the effects of the
+winding rules. Two shapes are created, and they are displayed in three different styles: path only, even–odd
+rule, and nonzero rule ( Figure 2.17 ).
+Listing 2.5. CustomPath.java
+(This item is displayed on pages 53 - 54 in the print version)
+1 package chapter2;
+3 import java.awt.*;
+4 import java.awt.event.*;
+5 import javax.swing.*;
+6 import java.awt.geom.*;
+8 public class CustomPath extends JApplet {
+9   public static void main(String s[]) {
+10     JFrame frame = new JFrame();
+11     frame.setTitle("GeneralPath and Winding Rules");
+12     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+13     JApplet applet = new CustomPath();
+14     applet.init();
+15     frame.getContentPane().add(applet);
+16     frame.pack();
+17     frame.setVisible(true);
+18   }
+20   public void init() {
+21     JPanel panel = new PathPanel();
+22     getContentPane().add(panel);
+23   }
+24 }
+[Page 54]
+26 class PathPanel extends JPanel {
+27   public PathPanel() {
+28     setPreferredSize(new Dimension(640, 480));
+29   }
+31   public void paintComponent(Graphics g) {
+32     super.paintComponent(g);
+33     Graphics2D g2 = (Graphics2D)g;
+34     GeneralPath path = new GeneralPath(GeneralPath.WIND_EVEN_ODD);
+35     float x0 = 1.0f;
+
+--- Page 76 ---
+36     float y0 = 0.0f;
+37     float x1 = (float)Math.cos(2*Math.PI/5.0);
+38     float y1 = (float)Math.sin(2*Math.PI/5.0);
+39     float x2 = (float)Math.cos(4*Math.PI/5.0);
+40     float y2 = (float)Math.sin(4*Math.PI/5.0);
+41     float x3 = (float)Math.cos(6*Math.PI/5.0);
+42     float y3 = (float)Math.sin(6*Math.PI/5.0);
+43     float x4 = (float)Math.cos(8*Math.PI/5.0);
+44     float y4 = (float)Math.sin(8*Math.PI/5.0);
+45     path.moveTo(x2,y2);
+46     path.lineTo(x0,y0);
+47     path.lineTo(x3,y3);
+48     path.lineTo(x1,y1);
+49     path.lineTo(x4,y4);
+50     path.closePath();
+51     AffineTransform tr = new AffineTransform();
+52     tr.setToScale(100,100);
+53     g2.translate(120,120);
+54     path = (GeneralPath)tr.createTransformedShape(path);
+55     g2.draw(path);
+56     g2.translate(200,0);
+57     g2.fill(path);
+58     path.setWindingRule(GeneralPath.WIND_NON_ZERO);
+59     g2.translate(200,0);
+60     g2.fill(path);
+62     path.reset();
+63     path.moveTo(x0, y0);
+64     path.lineTo(x1, y1);
+65     path.lineTo(x2, y2);
+66     path.lineTo(x3, y3);
+67     path.lineTo(x4, y4);
+68     path.closePath();
+69     path.moveTo(x0, y0);
+70     path.quadTo(x4, y4, x1, y1);
+71     path.quadTo(x2, y2, x3, y3);
+72     path.closePath();
+73     path.moveTo(x4,y4);
+74     path.curveTo(x1,y1,x3,y3,x2,y2);
+75     path.curveTo(x1,y1,x3,y3,x4,y4);
+76     path = (GeneralPath)tr.createTransformedShape(path);
+77     g2.translate(-400,220);
+78     g2.draw(path);
+79     path.setWindingRule(GeneralPath.WIND_EVEN_ODD);
+80     g2.translate(200,0);
+81     g2.fill(path);
+82     path.setWindingRule(GeneralPath.WIND_NON_ZERO);
+83     g2.translate(200,0);
+84     g2.fill(path);
+85   }
+86 }
+
+[Page 55]
+Figure 2.17. General paths and regions formed with the even–odd rule and the nonzero rule.
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 77 ---
+Two shapes are constructed with the GeneralPath  class. The star is formed entirely by line segments. The
+vertices of the star are calculated by dividing a circle into five equally spaced parts (lines 35–44). The method
+reset  clears the path in a GeneralPath  object (line 62). The other shape is a pentagon with several segments
+of lines, quadratic curves, and cubic curves. Three versions of each shape are displayed in three columns. First
+the draw method is called to draw the outline path of the shape (lines 55, 78). Then the winding rule of the
+shape is set to even–odd and the fill method is called to display the shape with filled interior (lines 57, 81).
+Finally the winding rule is changed to nonzero and the shape is displayed with a filled interior again in the third
+column (lines 60, 84). It is clear that the nonzero winding rule will often yield more interior regions than the
+even–odd rule.
+
+--- Page 78 ---
+[Page 55 (continued)]
+Key Classes and Methods
+javax.swing.JComponent.paintComponent(Graphics)  A method usually overridden to perform custom
+painting for the component.
+java.awt.Graphics2D  A class providing an interface to the Java 2D rendering engine.
+java.awt.Graphics2D.draw(Shape)  A method to draw the outlines of a shape.
+java.awt.Graphics2D.fill(Shape)  A method to fill the interiors of a shape.
+java.awt.Shape  An interface for 2D geometric shapes.
+java.awt.geom.GeneralPath  A class to define a general 2D contour using all segment types in the Shape
+interface.
+java.awt.geom.Area  A class for constructive area geometry.
+
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 79 ---
+[Page 56]
+Key Terms
+coordinate system
+A method to associate geometric points with algebraic quantities of ordered tuples of numbers.
+parametric equation
+A set of equations that express coordinate variables as functions of parameters.
+world space
+A common reference coordinate space for a graphics model.
+object space
+A local coordinate space associated with an individual object.
+device space
+A coordinate space used by a specific output device.
+constructive area geometry
+A method to create new geometric shapes by using set operations such as union and intersection on the
+areas of existing shapes.
+winding rule
+A rule to determine the interior regions with given contours.
+
+--- Page 80 ---
+[Page 56 (continued)]
+Chapter Summary
+In this chapter we discuss the basic principles of 2D graphics systems and Java 2D programming. A typical
+2D graphics rendering pipeline involves three different coordinate spaces. In an object space, various
+visual objects are defined in a local coordinate system convenient for object modeling. Through object
+transformations the object spaces are mapped into a world space that is a common reference coordinate
+system for all objects. The graphics scene modeled in the world space is mapped to a device space for
+display. This transformation from the world space to the device space is known as the viewing
+transformation .
+A 2D curve can often be represented as an equation. Parametric equations are convenient for graphics
+applications.
+The geometric model of a visual object is constructed from primitive elements and constructive operations.
+Java 2D provides a rich family of graphics primitives, including line, rectangle, rounded rectangle, ellipse,
+arc, quadratic curve, and cubic curve. The Shape  interface provides a general framework for the
+geometric descriptions.
+Constructive area geometry is a technique to create new shapes based on operations on existing areas.
+Java 2D supports four set-theoretical operations for constructive area geometry.
+Five basic operations are recognized in the Shape  interface to define a path with different segments. The
+GeneralPath  class provides direct access to the five segment types. Two winding rules are available to
+determine the interior of a region.
+
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 81 ---
+[Page 56 (continued)]
+Review Questions
+2.1
+What are the differences between object transformations and viewing transformations?
+2.2
+Plot the following points in a 2D coordinate system:
+(1, 3), (-2,1.5), (0, -2), (0, 0)
+2.3
+Find the coordinates of the vertices of the triangle in Figure 2.18 .
+Figure 2.18. A triangle for Question 2.3.
+(This item is displayed on page 57 in the print version)
+2.4
+Write the Java code to construct an ellipse of width 80 and height 100 centered at (100, 300).
+2.5
+Find the actual angle spanned by the following arc:
+new Arc2D.Float(0, 0, 100, 200, 0, 45);
+[Page 57]
+2.6
+Use the GeneralPath  class to construct a shape of regular octagon.
+2.7
+Determine the interior of the shape in Figure 2.19  using the even–odd rule.
+Figure 2.19. Define shape interior from the path.
+
+--- Page 82 ---
+2.8
+Determine the interior of the shape in Figure 2.19  using the nonzero rule.
+
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 83 ---
+[Page 57 (continued)]
+Programming Exercises
+2.1
+Write a Java program to plot the following parametric equation:
+x
+=
+t2
+y
+=
+t3
+2.2
+Write a Java program to plot the following parametric equation:
+x
+=
+20t cos t
+y
+=
+20t sin t
+t
+8p
+2.3
+Write a Java program to display a square centered at the origin and rotated by 45°.
+2.4
+Write a Java program to draw an 8 x 8 chessboard.
+2.5
+Write a Java program to display the accompanying filled shape ( Figure 2.20 ) using constructive
+area geometry.
+Figure 2.20. A moon shape.
+[Page 58]
+2.6
+Write a program to display the figure shown in the preceding problem using a general path.
+2.7
+Write a Java program to draw a Ying-Yang symbol as shown in Figure 2.21 . (Hint: Use
+constructive area geometry.)
+Figure 2.21. A Ying-Yang symbol.
+
+--- Page 84 ---
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE

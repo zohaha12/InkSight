@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoryGraph – InkSight</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ruby: #3E1F20;
+            --ruby-light: #5a2e2f;
+            --ruby-pale: #f7f0ee;
+            --creme: #D2CDC3;
+            --broome: #3E2B24;
+            --stone: #AA9F95;
+            --stone-light: #e5e0da;
+            --bg: #F4F0EB;
+            --white: #FDFCFB;
+            --text: #2C2424;
+            --text-muted: #7a6e6a;
+            --concept: #1D4ED8;
+            --term: #059669;
+            --person: #DC2626;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Top Bar */
+        .topbar {
+            height: 56px;
+            background: var(--ruby);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+        .topbar-back {
+            color: var(--creme);
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .topbar-logo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--creme);
+        }
+        .topbar-subtitle {
+            font-size: 0.75rem;
+            color: rgba(210,205,195,0.6);
+        }
+        .topbar-right {
+            margin-left: auto;
+            display: flex;
+            gap: 1rem;
+        }
+        .chapter-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--creme);
+        }
+
+        /* Main Layout */
+        .app-body {
+            display: flex;
+            height: calc(100vh - 56px);
+        }
+
+        /* Left Sidebar - Controls & Insights */
+        .sidebar {
+            width: 280px;
+            background: var(--white);
+            border-right: 1px solid var(--stone-light);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .select-group {
+            margin-bottom: 1.5rem;
+        }
+        .select-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--stone);
+            margin-bottom: 0.3rem;
+        }
+        select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--stone-light);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            background: var(--white);
+        }
+        .generate-btn {
+            width: 100%;
+            padding: 0.7rem;
+            background: var(--ruby);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .generate-btn:hover { background: var(--ruby-light); }
+
+        /* Insight Cards */
+        .insight-card {
+            background: var(--ruby-pale);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .insight-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--ruby);
+            margin-bottom: 0.5rem;
+        }
+        .insight-text {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--broome);
+        }
+        .stats-grid {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .stat-card {
+            flex: 1;
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 0.5rem;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--ruby);
+        }
+        .stat-label {
+            font-size: 0.65rem;
+            color: var(--stone);
+        }
+        .concept-pill {
+            display: inline-block;
+            background: var(--bg);
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin: 0.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .concept-pill:hover {
+            background: var(--ruby);
+            color: white;
+        }
+
+        /* Main Graph Area */
+        .graph-area {
+            flex: 1;
+            position: relative;
+            background: var(--white);
+        }
+        #graphCanvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Loading Overlay */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: opacity 0.3s;
+        }
+        .overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--stone-light);
+            border-top-color: var(--ruby);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Right Panel - Node Details */
+        .detail-panel {
+            width: 300px;
+            background: var(--white);
+            border-left: 1px solid var(--stone-light);
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.25s ease;
+            position: relative;
+        }
+        .detail-panel.open {
+            transform: translateX(0);
+        }
+        .detail-header {
+            padding: 1rem;
+            border-bottom: 1px solid var(--stone-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .detail-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--ruby);
+        }
+        .detail-close {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--stone);
+        }
+        .detail-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        .detail-empty {
+            text-align: center;
+            padding: 2rem;
+            color: var(--stone);
+        }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-top: 1px solid var(--stone-light);
+            margin-top: auto;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.7rem;
+        }
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+        }
+        .legend-dot.circle {
+            border-radius: 50%;
+        }
+        .legend-line {
+            width: 20px;
+            height: 2px;
+            background: var(--ruby);
+        }
+        .legend-dashed {
+            width: 20px;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, var(--stone), var(--stone) 3px, transparent 3px, transparent 6px);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 240px; }
+            .detail-panel { width: 280px; }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.css">
+</head>
+<body>
+
+    <div class="topbar">
+        <a id="backBtn" href="reader.html" class="topbar-back">
+            <i class="fas fa-arrow-left"></i> Back to Reader
+        </a>
+        <div class="topbar-logo">InkSight</div>
+        <div class="topbar-subtitle">Concept Map</div>
+        <div class="topbar-right">
+            <div class="chapter-badge" id="chapterBadge">Select a chapter</div>
+        </div>
+    </div>
+
+    <div class="app-body">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="select-group">
+                <div class="select-label">📖 Book</div>
+                <select id="bookSelect" onchange="onBookChange()">
+                    <option>Loading...</option>
+                </select>
+            </div>
+            <div class="select-group">
+                <div class="select-label">📑 Chapter</div>
+                <select id="chapterSelect">
+                    <option>Select book first</option>
+                </select>
+            </div>
+            <button class="generate-btn" id="generateBtn" onclick="generateGraph()">
+                <i class="fas fa-project-diagram"></i> Generate Concept Map
+            </button>
+
+            <div id="insightSection" style="margin-top: 1.5rem; display: none;">
+                <div class="insight-card">
+                    <div class="insight-title"><i class="fas fa-lightbulb"></i> Chapter Insight</div>
+                    <div class="insight-text" id="insightText">-</div>
+                </div>
+            </div>
+
+            <div id="statsSection" style="display: none;">
+                <div class="stats-grid" id="statsGrid"></div>
+            </div>
+
+            <div id="conceptsSection" style="display: none;">
+                <div class="select-label" style="margin-bottom: 0.5rem;">🔑 Main Concepts</div>
+                <div id="conceptList"></div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item"><div class="legend-dot" style="background: #1D4ED8"></div>Core Concept</div>
+                <div class="legend-item"><div class="legend-dot circle" style="background: #059669"></div>Term</div>
+                <div class="legend-item"><div class="legend-line"></div>Explicit Link</div>
+                <div class="legend-item"><div class="legend-dashed"></div>Co-occurs</div>
+            </div>
+        </div>
+
+        <!-- Graph Area -->
+        <div class="graph-area">
+            <div id="graphCanvas"></div>
+            <div class="overlay" id="overlay">
+                <i class="fas fa-sitemap" style="font-size: 3rem; opacity: 0.3; margin-bottom: 1rem;"></i>
+                <p>Select a book and chapter, then click <strong>Generate Concept Map</strong></p>
+                <p style="font-size: 0.8rem; margin-top: 0.5rem; color: var(--stone);">See how key concepts connect</p>
+            </div>
+        </div>
+
+        <!-- Right Detail Panel -->
+        <div class="detail-panel" id="detailPanel">
+            <div class="detail-header">
+                <span class="detail-name" id="detailName">—</span>
+                <button class="detail-close" onclick="closeDetail()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="detail-body" id="detailBody">
+                <div class="detail-empty">
+                    <i class="fas fa-mouse-pointer" style="font-size: 2rem; opacity: 0.3; margin-bottom: 0.5rem; display: block;"></i>
+                    Click any concept to see details
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API = 'http://localhost:8000';
+        let graphData = null;
+        let network = null;
+        let currentBook = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const p = new URLSearchParams(window.location.search);
+            const bookId = p.get('book');
+            const pageNum = parseInt(p.get('page') || '1');
+            await loadBooks(bookId);
+            if (bookId && pageNum) await preselectChapter(bookId, pageNum);
+            if (bookId) document.getElementById('backBtn').href = `reader.html?book=${bookId}&page=${pageNum}`;
+        });
+
+        async function loadBooks(preselectId) {
+            try {
+                const res = await axios.get(`${API}/books`);
+                const books = res.data;
+                const sel = document.getElementById('bookSelect');
+                sel.innerHTML = books.map(b => `<option value="${b.id}" ${b.id === preselectId ? 'selected' : ''}>${b.title}</option>`).join('');
+                await onBookChange();
+            } catch(e) {
+                document.getElementById('bookSelect').innerHTML = '<option>Error loading books</option>';
+            }
+        }
+
+        async function onBookChange() {
+            const bookId = document.getElementById('bookSelect').value;
+            if (!bookId) return;
+            try {
+                const res = await axios.get(`${API}/books/${bookId}`);
+                currentBook = res.data;
+                const chs = currentBook.chapters || [];
+                const chSel = document.getElementById('chapterSelect');
+                chSel.innerHTML = chs.map(c => `<option value="${c.number}">Ch ${c.number}: ${c.title.substring(0, 40)}</option>`).join('');
+            } catch(e) {}
+        }
+
+        async function preselectChapter(bookId, pageNum) {
+            try {
+                const res = await axios.get(`${API}/books/${bookId}`);
+                currentBook = res.data;
+                const chs = currentBook.chapters || [];
+                const match = chs.find(c => c.start_page <= pageNum && c.end_page >= pageNum);
+                if (match) {
+                    document.getElementById('chapterSelect').value = match.number;
+                }
+            } catch(e) {}
+        }
+
+        async function generateGraph() {
+            const bookId = document.getElementById('bookSelect').value;
+            const chNum = document.getElementById('chapterSelect').value;
+            if (!bookId || !chNum) return;
+
+            const btn = document.getElementById('generateBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+
+            const overlay = document.getElementById('overlay');
+            overlay.classList.remove('hidden');
+            overlay.innerHTML = '<div class="spinner"></div><p style="margin-top:1rem">Analyzing chapter concepts...</p>';
+
+            try {
+                const res = await axios.get(`${API}/storygraph/chapter/${bookId}/${chNum}?max_entities=18`);
+                graphData = res.data;
+                
+                if (!graphData.nodes || graphData.nodes.length === 0) {
+                    overlay.innerHTML = '<i class="fas fa-info-circle" style="font-size:2rem;opacity:0.3"></i><p>No concepts found in this chapter</p>';
+                    return;
+                }
+
+                // Update badge
+                const ch = currentBook?.chapters?.find(c => c.number == chNum);
+                if (ch) {
+                    document.getElementById('chapterBadge').innerHTML = `<i class="fas fa-book-open"></i> Ch ${ch.number}: ${ch.title.substring(0, 35)}`;
+                }
+
+                renderInsight(graphData);
+                renderStats(graphData);
+                renderConceptList(graphData);
+                renderGraph(graphData);
+                overlay.classList.add('hidden');
+                
+            } catch(err) {
+                overlay.innerHTML = '<i class="fas fa-exclamation-triangle" style="font-size:2rem;color:#DC2626"></i><p>Error generating map</p><p style="font-size:0.8rem">Make sure backend is running</p>';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-project-diagram"></i> Generate Concept Map';
+            }
+        }
+
+        function renderInsight(data) {
+            const s = data.chapter_summary;
+            if (s && s.insight) {
+                document.getElementById('insightText').innerHTML = s.insight;
+                document.getElementById('insightSection').style.display = 'block';
+            }
+        }
+
+        function renderStats(data) {
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="stat-card"><div class="stat-number">${data.entity_count}</div><div class="stat-label">Concepts</div></div>
+                <div class="stat-card"><div class="stat-number">${data.relationship_count}</div><div class="stat-label">Connections</div></div>
+                <div class="stat-card"><div class="stat-number">${data.pages_analysed || '—'}</div><div class="stat-label">Pages</div></div>
+            `;
+            document.getElementById('statsSection').style.display = 'block';
+        }
+
+        function renderConceptList(data) {
+            const list = document.getElementById('conceptList');
+            if (data.most_connected && data.most_connected.length) {
+                list.innerHTML = data.most_connected.map(c => `
+                    <span class="concept-pill" onclick="focusNode('${c.name.replace(/'/g, "\\'")}')">
+                        ${c.name} <span style="font-size:0.65rem; opacity:0.6">(${c.connections})</span>
+                    </span>
+                `).join('');
+                document.getElementById('conceptsSection').style.display = 'block';
+            }
+        }
+
+        function renderGraph(data) {
+            const container = document.getElementById('graphCanvas');
+            
+            // Prepare nodes 
+            const topNodes = data.nodes
+                .sort((a, b) => (b.degree || 0) - (a.degree || 0))
+                .slice(0, 18);
+            
+            const nodeIds = new Set(topNodes.map(n => n.id));
+            
+            // Filter edges to only connect top nodes
+            const relevantEdges = data.edges.filter(e => nodeIds.has(e.from) && nodeIds.has(e.to));
+            
+            const nodes = topNodes.map(n => ({
+                id: n.id,
+                label: n.label.length > 18 ? n.label.substring(0, 15) + '...' : n.label,
+                group: n.type,
+                value: n.degree || 1,
+                color: n.type === 'CONCEPT' ? '#1D4ED8' : n.type === 'TERM' ? '#059669' : '#DC2626',
+                shape: n.type === 'CONCEPT' ? 'box' : 'dot',
+                font: { color: '#ffffff', size: 12, face: 'Inter' },
+                size: Math.max(25, Math.min(45, 20 + (n.degree || 0) * 2)),
+                borderWidth: 2,
+                borderWidthSelected: 3,
+                shadow: { enabled: true, color: 'rgba(0,0,0,0.1)', size: 5 }
+            }));
+
+            const edges = relevantEdges.map((e, i) => ({
+                id: i,
+                from: e.from,
+                to: e.to,
+                label: e.type !== 'related_to' ? e.type.substring(0, 8) : '',
+                color: e.type === 'related_to' ? '#CBD5E1' : '#3E1F20',
+                width: e.strength === 3 ? 2 : 1,
+                dashes: e.type === 'related_to',
+                arrows: e.type !== 'related_to' ? { to: { enabled: true, scaleFactor: 0.5 } } : undefined,
+                font: { size: 8, color: '#666', strokeWidth: 2, strokeColor: '#fff' },
+                smooth: { enabled: true, type: 'curvedCW', roundness: 0.2 }
+            }));
+
+            // Use force-directed layout that actually creates meaningful clusters
+            const options = {
+                physics: {
+                    enabled: true,
+                    solver: 'forceAtlas2Based',
+                    forceAtlas2Based: {
+                        gravitationalConstant: -80,
+                        centralGravity: 0.01,
+                        springLength: 150,
+                        springConstant: 0.08,
+                        damping: 0.8,
+                        avoidOverlap: 0.3
+                    },
+                    stabilization: { iterations: 300, updateInterval: 25 }
+                },
+                nodes: {
+                    margin: 8,
+                    borderWidth: 2,
+                    shadow: true
+                },
+                edges: {
+                    smooth: { enabled: true, type: 'curvedCW' },
+                    selectionWidth: 2
+                },
+                interaction: {
+                    hover: true,
+                    navigationButtons: false,
+                    zoomView: true,
+                    dragNodes: true,
+                    tooltipDelay: 200
+                },
+                layout: {
+                    improvedLayout: true,
+                    randomSeed: 42
+                }
+            };
+
+            const nodesDS = new vis.DataSet(nodes);
+            const edgesDS = new vis.DataSet(edges);
+            
+            if (network) {
+                network.destroy();
+            }
+            
+            network = new vis.Network(container, { nodes: nodesDS, edges: edgesDS }, options);
+
+            network.on('click', params => {
+                if (params.nodes.length > 0) {
+                    const nodeId = params.nodes[0];
+                    const nodeData = data.nodes.find(n => n.id === nodeId);
+                    if (nodeData) showDetail(nodeData, data);
+                } else {
+                    closeDetail();
+                }
+            });
+
+            network.once('stabilizationIterationsDone', () => {
+                network.fit({ animation: { duration: 500, easingFunction: 'easeInOutQuad' } });
+            });
+        }
+
+        function showDetail(node, fullData) {
+            document.getElementById('detailName').textContent = node.label;
+            
+            // Find connections
+            const connections = fullData.edges.filter(e => e.from === node.id || e.to === node.id);
+            const connectedNodes = connections.map(e => {
+                const otherId = e.from === node.id ? e.to : e.from;
+                const other = fullData.nodes.find(n => n.id === otherId);
+                return {
+                    name: other?.label || otherId,
+                    type: e.type,
+                    direction: e.from === node.id ? '→' : '←',
+                    evidence: e.evidence
+                };
+            }).slice(0, 8);
+
+            document.getElementById('detailBody').innerHTML = `
+                <div style="margin-bottom: 1rem">
+                    <span style="background: ${node.type === 'CONCEPT' ? '#1D4ED8' : node.type === 'TERM' ? '#059669' : '#DC2626'}; 
+                                 color: white; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.7rem">
+                        ${node.type}
+                    </span>
+                    <span style="margin-left: 0.5rem; font-size: 0.7rem; color: var(--stone)">
+                        Mentioned ${node.frequency} times
+                    </span>
+                </div>
+                ${node.context ? `
+                <div style="background: var(--ruby-pale); padding: 0.75rem; border-radius: 8px; margin-bottom: 1rem">
+                    <div style="font-size: 0.65rem; color: var(--ruby); margin-bottom: 0.3rem">📖 From the text</div>
+                    <div style="font-size: 0.8rem; line-height: 1.5; font-style: italic">"${node.context.substring(0, 180)}${node.context.length > 180 ? '...' : ''}"</div>
+                </div>
+                ` : ''}
+                <div style="font-weight: 600; margin-bottom: 0.5rem; font-size: 0.75rem; color: var(--stone)">
+                    <i class="fas fa-link"></i> Related Concepts (${connections.length})
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem">
+                    ${connectedNodes.length ? connectedNodes.map(c => `
+                        <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: var(--bg); border-radius: 6px; cursor: pointer" onclick="focusNode('${c.name.replace(/'/g, "\\'")}')">
+                            <span style="font-size: 1rem">${c.direction}</span>
+                            <span style="flex: 1; font-weight: 500">${c.name}</span>
+                            <span style="font-size: 0.65rem; color: var(--stone)">${c.type.replace('_', ' ')}</span>
+                        </div>
+                    `).join('') : '<div style="color: var(--stone); text-align: center">No direct connections</div>'}
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.7rem; color: var(--stone); text-align: center">
+                    <i class="fas fa-hand-pointer"></i> Click any related concept to explore
+                </div>
+            `;
+            
+            document.getElementById('detailPanel').classList.add('open');
+        }
+
+        function focusNode(name) {
+            if (!network || !graphData) return;
+            const node = graphData.nodes.find(n => n.label.toLowerCase() === name.toLowerCase());
+            if (node) {
+                network.focus(node.id, { scale: 1.3, animation: { duration: 400 } });
+                network.selectNodes([node.id]);
+                showDetail(node, graphData);
+            }
+        }
+
+        function closeDetail() {
+            document.getElementById('detailPanel').classList.remove('open');
+        }
+
+        function fitGraph() {
+            if (network) network.fit({ animation: { duration: 300 } });
+        }
+    </script>
+</body>
+</html>

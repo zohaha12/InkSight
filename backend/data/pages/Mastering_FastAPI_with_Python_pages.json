@@ -1,0 +1,1114 @@
+[
+  {
+    "number": 1,
+    "content": "",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 2,
+    "content": "Mastering F astAPI with Python:\nA Practical Guide to High-Performance APIs &\nMicroservices\nPrepared by A yman Alheraki\nsimplifycpp.org\nF ebruary 2025",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 3,
+    "content": "Contents\nContents 2\nAuthor's Introduction 6\nIntroduction 9\nWhy F astAPI? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9\n1 Getting Started with F astAPI 17\n1.1 Installing F astAPI and Running Y our First Application . . . . . . . . . . . 17\n1.1.1 Installing F astAPI and Uvicorn . . . . . . . . . . . . . . . . . . . . 17\n1.1.2 Running Y our First API and Accessing it in the Browser . . . . . . 18\n1.1.3 Using Swagger UI and ReDoc for API Documentation . . . . . . . 20\n1.1.4 Customizing the Documentation . . . . . . . . . . . . . . . . . . . 21\n1.2 F undamentals of Building APIs . . . . . . . . . . . . . . . . . . . . . . . . 22\n1.2.1 Defining Routes (GET, POST, PUT, DELETE) . . . . . . . . . . . 22\n1.2.2 Dynamic Path Parameters . . . . . . . . . . . . . . . . . . . . . . . 24\n1.2.3 Query Parameters and Path Parameters . . . . . . . . . . . . . . . 25\n2 Data V alidation with Pydantic 28\n2.1 Data Models in F astAPI . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 4,
+    "content": "2.1.1 Using Pydantic to Create Models . . . . . . . . . . . . . . . . . . . 28\n2.1.2 V alidating Data and Handling Errors . . . . . . . . . . . . . . . . . 29\n2.1.3 Default Fields and Required Attributes . . . . . . . . . . . . . . . . 32\n2.2 Handling Requests & Responses . . . . . . . . . . . . . . . . . . . . . . . . 36\n2.2.1 Parsing Incoming JSON Data . . . . . . . . . . . . . . . . . . . . . 36\n2.2.2 Customizing HTTP Responses . . . . . . . . . . . . . . . . . . . . 38\n2.2.3 Using HTTPException for Error Handling . . . . . . . . . . . . . . 40\n3 Improving Performance with Async 44\n3.1 Understanding Async/A wait in F astAPI . . . . . . . . . . . . . . . . . . . 44\n3.1.1 Synchronous vs. Asynchronous Operations . . . . . . . . . . . . . . 44\n3.1.2 Using async def for Better Performance . . . . . . . . . . . . . . . 46\n3.1.3 Practical Example of an Async API . . . . . . . . . . . . . . . . . . 48\n4 W orking with Databases 51\n4.1 Connecting to a Database with SQLAlchemy . . . . . . . . . . . . . . . . . 51\n4.1.1 Setting up SQLite/PostgreSQL with SQLAlchemy . . . . . . . . . 51\n4.1.2 Defining Database Models and T ables . . . . . . . . . . . . . . . . 53\n4.1.3 Creating a CRUD API for Database Operations . . . . . . . . . . . 55\n4.2 Managing Sessions and T ransactions . . . . . . . . . . . . . . . . . . . . . 60\n4.2.1 Creating and Handling Database Sessions . . . . . . . . . . . . . . 60\n4.2.2 Handling T ransactions in SQLAlchemy . . . . . . . . . . . . . . . . 62\n4.2.3 Handling Errors During Database Operations . . . . . . . . . . . . 64\n5 Best Practices for API Design 67\n5.1 Structuring a Scalable F astAPI Project . . . . . . . . . . . . . . . . . . . . 67\n5.1.1 Organizing a Project into Modules . . . . . . . . . . . . . . . . . . 67\n5.1.2 Key Modules and Their Roles . . . . . . . . . . . . . . . . . . . . . 69\n5.1.3 W riting Clean and Maintainable Code . . . . . . . . . . . . . . . . 70",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 5,
+    "content": "5.2 Security in F astAPI . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 75\n6 Building Microservices with F astAPI 84\n6.1 Designing Microservices with F astAPI . . . . . . . . . . . . . . . . . . . . 84\n6.1.1 Principles of Microservices Architecture . . . . . . . . . . . . . . . 84\n6.1.2 Scaling F astAPI Applications . . . . . . . . . . . . . . . . . . . . . 88\n6.2 Inter-Service Communication . . . . . . . . . . . . . . . . . . . . . . . . . 92\n6.2.1 Using Redis and RabbitMQ for Service-to-Service Communication . 92\n6.2.2 W orking with an API Gateway . . . . . . . . . . . . . . . . . . . . 96\n7 Deploying F astAPI in Production 100\n7.1 Running F astAPI with Gunicorn and Uvicorn . . . . . . . . . . . . . . . . 100\n7.1.1 Comparing Uvicorn vs. Gunicorn . . . . . . . . . . . . . . . . . . . 100\n7.1.2 Setting Up a Secure Production Environment . . . . . . . . . . . . 102\n7.2 Deploying F astAPI to Cloud Servers . . . . . . . . . . . . . . . . . . . . . 108\n7.2.1 Using Docker to Containerize the Application . . . . . . . . . . . . 108\n7.2.2 Deploying on A WS (Amazon W eb Services) . . . . . . . . . . . . . 111\n7.2.3 Deploying on GCP (Google Cloud Platform) . . . . . . . . . . . . . 113\nConclusion 116\nFinal Review and F urther Learning Resources . . . . . . . . . . . . . . . . . . . 116\nAppendices 123\nAppendix A: F astAPI Command Line T ools . . . . . . . . . . . . . . . . . . . . 123\nAppendix B: Environment Configuration . . . . . . . . . . . . . . . . . . . . . . 126\nAppendix C: Common F astAPI Errors and Debugging Tips . . . . . . . . . . . 128\nAppendix D: Useful F astAPI Extensions . . . . . . . . . . . . . . . . . . . . . . 131\nAppendix E: F astAPI Example Project . . . . . . . . . . . . . . . . . . . . . . . 133",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 6,
+    "content": "References 134",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 7,
+    "content": "Author's Introduction\nIn the modern world of programming, there is a growing demand for high-performance\nand flexible applications that handle thousands or even millions of requests per second.\nThis is where the importance of tools and frameworks that allow developers to quickly\nand e\ufb00iciently build APIs comes into play , while ensuring high performance and\nscalability . Among these tools, F astAPI stands out as one of the leading and ideal\nsolutions for building APIs using Python .\nF astAPI is a modern framework built on ASGI (Asynchronous Server Gateway\nInterface), which allows you to write high-speed APIs with Python , with full support\nfor async/await . This feature makes F astAPI the best choice for building applications\nthat run on the internet or systems that require fast response times and handle multiple\nrequests simultaneously , such as Microservices or APIs for mobile devices.\nImportance of F astAPI\nF astAPI has become one of the most popular frameworks among Python developers\ndue to its standout features that make building APIs more flexible and e\ufb00icient. Some\nof its key features include:\n1. High Performance : F astAPI relies on Uvicorn and Starlette in its\nbackground, making it faster than many other frameworks like Flask and\nDjango . It also inherently supports async/await , enabling asynchronous\noperations to be more e\ufb00icient.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 8,
+    "content": "2. Ease of Use : F astAPI is simple and flexible to write and read. It allows\ndevelopers to build APIs quickly and precisely , using Pydantic for automatic\ndata validation and response handling.\n3. Automatic API Documentation : F astAPI provides two integrated\ndocumentation interfaces: Swagger UI and ReDoc , making it easy for both\ndevelopers and users to understand and interact with the API right away .\n4. Data V alidation : F astAPI uses Pydantic for validating incoming data,\nreducing errors and improving the overall user experience by ensuring the right\ndata formats are followed.\n5. F ull Async/await Support : This feature enables developers to write\nasynchronous code that can handle multiple requests at once, increasing\nperformance and reducing delays in response.\nThis Book\nThis book aims to provide a quick and practical guide for developers to understand\nhow to use F astAPI for designing APIs with Python , and how to leverage the\nasync/await feature to improve performance and handle many requests simultaneously .\nW e will cover everything from the installation process, building models, and handling\ndata, to how to enhance performance using Async and organizing the project\neffectively .\nThis book offers a blend of theoretical explanation and practical examples to help\nyou understand F astAPI in a hands-on, quick manner, making it an ideal choice for\ndevelopers who wish to build high-performance and e\ufb00icient APIs in a short amount of\ntime.\nWhether you are a beginner or an experienced developer, this guide will provide you\nwith the tools and knowledge needed to become proficient in F astAPI and build",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 9,
+    "content": "flexible, robust applications using Python .\nF or contact, feedback, or suggestions:\nEmail: info@simplifycpp.org\nOr via the author\u2019s profile at:\nhttps://www.linkedin.com/in/aymanalheraki\nI hope this work meets the approval of the readers.\nAyman Alheraki",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 10,
+    "content": "Introduction\nWhy F astAPI?\nIntroduction to F astAPI and Its Importance\nF astAPI is a modern, high-performance web framework for building APIs with Python\n3.7+ based on standard Python type hints. It is designed to be fast, easy to use, and\ne\ufb00icient. The framework is built on top of Starlette for web handling and Pydantic\nfor data validation, making it a powerful choice for developing RESTful APIs and\nmicroservices.\nOne of F astAPI's key strengths is its ability to handle asynchronous programming\nnatively , allowing developers to build scalable applications that can process multiple\nrequests concurrently without blocking execution. This is particularly beneficial for\napplications that require high-performance networking, such as real-time systems, IoT\napplications, and AI-driven services.\nKey F eatures of F astAPI:\n1. High Performance: Comparable to Node.js and Go in speed, thanks to its\nasynchronous capabilities.\n2. Automatic Data V alidation: Uses Pydantic for request validation and",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 11,
+    "content": "serialization.\n3. Built-in Documentation: Provides OpenAPI (Swagger UI) and ReDoc\nautomatically .\n4. Easy to Use and Read: Simple syntax, leveraging Python type hints for better\ncode clarity .\n5. Asynchronous and Synchronous Support: Handles both sync and async\noperations e\ufb00iciently .\n6. Dependency Injection System: Enables modular and testable code by\nmanaging dependencies effectively .\n7. Production-Ready: Designed for modern microservices and cloud-based\narchitectures.\nF astAPI is an excellent choice for developers looking to build robust, scalable, and\nwell-documented APIs with minimal effort. It offers a strong combination of speed,\nreliability , and simplicity , making it a preferred framework for both startups and large-\nscale enterprise applications.\nComparison with Other F rameworks (Flask, Django)\nPython has several popular web frameworks, each with its own strengths and ideal use\ncases. Below is a comparison of F astAPI with Flask and Django, two of the most widely\nused frameworks.\n1. F astAPI vs. Flask",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 12,
+    "content": "F eature F astAPI Flask\nPerformance High (async support) Lower (sync only)\nType Safety Uses Python type hints No built-in type validation\nData V alidation Built-in with Pydantic Requires additional\nlibraries\nDocumentation Auto-generated (Swagger\nUI, ReDoc)Manual setup needed\nAsynchronous\nSupportY es (async /await ) No native async support\nLearning Curve Moderate Easy\nKey Differences:\n\u2022 F astAPI isfaster due to async support, while Flask is synchronous by\ndefault.\n\u2022 F astAPI provides automatic request validation , whereas Flask requires\nadditional validation libraries like Marshmallow.\n\u2022 Flask is simpler for small projects but requires more manual work for API\nvalidation and documentation.\nWhen to Choose Flask:\n\u2022 When building small-scale applications or simple APIs.\n\u2022 When working with a team familiar with Flask and existing Flask\nextensions.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 13,
+    "content": "When to Choose F astAPI:\n\u2022 When performance and scalability are critical.\n\u2022 When building modern APIs with automatic validation and documentation.\n\u2022 When working with async-heavy workloads like real-time applications or\nmachine learning models.\n2. F astAPI vs. Django\nF eature F astAPI Django (Django REST\nF ramework)\nAPI F ocus API-first framework Primarily a full-stack web\nframework\nPerformance High (async support) Lower (sync -based)\nBuilt-in\nF eaturesLightweight, modular Comes with ORM, admin panel,\nauthentication, etc.\nData\nV alidationBuilt-in with Pydantic Uses Django F orms & DRF\nserializers\nDocumentation Auto-generated Requires manual setup\nFlexibility High (microservices -\nfriendly)Best for monolithic applications\nKey Differences:\n\u2022 Django is a full-stack web framework, designed for traditional web\napplications with built-in authentication, ORM, and an admin panel.\nF astAPI is designed specifically for APIs and microservices.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 14,
+    "content": "\u2022 F astAPI is significantly faster because it is built for asynchronous execution,\nwhereas Django (even with Django REST F ramework) primarily operates\nsynchronously .\n\u2022 Django REST F ramework (DRF) is a great choice for developers already\nusing Django, but it requires additional setup for API documentation and\nasync support.\nWhen to Choose Django:\n\u2022 When building full-stack applications with database management and built-\nin authentication.\n\u2022 When working on projects that require an admin panel and complex business\nlogic in a monolithic structure.\nWhen to Choose F astAPI:\n\u2022 When building high-performance microservices and APIs.\n\u2022 When needing asynchronous processing for handling large-scale requests\ne\ufb00iciently .\n\u2022 When prioritizing automatic validation, documentation, and rapid API\ndevelopment.\nF astAPI is an excellent alternative to Flask for API development and outperforms\nDjango when building high-performance, scalable API services.\nSystem Requirements and Best Practices\nBefore using F astAPI, it's important to ensure your development environment meets\nthe necessary requirements and follows best practices to optimize performance and\nmaintainability .",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 15,
+    "content": "1. System Requirements\n\u2022 Python V ersion: F astAPI requires Python 3.7+ , with Python 3.10+\nrecommended for better type hint support.\n\u2022 Dependencies:\n\u2013fastapi : Core framework.\n\u2013uvicorn : ASGI server to run F astAPI applications.\n\u2013pydantic : F or data validation.\n\u2022 Database Support: W orks with SQL (PostgreSQL, MySQL, SQLite)\nand NoSQL (MongoDB) using ORMs like SQLAlchemy , T ortoise-ORM, or\nODMantic.\nT o install F astAPI and its dependencies, use:\npipinstall fastapi uvicorn\n2. Best Practices for Using F astAPI\nCode Organization\n\u2022 Structure your project into modules:\n/app\n/routes\nuser.py\nproduct.py\n/models\nuser.py\nproduct.py",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 16,
+    "content": "/database.py\nmain.py\n\u2022 Separate business logic from API routes for maintainability .\n\u2022 Use dependency injection for better modularity and testing.\nOptimizing Performance\n\u2022 Use async/await for I/O-bound operations (e.g., database queries, external\nAPI calls).\n\u2022 Leverage connection pooling when working with databases to reduce\noverhead.\n\u2022 Enable gzip compression to improve response times.\nSecurity Considerations\n\u2022 Use\nCORS Middleware\nto control cross-origin requests:\nfrom fastapi.middleware.cors importCORSMiddleware\napp.add_middleware(\nCORSMiddleware,\nallow_origins =[\"*\"],\nallow_methods =[\"*\"],\nallow_headers =[\"*\"],\n)",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 17,
+    "content": "\u2022 Implement OAuth2 or JWT authentication for secure API access.\n\u2022 V alidate all incoming data to prevent injection attacks.\nScalability & Deployment\n\u2022 Use\nGunicorn with Uvicorn workers\nfor production environments:\ngunicorn -w4-kuvicorn.workers.UvicornWorker main:app\n\u2022 Deploy with Docker and Kubernetes for containerized applications.\n\u2022 Use API Gateway when deploying F astAPI as part of a microservices\narchitecture.\nConclusion\nF astAPI is a powerful framework for modern API development, offering superior\nperformance, built-in validation, and easy documentation generation. It outperforms\nFlask in speed and built-in features while being more lightweight and flexible than\nDjango for API-specific applications.\nBy following best practices in project structuring, security , and deployment, developers\ncan build scalable, e\ufb00icient, and secure API-driven applications with F astAPI. It is\nan excellent choice for developers looking to leverage Python for high-performance,\nproduction-ready APIs and microservices .",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 18,
+    "content": "Chapter 1\nGetting Started with F astAPI\n1.1 Installing F astAPI and Running Y our First\nApplication\n1.1.1 Installing F astAPI and Uvicorn\nBefore we start building our F astAPI application, we need to set up the environment\nby installing F astAPI and Uvicorn. F astAPI is the web framework that we will use to\nbuild APIs, while Uvicorn is the ASGI server that runs F astAPI applications.\nT o get started, ensure that you have Python 3.7+ installed. Y ou can verify your Python\nversion by running:\npython--version\nIf your Python version is compatible, proceed with installing F astAPI and Uvicorn\nusing pip , Python's package installer. Run the following command in your terminal\nor command prompt:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 19,
+    "content": "pipinstall fastapi uvicorn\nThis will install both F astAPI and Uvicorn. Here's what each package does:\n\u2022 F astAPI : The core framework for building APIs. It allows us to define routes,\nhandle requests, and respond with data.\n\u2022 Uvicorn : A fast ASGI server that runs the F astAPI application. It serves as an\ninterface between the application and the web.\nOnce the installation is complete, you are ready to start building your first F astAPI\napplication.\n1.1.2 Running Y our First API and Accessing it in the Browser\nNow that F astAPI and Uvicorn are installed, let's create a simple F astAPI application.\n1. Create a New Python File\nCreate a new Python file named main.py (or any name you prefer).\n2. W rite Y our First F astAPI Application\nOpen the main.py file in your editor and add the following code:\nfrom fastapi importFastAPI\n# Create an instance of the FastAPI class\napp=FastAPI()\n# Define a route for the root endpoint\n@app.get(\"/\")\ndefread_root ():\nreturn{\"message\" :\"Hello, FastAPI!\" }",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 20,
+    "content": "Here\u2019s a breakdown of the code:\n\u2022 W e start by importing FastAPI from the fastapi package.\n\u2022 W e create an instance of the FastAPI class (app ), which represents our\napplication.\n\u2022 W e define a route using the @app.get(\"/\") decorator. This route listens for\nHTTP GET requests at the root URL ( /).\n\u2022 Theread_root() function is the handler for this route. When the root URL\nis accessed, it returns a dictionary with a message: {\"message\": \"Hello,\nFastAPI!\"} .\n1. Run the Application with Uvicorn\nT o run the application, open a terminal or command prompt and navigate to\nthe directory where main.py is located. Use the following command to run the\nF astAPI application with Uvicorn:\nuvicorn main:app --reload\n\u2022main : Refers to the Python file ( main.py ).\n\u2022app : Refers to the F astAPI instance defined in the file.\n\u2022--reload : This option enables auto-reloading of the server whenever you make\nchanges to the code. This is useful during development.\n1. Access the API in Y our Browser\nOnce the server is running, open your web browser and navigate to the following",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 21,
+    "content": "http://127.0.0.1:8000\nThis will display the response from the read_root() function, which should be:\n{\"message\" :\"Hello, FastAPI!\" }\nAt this point, you have successfully created and run your first F astAPI application.\n1.1.3 Using Swagger UI and ReDoc for API Documentation\nF astAPI provides automatic interactive API documentation out-of-the-box. This\nfeature makes it incredibly easy to test your API endpoints, understand their structure,\nand see what requests and responses they expect.\n1. Swagger UI\nF astAPI integrates Swagger UI automatically , allowing you to interact with\nyour API directly in the browser. T o access Swagger UI, simply navigate to the\nfollowing URL in your browser while the server is running:\nhttp://127.0.0.1:8000/docs\nIn Swagger UI, you will see a visual representation of your API. The /endpoint will\nbe listed, along with the GET method. Y ou can click on the \u201dT ry it out\u201d button, then\nexecute the request directly from the documentation interface. Swagger UI will show\nthe response and allow you to interact with the API without writing any code.\n1. ReDoc\nF astAPI also generates a ReDoc-based documentation interface, which is another\ninteractive and user-friendly way to explore your API. T o access ReDoc, navigate\nto:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 22,
+    "content": "http://127.0.0.1:8000/redoc\nReDoc provides a more detailed view of your API documentation, with an easy-to-\nnavigate sidebar and a cleaner, more structured layout. It\u2019s especially useful for more\ncomplex APIs with many endpoints and detailed descriptions.\n1.1.4 Customizing the Documentation\nF astAPI allows you to customize the documentation. Y ou can provide metadata like a\ntitle, description, and version for your API. F or example:\napp=FastAPI(\ntitle=\"My First FastAPI App\" ,\ndescription =\"This is a simple FastAPI application for learning purposes.\" ,\nversion=\"1.0.0\"\n)\nThis will modify the title and description displayed in both Swagger UI and ReDoc,\nmaking your API documentation more professional and descriptive.\nConclusion\nIn this section, we have walked through the process of installing F astAPI and Uvicorn,\ncreating a basic F astAPI application, and running it in a development environment.\nAdditionally , we explored how F astAPI automatically generates API documentation\nusing Swagger UI and ReDoc, making it easier for developers to test and understand\ntheir APIs.\nWith this knowledge, you now have the foundation to start building more complex APIs\nwith F astAPI, equipped with built-in features that improve the development experience.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 23,
+    "content": "1.2 F undamentals of Building APIs\nIn this section, we will explore the fundamental concepts behind building APIs using\nF astAPI. This includes defining routes to handle different HTTP methods (GET,\nPOST, PUT, DELETE), working with dynamic path parameters, and understanding\nthe difference between query parameters and path parameters.\n1.2.1 Defining Routes (GET, POST, PUT, DELETE)\nF astAPI makes it simple to define API routes using decorators that correspond to\nHTTP methods like GET, POST, PUT, and DELETE. Each method is used for\ndifferent purposes when interacting with the server.\n1. GET Method\nThe GET method is used to retrieve information from the server. It is the most\ncommon method for fetching data. In F astAPI, you define a GET route using the\n@app.get() decorator.\nExample:\n@app.get(\"/items/ {item_id} \")\ndefread_item (item_id: int):\nreturn{\"item_id\" : item_id}\nIn this example, the route /items/{item_id} will accept GET requests and\nrespond with a JSON object containing the item_id passed in the URL. F astAPI\nautomatically converts the item_id from a string to an integer.\n2. POST Method",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 24,
+    "content": "The POST method is used to send data to the server to create new resources. It\nis typically used for submitting form data, creating new records in a database,\nor sending payloads to an API. In F astAPI, you define a POST route using the\n@app.post() decorator.\nExample:\n@app.post(\"/items/\" )\ndefcreate_item (item: Item):\nreturn{\"name\": item.name,\"price\": item.price}\nIn this example, F astAPI expects a JSON body to be sent with the request, which\nis parsed into an Item model (a Pydantic model). The API will create an item\nand return a response containing the name andprice of the item.\n3. PUT Method\nThe PUT method is used to update an existing resource. It replaces the current\nrepresentation of a resource with a new one. In F astAPI, you define a PUT route\nusing the @app.put() decorator.\nExample:\n@app.put(\"/items/ {item_id} \")\ndefupdate_item (item_id: int, item: Item):\nreturn{\"item_id\" : item_id, \"name\": item.name,\"price\": item.price}\nIn this example, the update_item function accepts both a path parameter\n(item_id ) and a request body ( item ). It then returns the updated item details.\n4. DELETE Method",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 25,
+    "content": "The DELETE method is used to delete a resource from the server. In F astAPI,\nyou define a DELETE route using the @app.delete() decorator.\nExample:\n@app.delete(\"/items/ {item_id} \")\ndefdelete_item (item_id: int):\nreturn{\"message\" :f\"Item with id {item_id }has been deleted\" }\nIn this example, the delete_item function accepts the item_id as a path\nparameter and returns a message confirming the deletion of the item.\n1.2.2 Dynamic Path Parameters\nF astAPI allows you to define dynamic path parameters, which are placeholders in\nthe URL that can be filled in with specific values when the request is made. Path\nparameters are used to capture information from the URL itself.\nT o define a dynamic path parameter, you use curly braces {} in the URL path. These\nparameters are then passed to your function as arguments.\nExample:\n@app.get(\"/items/ {item_id} \")\ndefread_item (item_id: int):\nreturn{\"item_id\" : item_id}\nIn the above example, the path parameter item_id will be captured from the URL.\nF or instance, if the request is made to /items/123 , F astAPI will call the read_item\nfunction with item_id=123 .\nY ou can use dynamic path parameters to create flexible and dynamic endpoints. They\nare useful when you want to target a specific resource based on its identifier, like\nfetching or updating a specific record.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 26,
+    "content": "1.2.3 Query Parameters and Path Parameters\nF astAPI supports both query parameters and path parameters. These parameters allow\nyou to pass data to the server in a structured way .\nPath Parameters\nAs discussed earlier, path parameters are part of the URL itself and are defined within\ncurly braces {}. Path parameters are typically used to identify specific resources.\nF or example, to fetch details about a specific item:\n@app.get(\"/items/ {item_id} \")\ndefread_item (item_id: int):\nreturn{\"item_id\" : item_id}\nThe value of item_id is passed directly in the URL. F or example, a request to\n/items/42 will pass 42 as theitem_id to the function.\nQuery Parameters\nQuery parameters are optional parameters that are passed in the URL after a\nquestion mark ?. Multiple query parameters are separated by an ampersand &. Query\nparameters are often used for filtering, sorting, or pagination.\nIn F astAPI, you can define query parameters by adding function arguments with type\nhints. These parameters are extracted from the query string automatically by F astAPI.\nExample with query parameters:\n@app.get(\"/items/\" )\ndefread_items (skip:int=0, limit: int=10):\nreturn{\"skip\": skip, \"limit\": limit}\nIn this example, the route /items/ accepts two query parameters, skip andlimit . If\nno values are provided for these parameters, they default to 0and10, respectively .",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 27,
+    "content": "The request might look like this:\nGET/items/?skip =5&limit=20\nIn this case, F astAPI will pass skip=5 andlimit=20 to theread_items function.\nQuery parameters are very useful for situations where the parameters are optional or\nfor fine-tuning the behavior of the API, like filtering a list of items or pagination.\nCombining Path and Query Parameters\nY ou can use both path parameters and query parameters together in an endpoint.\nF astAPI will handle both types of parameters seamlessly .\nExample:\n@app.get(\"/items/ {item_id} \")\ndefread_item (item_id: int, detail: bool=False):\nifdetail:\nreturn{\"item_id\" : item_id, \"detail\" :\"Full item details\" }\nreturn{\"item_id\" : item_id}\nIn this example, the item_id is a path parameter, and detail is a query parameter. A\nrequest like this:\nGET/items/42?detail =true\nwould return full details, while a request like this:\nGET/items/42\nwould return only the item_id .\nConclusion",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 28,
+    "content": "In this section, we have covered the fundamental concepts of building APIs with\nF astAPI, including defining routes with different HTTP methods (GET, POST, PUT,\nDELETE), working with dynamic path parameters, and handling query parameters.\nUnderstanding how to define and use these parameters is key to creating powerful and\nflexible APIs that can handle a variety of use cases. As you continue to build with\nF astAPI, these foundational concepts will enable you to develop APIs that are both\ne\ufb00icient and easy to work with.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 29,
+    "content": "Chapter 2\nData V alidation with Pydantic\n2.1 Data Models in F astAPI\nIn F astAPI, data validation is an essential aspect of building reliable and secure APIs.\nF astAPI integrates Pydantic, a powerful data validation and parsing library , to handle\nthe validation of incoming data. Pydantic allows you to define data models that help\nensure the correctness of data before it is used within your application. In this section,\nwe will explore how to create and use Pydantic models, validate incoming data, handle\nerrors, and work with default and required attributes in your models.\n2.1.1 Using Pydantic to Create Models\nPydantic provides a way to define data models using Python\u2019s type annotations.\nThese models are classes that define the structure of the data you expect in the body\nof incoming requests or as query parameters. Pydantic automatically validates the\ndata against these models and provides feedback if the data does not conform to the\nexpected types or structure.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 30,
+    "content": "T o create a Pydantic model, you define a class that inherits from pydantic.BaseModel .\nInside this class, you define the fields of your data model with type annotations.\nExample:\nfrom pydantic importBaseModel\nclass Item(BaseModel):\nname:str\nprice:float\ndescription: str= None\ntax:float=None\nIn this example:\n\u2022name : a required string field.\n\u2022price : a required float field.\n\u2022description : an optional string field (with a default value of None ).\n\u2022tax : an optional float field (with a default value of None ).\nPydantic will automatically validate that the name field is a string and the price field\nis a float when data is passed to this model. If the incoming data does not match the\nexpected types, Pydantic will raise a validation error.\n2.1.2 V alidating Data and Handling Errors\nOne of the most important features of Pydantic is its ability to validate data. F astAPI\nautomatically validates the data against the models you define when handling request\nbodies (for POST, PUT, P A TCH requests) or query parameters. If the data doesn't",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 31,
+    "content": "match the expected types, F astAPI will automatically return an error response with\ndetailed information.\nV alidation Example:\nLet\u2019s define an endpoint that uses the Item model from earlier:\nfrom fastapi importFastAPI\nfrom pydantic importBaseModel\napp=FastAPI()\nclass Item(BaseModel):\nname:str\nprice:float\ndescription: str= None\ntax:float=None\n@app.post(\"/items/\" )\nasync defcreate_item (item: Item):\nreturn{\"name\": item.name,\"price\": item.price}\nNow, if we send a POST request with data that does not match the expected structure,\nF astAPI will automatically return an error. F or example, if the price field is sent as a\nstring instead of a float:\n{\n\"name\":\"Laptop\" ,\n\"price\":\"1000\",\n\"description\" :\"A high-end laptop\"\n}\nThe response would be:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 32,
+    "content": "{\n\"detail\" :[\n{\n\"loc\":[\"body\",\"price\"],\n\"msg\":\"value is not a valid float\" ,\n\"type\":\"type_error.float\"\n}\n]\n}\nThis error response clearly indicates that the price field should be a valid float, and\nthe error message provides the location of the problem ( body ->price ).\nHandling Custom V alidation:\nY ou can also add custom validation logic using Pydantic\u2019s @root_validator or\n@validator decorators. These are used to apply additional checks or modify data\nbefore it\u2019s returned.\nF or example, let\u2019s say you want to ensure that the tax field cannot be negative:\nfrom pydantic importBaseModel, validator\nclass Item(BaseModel):\nname:str\nprice:float\ndescription: str= None\ntax:float=None\n@validator ('tax')\ndefvalidate_tax (cls, v):\nifv is not None andv<0:\nraise ValueError ('Tax cannot be negative' )\nreturnv",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 33,
+    "content": "In this case, if we send an item with a negative tax value:\n{\n\"name\":\"Laptop\" ,\n\"price\":1000,\n\"tax\":-50\n}\nF astAPI will return an error response similar to:\n{\n\"detail\" :[\n{\n\"loc\":[\"body\",\"tax\"],\n\"msg\":\"Tax cannot be negative\" ,\n\"type\":\"value_error\"\n}\n]\n}\nThis allows you to enforce complex business rules on the data before accepting it into\nyour application.\n2.1.3 Default Fields and Required Attributes\nIn Pydantic, you can define both required and optional fields. Required fields are\nmandatory and must be included in the request body , while optional fields can be\nomitted, and they will receive a default value (which can be None or any other default\nvalue you define).\nRequired Fields",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 34,
+    "content": "A required field is simply a field that does not have a default value. By default, all\nfields that you define in the Pydantic model without a default are considered required.\nExample:\nclass Item(BaseModel):\nname:str# Required\nprice:float# Required\nIn this example, both name andprice are required fields. If either of these fields is\nomitted from the request body , F astAPI will return a validation error.\nOptional Fields with Defaults\nY ou can specify optional fields by providing a default value. If a field is optional, it will\nnot cause a validation error if it\u2019s missing from the request body .\nExample:\nclass Item(BaseModel):\nname:str\nprice:float\ndescription: str= None# Optional field\ntax:float=0.0# Optional field with a default value\nIn this example:\n\u2022description is optional and will default to None if not provided.\n\u2022tax is also optional and will default to 0.0 if not provided.\nUsing Field() for Default V alues and Constraints\nY ou can use Pydantic\u2019s Field function to provide additional validation for fields, such\nas minimum or maximum values, length constraints, or regular expressions.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 35,
+    "content": "Example:\nfrom pydantic importBaseModel, Field\nclass Item(BaseModel):\nname:str=Field(..., min_length =3)# Required, with a minimum length of 3\nprice:float=Field(..., ge=0)# Required, with a value greater than or equal\nto 0 ,\u2192\ndescription: str= None# Optional field\ntax:float=Field(0.0, ge=0)# Optional field, with a default of 0.0 and a\nminimum of 0 ,\u2192\nIn this example:\n\u2022 Thename field is required and must have a minimum length of 3 characters.\n\u2022 Theprice field is required and must be greater than or equal to 0.\n\u2022 Thetax field has a default value of 0.0 and must be greater than or equal to 0.\nIf the validation fails (for example, if price is negative or name is shorter than 3\ncharacters), F astAPI will automatically return a validation error.\nConclusion\nIn this section, we\u2019ve learned how to create data models in F astAPI using Pydantic. W e\ndiscussed how to:\n\u2022 Define models using Python type annotations.\n\u2022 V alidate data automatically using F astAPI and Pydantic.\n\u2022 Handle validation errors with meaningful error responses.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 36,
+    "content": "\u2022 Define required and optional fields, as well as set default values and constraints on\nfields.\nData validation is crucial in ensuring that your application behaves as expected and\nhandles erroneous input gracefully . With Pydantic, F astAPI provides a powerful and\neasy-to-use system for ensuring that the data entering your application meets the\nnecessary criteria. This allows you to focus more on building the business logic of your\nAPIs rather than spending time manually handling validation and error handling.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 37,
+    "content": "2.2 Handling Requests & Responses\nIn F astAPI, handling requests and responses is a critical part of the API lifecycle.\nF astAPI offers robust support for parsing incoming data, customizing HTTP responses,\nand providing effective error handling. This section will explore how F astAPI processes\nincoming JSON data, how to customize responses, and how to use HTTPException for\ne\ufb00icient error management.\n2.2.1 Parsing Incoming JSON Data\nF astAPI supports parsing incoming data in various formats, with JSON being one of\nthe most commonly used formats for web APIs. When a client sends a JSON payload\nto the server, F astAPI automatically converts this data into Python objects that can be\nused by your endpoints. This process relies on Pydantic models, which ensure that the\ndata is validated and conforms to the specified structure.\nUsing Pydantic Models to Parse JSON\nF astAPI automatically parses incoming JSON into Python objects using the Pydantic\ndata models you define. When a client sends a POST, PUT, or P A TCH request with a\nJSON body , F astAPI reads the JSON data and tries to match it with the model fields\nbased on their types. If any field is missing or invalid, F astAPI will return a detailed\nerror message.\nF or example, consider the following model:\nfrom pydantic importBaseModel\nclass Item(BaseModel):\nname:str\nprice:float",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 38,
+    "content": "description: str= None\ntax:float=None\nNow, you can use this model to parse incoming JSON data in a route:\nfrom fastapi importFastAPI\nfrom pydantic importBaseModel\napp=FastAPI()\nclass Item(BaseModel):\nname:str\nprice:float\ndescription: str= None\ntax:float=None\n@app.post(\"/items/\" )\nasync defcreate_item (item: Item):\nreturn{\"name\": item.name,\"price\": item.price}\nIf a client sends a POST request like:\n{\n\"name\":\"Laptop\" ,\n\"price\":1000.0\n}\nF astAPI will automatically parse the request body into an instance of the Item model,\nand theitem parameter in the create_item function will hold an object that can be\naccessed like a regular Python object.\nError Handling in Parsing",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 39,
+    "content": "If the incoming JSON does not match the expected structure, F astAPI will respond\nwith a validation error. F or example, if the price field is sent as a string rather than a\nfloat, F astAPI will return a response with the following error:\n{\n\"detail\" :[\n{\n\"loc\":[\"body\",\"price\"],\n\"msg\":\"value is not a valid float\" ,\n\"type\":\"type_error.float\"\n}\n]\n}\nThis error indicates the exact location ( body ->price ) where the data is invalid and\nprovides a clear message about the problem.\n2.2.2 Customizing HTTP Responses\nF astAPI gives you full control over the structure and content of the HTTP responses\nreturned from your endpoints. Y ou can customize the status code, headers, content\ntype, and body to meet your application's requirements.\nCustomizing Status Codes\nBy default, F astAPI returns a 200 OK status code for successful GET, POST, PUT,\nand P A TCH requests. However, you can specify a different status code for your\nresponses using the status_code parameter in the route decorator.\nExample:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 40,
+    "content": "from fastapi importFastAPI, HTTPException, status\napp=FastAPI()\n@app.post(\"/items/\" , status_code =status.HTTP_201_CREATED)\nasync defcreate_item (item: Item):\nreturn{\"name\": item.name,\"price\": item.price}\nIn this example, when an item is successfully created, F astAPI will return a 201\nCreated status code instead of the default 200 OK . Thestatus_code argument allows\nyou to specify the appropriate HTTP status code for different situations (e.g., 404 Not\nFound ,500 Internal Server Error ).\nCustomizing Response Content\nY ou can customize the response content by using the JSONResponse or\nPlainTextResponse classes for JSON or plain text data, respectively . F astAPI also\nallows you to return custom content types and complex responses.\nF or instance, you might want to return a JSON response with a custom structure, such\nas including a timestamp or additional metadata along with the data:\nfrom fastapi.responses importJSONResponse\nfrom datetime importdatetime\n@app.post(\"/items/\" )\nasync defcreate_item (item: Item):\nresponse_data ={\n\"timestamp\" : datetime .now().isoformat(),\n\"data\": {\"name\": item.name,\"price\": item.price}\n}\nreturnJSONResponse(content =response_data)",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 41,
+    "content": "In this example, the JSONResponse is used to wrap the response data, and we include a\ntimestamp in the response. This allows you to customize the structure of the response\nas needed.\nCustom Headers\nY ou can also customize the HTTP headers of the response. F or example, you may want\nto setContent-Type ,Cache-Control , or any other header for the response. Y ou can do\nthis by using the headers argument in the response.\nExample:\nfrom fastapi importFastAPI\nfrom fastapi.responses importJSONResponse\n@app.get(\"/custom_headers/\" )\nasync defcustom_headers ():\nheaders ={\"X-Custom-Header\" :\"MyCustomHeaderValue\" }\nreturnJSONResponse(content ={\"message\" :\"Custom headers added!\" },\nheaders=headers) ,\u2192\nThis will send a response with the custom header X-Custom-Header set to\nMyCustomHeaderValue .\n2.2.3 Using HTTPException for Error Handling\nIn F astAPI, the HTTPException class is used for handling errors gracefully . It allows\nyou to raise exceptions with specific HTTP status codes and custom error messages.\nThis is useful when certain conditions are not met, such as when a resource is not\nfound, or there is an invalid request.\nRaising HTTPException",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 42,
+    "content": "TheHTTPException is raised within your route functions using the raise statement.\nY ou can specify the status code and detail message for the error. F astAPI will\nautomatically return a response with the specified status code and the error message\nin the response body .\nExample of raising an exception when an item is not found:\nfrom fastapi importFastAPI, HTTPException\napp=FastAPI()\nitems={\"1\": {\"name\":\"Item 1\" ,\"price\":10}}\n@app.get(\"/items/ {item_id} \")\nasync defread_item (item_id: str):\nifitem_id not initems:\nraiseHTTPException(\nstatus_code =404,\ndetail=\"Item not found\"\n)\nreturnitems[item_id]\nIn this example, if a client requests an item that doesn't exist (for example, /items/2 ),\nF astAPI will raise an HTTPException with a404 Not Found status code and the detail\n\"Item not found\" . The response returned will look like this:\n{\n\"detail\" :\"Item not found\"\n}\nHandling Specific HTTP Status Codes\nF astAPI\u2019s HTTPException supports various HTTP status codes, such as:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 43,
+    "content": "\u2022404 Not Found for missing resources.\n\u2022400 Bad Request for invalid input data.\n\u2022500 Internal Server Error for unexpected server issues.\n\u2022401 Unauthorized for missing or invalid authentication.\nY ou can use these status codes to communicate specific issues to the client.\nExample of raising a 400 Bad Request when invalid data is received:\nfrom fastapi importFastAPI, HTTPException\n@app.post(\"/items/\" )\nasync defcreate_item (item: Item):\nifitem.price<=0:\nraiseHTTPException(\nstatus_code =400,\ndetail=\"Price must be greater than zero\"\n)\nreturn{\"name\": item.name,\"price\": item.price}\nIf the client sends a price less than or equal to zero, the server will return a 400 Bad\nRequest with the message \"Price must be greater than zero\" .\nConclusion\nIn this section, we covered key aspects of handling requests and responses in F astAPI:\n\u2022 Parsing incoming JSON data using Pydantic models for automatic validation\nand data conversion.\n\u2022 Customizing HTTP responses , including status codes, response content, and\nheaders, to tailor the response to your needs.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 44,
+    "content": "\u2022 Using HTTPException for error handling to return meaningful and consistent\nerror messages and status codes when something goes wrong.\nHandling requests and responses effectively is essential for building robust and user-\nfriendly APIs. F astAPI provides powerful tools for working with data, handling errors\ngracefully , and customizing responses to create high-quality API endpoints.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 45,
+    "content": "Chapter 3\nImproving Performance with Async\n3.1 Understanding Async/A wait in F astAPI\nOne of the standout features of F astAPI is its built-in support for asynchronous\nprogramming. Asynchronous programming allows you to write non-blocking code that\ncan handle multiple tasks concurrently , making your application more e\ufb00icient and\nscalable. In this section, we will dive into the concepts of synchronous vs. asynchronous\noperations, how to use async def for better performance in F astAPI, and how to\nimplement asynchronous APIs in practice.\n3.1.1 Synchronous vs. Asynchronous Operations\nIn traditional synchronous programming, each task is executed one after the other,\nblocking the execution of subsequent tasks until the current one is finished. While this\nis a straightforward model, it can lead to ine\ufb00iciency , especially when dealing with\ntasks that involve waiting, such as database queries, file I/O, or external API calls.\nSynchronous Operations",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 46,
+    "content": "In a synchronous application, a function or task is executed in a blocking manner. The\nprogram waits for each task to complete before moving on to the next one. This can be\nfine for simple tasks or low-tra\ufb00ic applications, but it becomes problematic when you\nneed to handle multiple long-running operations concurrently .\nExample of a synchronous function:\nimport time\ndeffetch_data ():\ntime.sleep(2)# Simulating a blocking I/O operation (e.g., waiting for data from\na database) ,\u2192\nreturn{\"message\" :\"Data fetched successfully!\" }\ndefprocess_data ():\ntime.sleep(1)# Simulating another blocking operation (e.g., processing data)\nreturn{\"message\" :\"Data processed successfully!\" }\ndefmain():\nresult1 =fetch_data()\nresult2 =process_data()\nprint(result1)\nprint(result2)\nIn the above code, fetch_data() andprocess_data() are synchronous functions.\nEach function blocks the program until it completes its task. If the program needs to\nperform many such operations, the overall time spent waiting for I/O operations can be\nsignificant, leading to reduced performance.\nAsynchronous Operations\nAsynchronous programming, on the other hand, allows you to write code that does not\nblock the execution of other tasks while waiting for I/O-bound operations to complete.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 47,
+    "content": "With async programming, tasks that involve waiting (like making HTTP requests or\nquerying a database) are executed concurrently , allowing other tasks to proceed in\nthe meantime. This is particularly beneficial for I/O-bound applications, where the\nprogram spends much of its time waiting for responses from external systems.\nIn Python, asynchronous programming is achieved using the asyncio library , and the\nasync def andawait keywords are used to define and execute asynchronous functions.\n3.1.2 Using async def for Better Performance\nF astAPI makes it easy to take advantage of asynchronous programming by using the\nasync def syntax in route handlers. By defining your endpoint functions with async\ndef , F astAPI can handle multiple requests concurrently without blocking. This leads to\nimproved performance, especially in scenarios involving I/O-bound tasks.\nWhen you define a route as async def , F astAPI knows that the function is\nasynchronous and will use the await keyword internally to execute tasks that require\nwaiting (such as database calls or HTTP requests) without blocking other requests.\nBasic Example of an Asynchronous Endpoint\nLet\u2019s consider an example where we define a F astAPI route that performs an\nasynchronous task.\nfrom fastapi importFastAPI\nimport asyncio\napp=FastAPI()\nasync deffake_db_query ():\nawaitasyncio.sleep(2)# Simulating a database query with a 2-second delay\nreturn{\"message\" :\"Database query completed\" }",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 48,
+    "content": "@app.get(\"/async-example\" )\nasync defasync_example ():\nresult= awaitfake_db_query() # Awaiting the asynchronous database query\nreturnresult\nIn this example:\n\u2022 Thefake_db_query() function is defined with async def and uses await\nasyncio.sleep(2) to simulate a 2-second delay that might occur when querying\na database or making an API request.\n\u2022 Theasync_example() route is also defined using async def and awaits the result\nof thefake_db_query() function.\nEven though fake_db_query() has a 2-second delay , F astAPI can continue processing\nother requests while waiting for the result of the query . This allows the application to\nscale more e\ufb00iciently by handling multiple requests concurrently without blocking.\nKey Benefits of Using Async in F astAPI\n1. Non-blocking I/O: By using asynchronous programming, F astAPI can\nhandle I/O-bound operations (e.g., waiting for database queries, HTTP\nrequests) concurrently . This reduces the time spent waiting and improves the\nresponsiveness of your API.\n2. Better Scalability: Async allows your application to scale with more users and\nrequests without requiring significant changes to your codebase. By processing\nmultiple requests concurrently , your system can handle a higher volume of tra\ufb00ic\nwithout increasing resource consumption.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 49,
+    "content": "3. E\ufb00iciency: Async enables better resource utilization by ensuring that while one\ntask is waiting (e.g., a network call), other tasks can proceed. This leads to more\ne\ufb00icient use of CPU and memory , especially in I/O-bound applications.\n3.1.3 Practical Example of an Async API\nLet\u2019s extend the previous example by adding a real-world scenario. Suppose we are\nbuilding an API that interacts with two external services: one for fetching user data\nand another for retrieving transaction history . These operations might take time, so\nusing asynchronous programming can help improve the performance of the API.\nfrom fastapi importFastAPI\nimport asyncio\napp=FastAPI()\nasync deffetch_user_data (user_id: int):\nawaitasyncio.sleep(1)# Simulating an external API call or database query\nreturn{\"user_id\" : user_id, \"name\":\"John Doe\" }\nasync deffetch_transaction_history (user_id: int):\nawaitasyncio.sleep(2)# Simulating another external API call\nreturn{\"user_id\" : user_id, \"transactions\" : [\"purchase1\" ,\"purchase2\" ]}\n@app.get(\"/user/ {user_id} \")\nasync defget_user_info (user_id: int):\nuser_data = awaitfetch_user_data(user_id)\ntransaction_data = awaitfetch_transaction_history(user_id)\nreturn{**user_data, **transaction_data}\nIn this example:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 50,
+    "content": "\u2022 Thefetch_user_data() andfetch_transaction_history() functions simulate\nasynchronous I/O operations by using await asyncio.sleep() to represent the\ntime spent fetching data from external services.\n\u2022 Theget_user_info() route is asynchronous and calls both fetch_user_data()\nandfetch_transaction_history() , awaiting both tasks concurrently .\nBecause these functions are asynchronous, F astAPI can handle multiple requests while\nwaiting for the external services to respond, improving the throughput of your API.\nThe time taken to complete the get_user_info() route is approximately 2 seconds,\nrather than 3 seconds if the operations were synchronous, since both tasks are run\nconcurrently .\nConcurrency and Performance\nBy leveraging async def andawait in F astAPI, you are not only improving the\ne\ufb00iciency of your API but also optimizing its ability to handle concurrent requests.\nThis is especially beneficial when building APIs that interact with slow external\nresources like databases, third-party APIs, or large file systems.\nWhile using async def gives a significant performance boost for I/O-bound operations,\nit's important to note that Python's asynchronous programming model is not suited\nfor CPU-bound tasks. F or CPU-heavy operations, it's better to run them in separate\nthreads or processes to avoid blocking the event loop.\nConclusion\nIn this section, we have explored how asynchronous programming can significantly\nimprove the performance and scalability of F astAPI applications:\n\u2022 Synchronous vs. asynchronous operations: Synchronous operations block\nthe program until a task completes, while asynchronous operations allow the\nprogram to continue executing other tasks concurrently .",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 51,
+    "content": "\u2022 Using async def for better performance: By defining route functions as\nasync def , F astAPI can handle multiple requests concurrently , which improves\nthe responsiveness and scalability of your API.\n\u2022 Practical example of an async API: W e saw how asynchronous functions can\nbe used to fetch data from external services concurrently , improving the overall\nperformance of the application.\nAsync programming is an essential technique for building high-performance APIs that\ncan handle a large number of concurrent requests. By understanding and utilizing\nasync/await in F astAPI, you can create e\ufb00icient and scalable applications that make\nthe most of modern Python's asynchronous capabilities.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 52,
+    "content": "Chapter 4\nW orking with Databases\n4.1 Connecting to a Database with SQLAlchemy\nIn modern web applications, databases play a crucial role in storing, retrieving, and\nmanaging data. F astAPI, being a flexible and high-performance framework, works\nseamlessly with SQL databases such as SQLite and PostgreSQL. SQLAlchemy is one\nof the most popular Object Relational Mappers (ORMs) in the Python ecosystem,\nwhich allows you to interact with your database in an object-oriented manner, making\ndatabase operations more intuitive and less error-prone.\nIn this section, we will walk through how to connect F astAPI with a database using\nSQLAlchemy , define database models and tables, and create a CRUD (Create, Read,\nUpdate, Delete) API for database operations.\n4.1.1 Setting up SQLite/PostgreSQL with SQLAlchemy\nInstalling Required Packages",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 53,
+    "content": "T o connect to a database and use SQLAlchemy with F astAPI, we need to install the\nnecessary libraries:\npipinstall fastapi[all]sqlalchemy psycopg2\n\u2022fastapi[all] : Installs F astAPI and some additional tools that are useful for full-\nstack applications.\n\u2022sqlalchemy : Installs SQLAlchemy , which is an ORM that helps in interacting\nwith databases.\n\u2022psycopg2 : PostgreSQL database adapter for Python. If you're using SQLite, this\npackage is not required.\nOnce the packages are installed, you can begin setting up your database connection.\nSetting Up SQLite Database\nSQLite is a lightweight database that is easy to set up and is great for development or\ntesting. The SQLite database will be a simple file on your system.\nfrom sqlalchemy importcreate_engine\nSQLALCHEMY_DATABASE_URL =\"sqlite:///./test.db\" # SQLite connection string\n# Create the SQLAlchemy engine\nengine=create_engine(SQLALCHEMY_DATABASE_URL, connect_args ={\"check_same_thread\" :\nFalse}) ,\u2192\nIn the case of SQLite, we use sqlite:///./test.db as the connection URL, where\ntest.db is the name of the SQLite file database.\nSetting Up PostgreSQL Database",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 54,
+    "content": "F or production environments or applications with high tra\ufb00ic, PostgreSQL is often used.\nBelow is the connection string for PostgreSQL:\nfrom sqlalchemy importcreate_engine\nSQLALCHEMY_DATABASE_URL =\"postgresql://user:password@localhost/mydatabase\" #\nPostgreSQL connection string ,\u2192\n# Create the SQLAlchemy engine\nengine=create_engine(SQLALCHEMY_DATABASE_URL)\nIn this case:\n\u2022user : The username for the PostgreSQL database.\n\u2022password : The password associated with the user.\n\u2022localhost : The host of the PostgreSQL database server.\n\u2022mydatabase : The name of the PostgreSQL database.\n4.1.2 Defining Database Models and T ables\nSQLAlchemy allows you to define database models as Python classes. These models will\nmap to the corresponding database tables and handle the conversion of data between\nPython objects and database rows.\nDefining a Model Class\nT o define a model, we need to create a class that inherits from Base (which is provided\nby SQLAlchemy), and use SQLAlchemy's column types to define the fields in the table.\nHere's an example of how to define a User model:",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 55,
+    "content": "from sqlalchemy importColumn, Integer, String\nfrom sqlalchemy.ext.declarative importdeclarative_base\nBase=declarative_base()\nclass User(Base):\n__tablename__ ='users'\nid=Column(Integer, primary_key =True, index=True)\nusername =Column(String, unique =True, index=True)\nemail=Column(String, unique =True, index=True)\nIn the above example:\n\u2022User is the model representing the users table in the database.\n\u2022id,username , andemail are the fields in the table, with id being the primary\nkey .\n\u2022 Theindex=True argument is used to create an index on these columns, which can\nspeed up queries based on those fields.\nCreating T ables\nOnce you've defined your models, you can create the corresponding tables in the\ndatabase by using SQLAlchemy\u2019s Base.metadata.create_all() method.\nfrom sqlalchemy importcreate_engine\n# SQLite example\nSQLALCHEMY_DATABASE_URL =\"sqlite:///./test.db\"\nengine=create_engine(SQLALCHEMY_DATABASE_URL, connect_args ={\"check_same_thread\" :\nFalse}) ,\u2192",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 56,
+    "content": "# Create tables in the database\nBase.metadata .create_all(bind =engine)\nThecreate_all() function checks if the tables exist and creates them if they do not.\n4.1.3 Creating a CRUD API for Database Operations\nNow that we have set up the database connection and defined the models, we can\ncreate an API that performs CRUD operations on the database. F astAPI makes it easy\nto create routes that interact with the database and perform actions such as inserting,\nupdating, and deleting records.\nCreating the Database Session\nSQLAlchemy uses sessions to interact with the database. A session manages\nthe operations for one or more database queries. Y ou can create a session using\nsessionmaker , which provides a scope for database operations.\nfrom sqlalchemy.orm importsessionmaker\nfrom sqlalchemy importcreate_engine\nSQLALCHEMY_DATABASE_URL =\"sqlite:///./test.db\" # Change this to your PostgreSQL URL\nif needed ,\u2192\nengine=create_engine(SQLALCHEMY_DATABASE_URL, connect_args ={\"check_same_thread\" :\nFalse}) ,\u2192\nSessionLocal =sessionmaker(autocommit =False, autoflush =False, bind=engine)\nNow,SessionLocal() provides a session that can be used to execute queries against\nthe database.",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 57,
+    "content": "Dependency to Get the Database Session\nIn F astAPI, it's a best practice to define dependencies for database sessions. This way ,\nF astAPI ensures that a new session is created for each request and closed after the\nrequest completes.\nfrom fastapi importDepends\nfrom sqlalchemy.orm importSession\n# Dependency to get the database session\ndefget_db():\ndb=SessionLocal()\ntry:\nyielddb\nfinally:\ndb.close()\nCreating CRUD Operations\nW e can now define functions for the CRUD operations. These functions will interact\nwith the database session and perform actions such as creating, reading, updating, and\ndeleting records.\n1. Create Operation:\nfrom sqlalchemy.orm importSession\nfrom .models importUser\ndefcreate_user (db: Session, username: str, email: str):\ndb_user =User(username =username, email =email)\ndb.add(db_user)\ndb.commit()",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 58,
+    "content": "db.refresh(db_user)\nreturndb_user\n1. Read Operation:\ndefget_user_by_username (db: Session, username: str):\nreturndb.query(User) .filter(User .username ==username) .first()\n1. Update Operation:\ndefupdate_user_email (db: Session, user_id: int, new_email: str):\ndb_user =db.query(User) .filter(User .id==user_id) .first()\nifdb_user:\ndb_user.email=new_email\ndb.commit()\ndb.refresh(db_user)\nreturndb_user\n1. Delete Operation:\ndefdelete_user (db: Session, user_id: int):\ndb_user =db.query(User) .filter(User .id==user_id) .first()\nifdb_user:\ndb.delete(db_user)\ndb.commit()\nreturndb_user",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 59,
+    "content": "Creating F astAPI Endpoints\nNow that we have our CRUD functions, we can expose them as F astAPI routes:\nfrom fastapi importFastAPI, Depends, HTTPException\nfrom sqlalchemy.orm importSession\nfrom .models importUser\nfrom .crud importcreate_user, get_user_by_username, update_user_email, delete_user\napp=FastAPI()\n@app.post(\"/users/\" )\ndefcreate_user_endpoint (username: str, email: str, db: Session =Depends(get_db)):\nreturncreate_user(db =db, username =username, email =email)\n@app.get(\"/users/ {username} \")\ndefread_user (username: str, db: Session =Depends(get_db)):\nuser=get_user_by_username(db =db, username =username)\nif notuser:\nraiseHTTPException(status_code =404, detail =\"User not found\" )\nreturnuser\n@app.put(\"/users/ {user_id} \")\ndefupdate_user (user_id: int, new_email: str, db: Session =Depends(get_db)):\nuser=update_user_email(db =db, user_id =user_id, new_email =new_email)\nif notuser:\nraiseHTTPException(status_code =404, detail =\"User not found\" )\nreturnuser\n@app.delete(\"/users/ {user_id} \")\ndefdelete_user (user_id: int, db: Session =Depends(get_db)):\nuser=delete_user(db =db, user_id =user_id)\nif notuser:\nraiseHTTPException(status_code =404, detail =\"User not found\" )",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 60,
+    "content": "return{\"detail\" :\"User deleted successfully\" }\nIn this example:\n\u2022 The/users/ endpoint creates a new user.\n\u2022 The/users/{username} endpoint retrieves user details by username.\n\u2022 The/users/{user_id} endpoint updates the user's email.\n\u2022 The/users/{user_id} endpoint deletes the user.\nConclusion\nIn this section, we covered how to connect F astAPI with a database using SQLAlchemy .\nW e:\n\u2022 Set up SQLite and PostgreSQL connections with SQLAlchemy .\n\u2022 Defined models and tables using SQLAlchemy\u2019s ORM.\n\u2022 Created a CRUD API to perform Create, Read, Update, and Delete operations on\nthe database.\nBy integrating SQLAlchemy with F astAPI, you can e\ufb00iciently interact with your\nrelational databases, making it easy to manage and manipulate data within your\napplication. This foundational knowledge is essential for building robust and dynamic\nAPIs that work with relational data.",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 61,
+    "content": "4.2 Managing Sessions and T ransactions\nWhen interacting with a database, managing sessions and transactions is critical to\nensuring data integrity , proper error handling, and e\ufb00icient performance. F astAPI and\nSQLAlchemy work together to simplify session management and transactions, allowing\ndevelopers to focus on writing functional code while maintaining the underlying\ndatabase operations.\nIn this section, we will dive into the concepts of database sessions and transactions, how\nto handle them in SQLAlchemy , and how to manage errors during database operations\nto ensure that your application runs smoothly .\n4.2.1 Creating and Handling Database Sessions\nIn SQLAlchemy , a session is an intermediary between your application code and the\ndatabase. The session is responsible for querying the database and managing the\nstate of objects. A session represents a \u201dworkspace\u201d for interacting with the database\nand is designed to hold all the objects loaded in a particular transaction. F astAPI\u2019s\ndependency injection system makes it easy to manage and use database sessions\nthroughout your application.\nCreating a Session\nW e have already seen that to interact with the database, we need to create a session\nusing SQLAlchemy\u2019s sessionmaker function. The session is used to interact with the\ndatabase, perform queries, and add, update, or delete objects.\nfrom sqlalchemy importcreate_engine\nfrom sqlalchemy.orm importsessionmaker\n# SQLite example (replace with PostgreSQL for production)",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 62,
+    "content": "SQLALCHEMY_DATABASE_URL =\"sqlite:///./test.db\"\n# Create engine and session\nengine=create_engine(SQLALCHEMY_DATABASE_URL, connect_args ={\"check_same_thread\" :\nFalse}) ,\u2192\nSessionLocal =sessionmaker(autocommit =False, autoflush =False, bind=engine)\nOnce the SessionLocal session factory is set up, you can create a session within your\nAPI routes or other functions using dependency injection in F astAPI.\nfrom sqlalchemy.orm importSession\nfrom fastapi importDepends, HTTPException\n# Dependency to get the database session\ndefget_db():\ndb=SessionLocal() # Create a new session\ntry:\nyielddb\nfinally:\ndb.close() # Ensure session is closed after use\nWith this get_db dependency , you can pass the database session ( db) to your API\nroute functions. F astAPI automatically creates and manages the session during the\nrequest lifecycle, ensuring that it is opened and closed appropriately .\nUsing the Session to Perform CRUD Operations\nY ou can use the session to query the database and perform CRUD (Create, Read,\nUpdate, Delete) operations. SQLAlchemy's session has methods like add() ,query() ,\ncommit() , androllback() to manipulate data.\nF or example, to create a new record in the User table:",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 63,
+    "content": "from sqlalchemy.orm importSession\nfrom .models importUser\ndefcreate_user (db: Session, username: str, email: str):\ndb_user =User(username =username, email =email)\ndb.add(db_user) # Add the user to the session\ndb.commit() # Commit the transaction (write to the database)\ndb.refresh(db_user) # Refresh the instance to get the latest data from the\ndatabase ,\u2192\nreturndb_user\nSimilarly , to retrieve a user from the database, you can use the session's query()\nmethod:\ndefget_user_by_username (db: Session, username: str):\nreturndb.query(User) .filter(User .username ==username) .first()\n4.2.2 Handling T ransactions in SQLAlchemy\nT ransactions are used to group multiple database operations into a single unit. This\nensures that either all operations succeed (commit) or none of them are applied\n(rollback). In SQLAlchemy , each session represents a single transaction by default. If\nyou commit a transaction, all changes to the database made during that session are\nsaved. If you encounter an error, you can roll back the transaction to undo any changes.\nCommitting and Rolling Back T ransactions\nT o commit changes to the database, you use the commit() method on the session. This\napplies all changes made during the current transaction to the database.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 64,
+    "content": "db.commit() # Commit the transaction and persist changes\nIf an error occurs during the transaction, you can roll back the session to revert all\nchanges made during the transaction:\ndb.rollback() # Rollback the transaction in case of an error\nImplicit T ransactions\nBy default, SQLAlchemy automatically manages transactions in a way that each session\nstarts with a new transaction, and each commit or rollback is applied to the session as\na whole. The session is closed after the request completes, which implicitly commits or\nrolls back any uncommitted changes.\nHowever, you can manually control when transactions begin and end. This is especially\nuseful when you need to run multiple operations inside a single transaction block.\ndefperform_transaction (db: Session, user_id: int, new_email: str):\ntry:\n# Start a new transaction\nuser=db.query(User) .filter(User .id==user_id) .first()\nif notuser:\nraise ValueError (\"User not found\" )\nuser.email=new_email\ndb.commit() # Commit the changes\nreturnuser\nexcept Exception ase:\ndb.rollback() # Rollback the transaction in case of any error\nraiseHTTPException(status_code =400, detail =str(e))\nIn this example, if there is an error in the operation (e.g., the user is not found), the\ntransaction is rolled back, ensuring that no partial changes are committed.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 65,
+    "content": "4.2.3 Handling Errors During Database Operations\nError handling during database operations is crucial to maintaining data integrity and\nproviding meaningful feedback to the client. There are a few common types of errors\nyou might encounter when interacting with the database:\n1. Integrity Errors : These occur when you violate database constraints, such as\ninserting a duplicate value for a unique field or trying to insert data that violates\nforeign key constraints.\nExample:\nfrom sqlalchemy.exc importIntegrityError\ndefcreate_user (db: Session, username: str, email: str):\ntry:\ndb_user =User(username =username, email =email)\ndb.add(db_user)\ndb.commit()\ndb.refresh(db_user)\nreturndb_user\nexceptIntegrityError:\ndb.rollback() # Rollback the transaction in case of constraint\nviolation ,\u2192\nraiseHTTPException(status_code =400, detail =\"User with this username or\nemail already exists\" ) ,\u2192\n2. Operational Errors : These errors occur when there are issues with the database\nconnection, such as network timeouts or database server issues. These can\ntypically be caught using general exception handling.\nExample:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 66,
+    "content": "from sqlalchemy.exc importOperationalError\ndefget_user_by_id (db: Session, user_id: int):\ntry:\nuser=db.query(User) .filter(User .id==user_id) .first()\nif notuser:\nraiseHTTPException(status_code =404, detail =\"User not found\" )\nreturnuser\nexceptOperationalError:\nraiseHTTPException(status_code =500, detail =\"Database connection\nerror\") ,\u2192\n3. Handling V alue Errors : If a required value or parameter is missing, or if the\ndata format is invalid, a ValueError can be raised.\nExample:\ndefupdate_user_email (db: Session, user_id: int, new_email: str):\nif notnew_email:\nraise ValueError (\"New email cannot be empty\" )\nuser=db.query(User) .filter(User .id==user_id) .first()\nif notuser:\nraiseHTTPException(status_code =404, detail =\"User not found\" )\nuser.email=new_email\ndb.commit()\nreturnuser\nBest Practices for Error Handling\n1. Rollback T ransactions : Always roll back the transaction in case of any error.\nThis ensures that no incomplete or incorrect data is written to the database.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 67,
+    "content": "2. Use Specific Exception Handling : Catch specific exceptions (like\nIntegrityError ,OperationalError ) to handle known issues properly . This\nallows you to provide more detailed and useful error messages to the user.\n3. Logging Errors : It\u2019s important to log errors during database operations for\ndebugging and operational purposes. This helps you track issues in production\nand take appropriate action.\n4. Consistent Error Responses : Use F astAPI\u2019s HTTPException to return\nconsistent error responses with appropriate status codes. F or instance, a 404 for\n\u201dnot found\u201d, a 400 for bad requests, or a 500 for internal server errors.\nConclusion\nIn this section, we explored how to manage database sessions and transactions when\nworking with F astAPI and SQLAlchemy . W e covered the following topics:\n\u2022 Creating and handling database sessions : W e learned how to create and\nmanage database sessions using SQLAlchemy's sessionmaker , and how F astAPI's\ndependency injection system helps handle sessions e\ufb00iciently .\n\u2022 Handling transactions : W e discussed how to commit changes, roll back\ntransactions when errors occur, and ensure data consistency .\n\u2022 Error handling during database operations : W e looked at common database\nerrors and how to handle them gracefully , ensuring that your application remains\nstable and responsive.\nBy managing database sessions and transactions properly , you can ensure the integrity\nof your data and provide a more reliable experience for your users. Proper error\nhandling is a key component of building robust and scalable applications, especially\nwhen interacting with external resources like databases.",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 68,
+    "content": "Chapter 5\nBest Practices for API Design\n5.1 Structuring a Scalable F astAPI Project\nWhen building modern APIs with F astAPI, it is crucial to organize the project in a way\nthat is maintainable, scalable, and easy to understand. A well-structured project allows\nfor better collaboration among team members, easier testing, and more straightforward\ndeployment. In this section, we will discuss how to organize a F astAPI project into\nmodules and follow best practices for writing clean and maintainable code.\n5.1.1 Organizing a Project into Modules\nAs your F astAPI application grows, it becomes increasingly important to structure it in\na modular way . This modular approach ensures that each part of the application is self-\ncontained and easily reusable. A clean project structure reduces complexity and helps\nyou maintain a high level of code quality , making the application easier to extend and\ndebug.\nBasic Project Structure",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 69,
+    "content": "Here\u2019s an example of how you might organize a simple F astAPI project into modules:\nmy_fastapi_project/\n\uffff\n\uffff\uffff\uffffapp/\n\uffff\uffff\uffff\uffff__init__.py\n\uffff\uffff\uffff\uffffmain.py # Entry point to the application\n\uffff\uffff\uffff\uffffmodels.py # Database models (SQLAlchemy or Pydantic models)\n\uffff\uffff\uffff\uffffschemas.py # Pydantic models for request/response validation\n\uffff\uffff\uffff\uffffcrud.py # CRUD (Create, Read, Update, Delete) operations\n\uffff\uffff\uffff\uffffapi/ # Contains submodules for specific API routes\n\uffff\uffff\uffff\uffff\uffff__init__.py\n\uffff\uffff\uffff\uffff\uffffuser.py # User-related API routes\n\uffff\uffff\uffff\uffff\uffffproduct.py # Product-related API routes\n\uffff\uffff\uffff\uffffdb/ # Database-related functionality\n\uffff\uffff\uffff\uffff\uffff__init__.py\n\uffff\uffff\uffff\uffff\uffffsession.py # Database session management\n\uffff\uffff\uffff\uffff\uffffmodels.py # Database models\n\uffff\uffff\uffff\uffffcore/ # Core functionality, e.g., configurations\n\uffff \uffff\uffff\uffff__init__.py\n\uffff \uffff\uffff\uffffconfig.py # Configuration variables (e.g., environment variables)\n\uffff \uffff\uffff\uffffsecurity.py # Security utilities like JWT, password hashing\n\uffff\n\uffff\uffff\ufffftests/ # Unit and integration tests\n\uffff\uffff\uffff\uffff__init__.py\n\uffff\uffff\uffff\ufffftest_users.py # Tests for the user-related API routes\n\uffff\uffff\uffff\ufffftest_products.py # Tests for the product-related API routes\n\uffff\n\uffff\uffff\uffffrequirements.txt # List of project dependencies\n\uffff\uffff\uffffREADME.md # Project documentation",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 70,
+    "content": "5.1.2 Key Modules and Their Roles\n1. main.py : This is the entry point of your F astAPI application, where the app\ninstance is created and all routes are included. It is where you set up the API and\nlaunch the F astAPI application.\n2. models.py : Contains the database models (whether using SQLAlchemy or other\nORMs). These models represent the structure of your database tables.\n3. schemas.py : Defines Pydantic models that are used to validate incoming request\nbodies and outgoing responses. They also provide automatic documentation via\nSwagger UI and ReDoc.\n4. crud.py : Contains the functions for creating, reading, updating, and deleting\ndata in your database. This is where most of your business logic should reside,\nseparating the data access layer from the route-handling layer.\n5. api/ : This directory is responsible for organizing your API endpoints by resource\n(e.g., users, products). Each file in this folder should correspond to a specific set\nof related API routes. F or instance, user.py could contain routes for creating,\nretrieving, and deleting users, while product.py would handle routes related to\nproducts.\n6. db/ : Responsible for handling database-related functionalities. The session.py\nfile manages the creation and handling of database sessions. models.py inside the\ndb/ folder stores database models and ORM logic.\n7. core/ : This folder contains core configurations, utilities, and any custom security\nor authentication logic. config.py might hold configuration values like database\nURLs, secret keys, and other environment variables. security.py can include\nJWT token generation, password hashing, etc.",
+    "has_figure": true,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 71,
+    "content": "8. tests/ : Contains unit and integration tests for your F astAPI app. Each test file\nshould correspond to an aspect of your API (e.g., test_users.py for testing user-\nrelated endpoints). These tests ensure your application behaves as expected and\nhelps you catch issues early .\n9. requirements.txt : Lists all the dependencies for your project. This makes it\neasy for others to set up the project on their local machines or on production\nservers.\n10. README.md : A file containing important information about your project, including\nsetup instructions, examples, and documentation on how to use the API.\n5.1.3 W riting Clean and Maintainable Code\nBeyond organizing your project into logical modules, writing clean, maintainable code\nis essential for long-term success. Clean code follows consistent patterns and is easy to\nread, understand, and modify . Here are some best practices to keep in mind:\n1. F ollow the DR Y Principle (Don't Repeat Y ourself)\nA void duplicating code. If you find yourself writing the same code multiple\ntimes, refactor it into a reusable function or class. F or example, if you're writing\nmultiple routes that interact with the database in similar ways, abstract the logic\ninto reusable functions in the crud.py file.\n# Instead of repeating this logic in multiple routes:\nuser=db.query(User) .filter(User .username ==username) .first()\n# Create a reusable function:\ndefget_user_by_username (db: Session, username: str):\nreturndb.query(User) .filter(User .username ==username) .first()",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 72,
+    "content": "# Then, use it across your routes\n2. Use Meaningful Names\nNames should describe what the function, variable, or class does. F or example, a\nfunction name like get_user_by_username clearly indicates that the function will\nretrieve a user based on their username. A void vague names like process_data()\norhandle() , which make the code harder to understand.\n# Bad example\ndefprocess_data ():\n...\n# Good example\ndefget_user_by_username (db: Session, username: str):\n...\n3. A void Logic in Views/Routes\nThe route functions in F astAPI ( main.py ) should ideally contain minimal logic.\nThese functions should call reusable functions from your crud.py ormodels.py\nfiles. Keep your API routes clean by offloading complex business logic to separate\nfunctions that are tested independently .\nF or example, instead of writing complex logic in the route handler, you can call a\nhelper function:\n# Instead of putting logic here in the route\n@app.post(\"/users/\" )",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 73,
+    "content": "defcreate_user (username: str, email: str, db: Session =Depends(get_db)):\ndb_user =User(username =username, email =email)\ndb.add(db_user)\ndb.commit()\ndb.refresh(db_user)\nreturndb_user\n# Abstract the logic to the `crud.py` file\ndefcreate_user (db: Session, username: str, email: str):\ndb_user =User(username =username, email =email)\ndb.add(db_user)\ndb.commit()\ndb.refresh(db_user)\nreturndb_user\n4. Separate Configuration from Code\nStore all sensitive and environment-specific information, like database URLs,\nsecret keys, and other configurations, in separate files (e.g., config.py ) or\nenvironment variables. A void hardcoding configuration values in your codebase.\nExample ( config.py ):\nimport os\nDATABASE_URL =os.getenv(\"DATABASE_URL\" ,\"sqlite:///./test.db\" )\nSECRET_KEY =os.getenv(\"SECRET_KEY\" ,\"your-secret-key\" )\nY ou can load configurations in a config.py file and import them where necessary .\n5. W rite Unit and Integration T ests",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 74,
+    "content": "T esting is crucial for maintaining a high-quality codebase. W rite unit tests to\nvalidate your individual components and integration tests to ensure that the\nentire application behaves as expected.\nUse a testing framework like pytest to automate your tests:\npipinstall pytest\nT ests should be written in a tests/ folder. F or instance, test_users.py would\ntest the user-related API routes.\nExample test:\nfrom fastapi.testclient importTestClient\nfrom my_fastapi_project.main importapp\nclient=TestClient(app)\ndeftest_create_user ():\nresponse =client.post(\"/users/\" , json={\"username\" :\"testuser\" ,\"email\":\n\"test@example.com\" }) ,\u2192\nassertresponse .status_code ==200\nassertresponse .json()[\"username\" ]==\"testuser\"\n6. Document the API with Swagger and ReDoc\nF astAPI automatically generates interactive API documentation using Swagger\nUI and ReDoc. Use proper Pydantic models for request and response validation\nto generate accurate and clear API documentation.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 75,
+    "content": "from pydantic importBaseModel\nclass UserCreate (BaseModel):\nusername: str\nemail:str\n@app.post(\"/users/\" )\ndefcreate_user (user: UserCreate):\nreturn{\"username\" : user.username, \"email\": user.email}\nF astAPI will automatically generate the API documentation with swagger-ui\nandredoc at/docs and/redoc respectively .\nConclusion\nIn this section, we discussed how to structure a scalable F astAPI project by\norganizing it into modules and maintaining clean, reusable code. W e covered:\n\u2022 Organizing the project : How to separate concerns into different modules\nsuch asmodels ,schemas ,crud ,api ,core , andtests for a scalable project\nstructure.\n\u2022 Best practices for writing maintainable code : Emphasizing principles\nsuch as avoiding repetition, using meaningful names, keeping routes clean,\nseparating configuration, and writing tests to ensure code reliability .\nBy following these best practices, you can build an API that is easy to maintain,\nextend, and scale as your application grows. Proper organization and clean code\nwill help ensure that your F astAPI project remains e\ufb00icient, manageable, and\nadaptable to changing requirements.",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 76,
+    "content": "5.2 Security in F astAPI\nSecurity is an essential aspect of any API, especially when working with sensitive data\nor user authentication. In F astAPI, various tools and strategies are available to help\nsecure your API. This section will explore how to handle CORS (Cross-Origin Resource\nSharing), implement authentication using OAuth2, and protect sensitive data in your\nF astAPI applications.\n5.2.0.1 Handling CORS and Security Policies\nCORS (Cross-Origin Resource Sharing) is a mechanism that allows web browsers to\nmake requests to a domain other than the one that served the original web page. This\nis a common situation for client-side JavaScript, which runs on a browser and needs to\ninteract with a server hosted on a different domain.\nBy default, F astAPI blocks cross-origin requests for security reasons. However, in many\ncases, you'll need to enable CORS to allow frontend applications to interact with your\nF astAPI backend.\nEnabling CORS in F astAPI\nF astAPI makes it easy to handle CORS using the CORSMiddleware from\nstarlette.middleware.cors . Y ou can configure it to define which origins (domains)\nare allowed to make requests to your API.\nHere\u2019s how you can set it up:\n1. Install the necessary package :\npipinstall fastapi[all]\n2. Add CORSMiddleware to your F astAPI app :",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 77,
+    "content": "from fastapi importFastAPI\nfrom starlette.middleware.cors importCORSMiddleware\napp=FastAPI()\n# Allow CORS for specific origins\norigins =[\n\"https://example.com\" ,# Specific domain\n\"http://localhost\" ,# Local development environment\n]\n# Add CORSMiddleware to the app\napp.add_middleware(\nCORSMiddleware,\nallow_origins =origins, # List of allowed origins\nallow_credentials =True,# Allow cookies to be sent\nallow_methods =[\"GET\",\"POST\",\"PUT\",\"DELETE\" ],# Allowed HTTP methods\nallow_headers =[\"*\"],# Allow all headers\n)\n@app.get(\"/items/\" )\ndefread_items ():\nreturn{\"message\" :\"Items retrieved successfully!\" }\nIn the example above:\n\u2022 Theallow_origins list defines which domains can send requests to your API.\n\u2022allow_methods defines which HTTP methods are allowed from the client.\n\u2022allow_headers ensures that the client can send custom headers if needed.\nThis setup ensures that your API remains secure while allowing cross-origin requests\nfrom trusted domains.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 78,
+    "content": "Other Security Headers\nY ou may also need to configure additional security headers in your F astAPI app to\nensure a high level of security . This can include setting up headers like Content\nSecurity Policy (CSP) ,Strict-T ransport-Security (HSTS) , and X-F rame-\nOptions . These headers help mitigate attacks like Cross-Site Scripting (XSS) and\nClickjacking.\nWhile F astAPI doesn\u2019t provide built-in middleware for all of these headers, you can use\ntheStarlette framework or third-party libraries to configure them as needed.\n5.2.0.2 Authentication with OAuth2\nAuthentication is the process of verifying the identity of a user or client. OAuth2 is\na popular standard for authorization, which allows third-party applications to access\nresources on behalf of a user.\nF astAPI supports OAuth2 and can integrate seamlessly with tools such as JWT\n(JSON W eb T okens) to implement token-based authentication.\nOAuth2 Password Flow with JWT T okens\nIn this example, we\u2019ll demonstrate how to implement OAuth2 authentication using the\npassword flow, where users provide their credentials (username and password), and in\nexchange, they receive a JWT token.\n1. Install the required packages :\npipinstall fastapi[all]python-jose\n2. Define authentication models :",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 79,
+    "content": "from pydantic importBaseModel\n# Define the Pydantic model for user authentication\nclass User(BaseModel):\nusername: str\npassword: str\n# Model to represent the token received after authentication\nclass Token(BaseModel):\naccess_token: str\ntoken_type: str\n1. Create functions for password authentication :\nfrom fastapi importDepends, HTTPException\nfrom fastapi.security importOAuth2PasswordBearer\nfrom passlib.context importCryptContext\nfrom datetime importdatetime, timedelta\nimport jwt\n# OAuth2PasswordBearer is used to extract the token from the request header\noauth2_scheme =OAuth2PasswordBearer(tokenUrl =\"token\")\n# Password hashing context\npwd_context =CryptContext(schemes =[\"bcrypt\" ], deprecated =\"auto\")\n# Secret key for encoding/decoding JWT\nSECRET_KEY =\"mysecretkey\"",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 80,
+    "content": "# Fake user database for demo\nfake_users_db ={\n\"johndoe\" : {\n\"username\" :\"johndoe\" ,\n\"password\" : pwd_context .hash(\"password123\" ),# Hashed password\n}\n}\n# Function to verify the password\ndefverify_password (plain_password, hashed_password):\nreturnpwd_context .verify(plain_password, hashed_password)\n# Function to get a user from the fake database\ndefget_user (db, username: str):\nifusername indb:\nreturndb[username]\nreturn None\n# Function to create an access token (JWT)\ndefcreate_access_token (data:dict, expires_delta: timedelta =\ntimedelta(minutes =15)): ,\u2192\nto_encode =data.copy()\nexpire=datetime .utcnow() +expires_delta\nto_encode .update({ \"exp\": expire})\nencoded_jwt =jwt.encode(to_encode, SECRET_KEY, algorithm =ALGORITHM)\nreturnencoded_jwt\n1. Implement the /token endpoint to authenticate users :",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 81,
+    "content": "from fastapi importFastAPI, Depends\nfrom fastapi.security importOAuth2PasswordRequestForm\napp=FastAPI()\n@app.post(\"/token\" , response_model =Token)\nasync deflogin_for_access_token (form_data: OAuth2PasswordRequestForm =Depends()):\nuser=get_user(fake_users_db, form_data .username)\nif notuser or notverify_password(form_data .password, user[ \"password\" ]):\nraiseHTTPException(status_code =401, detail =\"Invalid credentials\" )\n# Generate access token\naccess_token =create_access_token(data ={\"sub\": form_data .username})\nreturn{\"access_token\" : access_token, \"token_type\" :\"bearer\" }\nIn the code above:\n\u2022 The/token endpoint authenticates a user based on the username and password\nsent via the OAuth2 password flow.\n\u2022 The JWT access token is created with an expiration time and returned as part of\nthe response.\n\u2022 The token is signed with the secret key ( SECRET_KEY ) and can be used to\nauthenticate subsequent requests.\nUsing OAuth2 Password Flow in Protected Endpoints\nT o protect routes using OAuth2 authentication, you can use the Depends method with\ntheOAuth2PasswordBearer class to extract the JWT token from the request.\nExample of a protected route:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 82,
+    "content": "from fastapi importSecurity\n# Dependency to get the current user from the token\ndefget_current_user (token: str=Depends(oauth2_scheme)):\ncredentials_exception =HTTPException(\nstatus_code =401,\ndetail=\"Could not validate credentials\" ,\nheaders={\"WWW-Authenticate\" :\"Bearer\" },\n)\ntry:\npayload =jwt.decode(token, SECRET_KEY, algorithms =[ALGORITHM])\nusername: str=payload.get(\"sub\")\nifusername is None:\nraisecredentials_exception\nreturnusername\nexceptjwt.PyJWTError:\nraisecredentials_exception\n@app.get(\"/protected\" )\nasync defprotected_route (current_user: str=Depends(get_current_user)):\nreturn{\"message\" :f\"Hello, {current_user }. You have access to this route!\" }\nIn this example:\n\u2022 Theprotected_route is protected by the OAuth2PasswordBearer\nauthentication.\n\u2022 Theget_current_user function decodes the JWT token and verifies its\nauthenticity .",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 83,
+    "content": "5.2.0.3 Protecting Sensitive Data\nWhen dealing with sensitive data, it\u2019s essential to adopt measures to ensure its\nconfidentiality , integrity , and availability . F astAPI offers several strategies to protect\nsensitive data both during transmission and storage.\n1. Use HTTPS\nAlways use HTTPS instead of HTTP for secure communication. HTTPS\nencrypts data during transmission, protecting it from man-in-the-middle (MITM)\nattacks.\nIn production, configure your web server (e.g., Nginx, Apache) or F astAPI\u2019s ASGI\nserver (Uvicorn) to serve your application over HTTPS.\n2. Hashing Passwords\nNever store passwords in plaintext. Always hash passwords using a strong\nalgorithm such as bcrypt . F astAPI integrates well with the Passlib library ,\nwhich supports various hashing algorithms. In the example above, passwords are\nhashed using bcrypt before storage.\n3. Encrypt Sensitive Data\nF or extra security , you can encrypt sensitive data stored in databases, ensuring\nthat it remains safe even if the database is compromised. Use libraries like\ncryptography to implement encryption and decryption.\n4. Use Environment V ariables\nStore sensitive configuration data, such as secret keys and database credentials,\nin environment variables instead of hardcoding them in your application. Use\nlibraries like python-dotenv to load environment variables from .env files in\ndevelopment.",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 84,
+    "content": "Conclusion\nIn this section, we covered essential security practices for F astAPI applications:\n1. Handling CORS and security policies : W e explored how to enable and\nconfigure CORS to allow cross-origin requests while maintaining security , as well\nas how to set additional HTTP security headers.\n2. Authentication with OAuth2 : W e demonstrated how to implement OAuth2\nauthentication using JWT tokens, protecting API routes by validating tokens and\nissuing them upon successful login.\n3. Protecting sensitive data : W e discussed strategies for protecting sensitive\ndata, such as using HTTPS, hashing passwords, encrypting data, and using\nenvironment variables for storing secret information.\nBy following these security best practices, you can ensure that your F astAPI\napplication is both secure and performant, capable of handling authentication and\nprotecting sensitive data effectively .",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 85,
+    "content": "Chapter 6\nBuilding Microservices with F astAPI\n6.1 Designing Microservices with F astAPI\nMicroservices architecture is an approach to software design that structures an\napplication as a collection of loosely coupled, independently deployable services.\nThis approach contrasts with monolithic architectures, where all components of an\napplication are tightly integrated. Microservices offer better scalability , flexibility , and\nmaintainability , especially when building large-scale distributed systems.\nF astAPI, with its performance, simplicity , and ease of integration, is an ideal choice\nfor designing and implementing microservices. In this section, we will explore the\ncore principles of microservices architecture and how to scale F astAPI applications\neffectively .\n6.1.1 Principles of Microservices Architecture\nDesigning a microservices-based application requires understanding and applying\nseveral key principles. Below, we outline these principles, which guide the design,",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 86,
+    "content": "development, and deployment of microservices.\n1. Service Independence\nThe cornerstone of microservices is independence. Each microservice should be\nautonomous, with its own codebase, database, and deployment pipeline. This\nallows teams to develop, test, and deploy microservices independently from one\nanother. Microservices should not rely on shared resources or services, except\nwhen necessary . This means that:\n\u2022 Loose Coupling : Each service should communicate with others via well-\ndefined APIs (usually REST or messaging protocols like Kafka, RabbitMQ).\n\u2022 Data Ownership : Each microservice should have its own data store. While\nservices can communicate and share data, they should not share databases\ndirectly .\nF astAPI's ability to create lightweight, isolated APIs makes it an ideal tool for\nbuilding such independent microservices. Each service can be developed, deployed,\nand scaled independently .\n2. Single Responsibility Principle (SRP)\nMicroservices are designed around specific business functions, each with a single\nresponsibility . By applying SRP , each microservice will focus on a single task or\ndomain. This makes services more maintainable and easier to understand.\nF or example, a service might handle user authentication, another service might\nhandle payment processing, and yet another might deal with notifications. The\ngoal is to ensure that each service has one, clearly defined purpose.\nIn F astAPI, you can use routers to split your code based on logical groupings.\nThis ensures that each microservice is cleanly divided into distinct sections,\nmaking it easier to maintain.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 87,
+    "content": "3. Scalability\nMicroservices are inherently designed to scale. Since each service is independent,\nit can be scaled horizontally to meet demand. This means you can deploy\nmultiple instances of the service without affecting other services in the system.\nIn a microservices architecture, scaling should be focused on individual services\nbased on demand. F or example, if the user authentication service is under heavy\nload but the notification service is not, you can scale the authentication service\nindependently , rather than scaling the entire application.\nWith F astAPI, you can take advantage of its high performance to handle a large\nnumber of requests e\ufb00iciently . Additionally , when scaling horizontally , you can\ndistribute the load among multiple F astAPI application instances and even across\nmultiple servers.\n4. Communication via APIs\nIn a microservices architecture, services communicate with each other\nthrough well-defined APIs. The communication typically occurs over HTTP ,\nusing RESTful APIs, or via messaging systems like Kafka or RabbitMQ for\nasynchronous communication.\nF astAPI\u2019s support for automatic OpenAPI documentation means that each\nservice's API can be easily defined and consumed by other services. Y ou can also\nexpose real-time communication using W ebSockets or GraphQL if needed.\n\u2022 RESTful APIs : F astAPI makes it easy to create REST APIs that other\nmicroservices can consume.\n\u2022 Asynchronous Communication : When designing microservices that need\nto communicate asynchronously , F astAPI's async support can handle high\nvolumes of concurrent requests and messages.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 88,
+    "content": "5. F ault Isolation\nMicroservices architecture ensures that if one service fails, it doesn\u2019t take down\nthe entire system. F ault isolation is a critical aspect of designing microservices.\n\u2022 Circuit Breaker Pattern : Y ou can implement circuit breakers in your\nservices to detect failures and stop cascading failures in the system.\n\u2022 Retries & Timeouts : When calling other services, ensure proper error\nhandling, retries, and timeouts are implemented.\nF astAPI integrates well with middleware that can help you monitor and handle\nfailures gracefully . F or example, you could use third-party libraries for circuit\nbreaking, retries, or timeouts.\n6. Automation of CI/CD Pipeline\nMicroservices benefit from automated build, test, and deployment pipelines.\nEach service should have its own Continuous Integration (CI) and Continuous\nDeployment (CD) pipeline, which automates building, testing, and deploying\nservices.\nThis allows teams to quickly and safely deploy new versions of a service without\naffecting others in the system. F astAPI services can be integrated with CI/CD\ntools such as Jenkins, GitLab CI, and GitHub Actions to streamline the\ndeployment process.\n7. Distributed Data Management\nIn a monolithic system, a single database often serves all components. In\nmicroservices, however, each service typically manages its own data. This means\nthat each service must maintain its own data store, whether that be a SQL\ndatabase, NoSQL database, or other storage options.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 89,
+    "content": "\u2022 Event-Driven Architecture : T o keep data in sync between services, event-\ndriven architectures are commonly used, where services emit events that\nother services can listen to.\n\u2022 Data Duplication : It's common to have some level of data duplication in\nmicroservices. Services can replicate certain data elements they need locally\nand sync them when necessary .\n6.1.2 Scaling F astAPI Applications\nScalability is one of the key advantages of microservices, and F astAPI is designed to\nhandle it well. When your application needs to grow to handle increased load, you\ncan scale it by increasing the number of instances or distributing the services across\nmultiple machines.\nHere are some best practices for scaling F astAPI applications effectively:\n1. Horizontal Scaling\nOne of the simplest ways to scale a F astAPI application is through horizontal\nscaling, where you deploy multiple instances of the same service. This is\nparticularly useful when you need to handle high tra\ufb00ic or large numbers of\nrequests.\n\u2022 Load Balancing : Deploy multiple F astAPI instances behind a load\nbalancer (e.g., Nginx, HAProxy) to distribute incoming requests evenly . This\nensures that no single instance is overwhelmed.\n\u2022 Containerization with Docker : F astAPI services can be easily\ncontainerized using Docker, which allows you to spin up multiple instances\nof a service quickly .",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 90,
+    "content": "\u2022 Kubernetes : F or larger, distributed systems, Kubernetes is a powerful\norchestration platform for deploying, scaling, and managing microservices\nacross clusters of servers. F astAPI can be deployed in a Kubernetes\nenvironment to ensure scalability and resilience.\n2. Asynchronous Processing\nAsynchronous programming in F astAPI is one of the reasons it performs so well\nunder load. Y ou can use async def functions to handle tasks like querying\ndatabases or calling external APIs without blocking the main thread.\n\u2022 Async I/O : F astAPI supports asynchronous I/O out of the box with\nPython\u2019s asyncio . This allows F astAPI to handle many requests\nsimultaneously without being blocked by slow operations (e.g., database\nqueries or external HTTP requests).\n\u2022 T ask Queues : F or long-running tasks, you can use task queues such as\nCelery or RQ to handle background tasks asynchronously , keeping the\nmain API responsive.\n3. Caching\nCaching can significantly reduce the load on your services and increase their\nresponsiveness. F astAPI supports caching strategies such as in-memory caching\nwithcachetools , or using external caching systems like Redis .\n\u2022 API Caching : Cache the results of frequent or expensive API calls to\nreduce the need for repeated computations or database queries.\n\u2022 Database Caching : Use caching to store frequently accessed database\nresults, reducing load on your database and improving performance.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 91,
+    "content": "4. Monitoring and Metrics\nT o scale effectively , you need to monitor the health and performance of your\nF astAPI applications. F astAPI supports various monitoring tools that provide\nvisibility into your service\u2019s performance, resource usage, and error rates.\n\u2022 Prometheus and Grafana are popular tools for monitoring\nmicroservices. Y ou can expose metrics from F astAPI with libraries like\nprometheus_fastapi_instrumentator .\n\u2022 Distributed T racing with tools like Jaeger helps you track the flow\nof requests through your system, identify bottlenecks, and optimize\nperformance.\n5. Microservice-Oriented Architecture\nWhen designing F astAPI applications as microservices, ensure that you structure\nthem in a way that each service is independently deployable, maintainable, and\nscalable.\n\u2022 API Gateway : In a microservices architecture, an API Gateway (e.g.,\nKong, Nginx, or A WS API Gateway) can serve as a reverse proxy that\nroutes requests to appropriate services.\n\u2022 Service Discovery : When scaling, services need to know where to send\nrequests. T ools like Consul or Eureka can help with service discovery .\nConclusion\nDesigning and scaling microservices with F astAPI involves following several\ncore principles, such as service independence, clear boundaries, scalability , and\ncommunication through APIs. F astAPI is an ideal framework for building",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 92,
+    "content": "high-performance microservices, offering excellent support for asynchronous\nprogramming, easy deployment, and integration with various tools for scaling and\nmonitoring. By adhering to these principles and leveraging F astAPI\u2019s powerful\nfeatures, you can build resilient and scalable microservices that meet the needs of\nmodern applications.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 93,
+    "content": "6.2 Inter-Service Communication\nIn a microservices architecture, different services need to communicate with each\nother to perform complex tasks. This communication can happen synchronously or\nasynchronously , depending on the requirements of the system. The services may need\nto exchange data or trigger actions in other services. This section will explore various\nmethods for inter-service communication, focusing on two common patterns: using\nRedis and RabbitMQ for asynchronous communication, and working with an API\nGateway for synchronous communication.\n6.2.1 Using Redis and RabbitMQ for Service-to-Service\nCommunication\nWhen building microservices, it's crucial to consider how services will communicate\nwith each other. The two main types of communication patterns are synchronous\ncommunication (e.g., REST APIs) and asynchronous communication (e.g.,\nmessage queues). In microservices, asynchronous communication is often preferred for\ndecoupling services and improving performance, particularly when services need to\nhandle tasks in the background or communicate in a non-blocking manner.\n1. Redis for Inter-Service Communication\nRedis is an open-source, in-memory data store often used as a caching layer, but\nit also serves as an excellent message broker for service-to-service communication\nin microservices architectures. It allows microservices to communicate\nasynchronously and e\ufb00iciently .\n\u2022 Pub/Sub (Publish/Subscribe) Messaging : Redis supports a Pub/Sub\nmessaging pattern where services can publish messages to a \u201dchannel,\u201d and",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 94,
+    "content": "other services can subscribe to those channels to receive updates. This\npattern is well-suited for event-driven architectures where services need to\nreact to certain events in the system.\n\u2022 Using Redis with F astAPI : Redis can be integrated with F astAPI to\nfacilitate asynchronous communication between services. Y ou can use the\nredis-py library to interface with Redis from your F astAPI application.\nExample of using Redis for Pub/Sub with F astAPI:\nimport redis\nfrom fastapi importFastAPI\napp=FastAPI()\n# Connect to Redis server\nredis_client =redis.Redis(host ='localhost' , port=6379, db=0)\n# Publisher - Publishing messages to a channel\n@app.post(\"/publish/ {message} \")\nasync defpublish_message (message: str):\nredis_client .publish( \"my_channel\" , message)\nreturn{\"status\" :\"Message published\" }\n# Subscriber - Subscribing to a channel\ndefredis_listener ():\npubsub=redis_client .pubsub()\npubsub.subscribe( \"my_channel\" )\nformessage inpubsub.listen():\nifmessage[ \"type\"]==\"message\" :\nprint(f\"Received message: {message[ 'data']}\")\n# Start a listener in a separate thread (ideally in the background)",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 95,
+    "content": "import threading\nthreading .Thread(target =redis_listener, daemon =True).start()\nIn this example:\n\u2013The publisher ( /publish/{message} endpoint) sends messages to a\nRedis channel called my_channel .\n\u2013The subscriber listens for messages on this channel and processes them\nasynchronously .\n2. RabbitMQ for Asynchronous Communication\nRabbitMQ is a popular message broker that supports message queuing and\npub/sub messaging patterns. It is used for asynchronous communication\nbetween services, particularly when services need to queue tasks for processing\nin the background.\n\u2022 Message Queuing : In a message queuing model, services can send\nmessages to a queue, and consumers (other services) can process the\nmessages at their own pace. RabbitMQ allows for reliable message delivery ,\nmeaning that messages won't be lost if the consuming service is down.\n\u2022 Using RabbitMQ with F astAPI : F astAPI can integrate with RabbitMQ\nby using the pika library , which provides an easy interface for interacting\nwith RabbitMQ.\nExample of sending a message to a RabbitMQ queue using F astAPI:\nimport pika\nfrom fastapi importFastAPI\napp=FastAPI()",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 96,
+    "content": "# Connect to RabbitMQ\nconnection =\npika.BlockingConnection(pika .ConnectionParameters(host ='localhost' )) ,\u2192\nchannel =connection .channel()\n# Declare a queue\nchannel.queue_declare(queue ='task_queue' , durable =True)\n# Producer - Sending messages to a queue\n@app.post(\"/send_task/ {task}\")\nasync defsend_task (task:str):\nchannel.basic_publish(\nexchange ='',\nrouting_key ='task_queue' ,\nbody=task,\nproperties =pika.BasicProperties(\ndelivery_mode =2,# Make the message persistent\n)\n)\nreturn{\"status\" :\"Task sent\" }\nconnection .close()\nIn this example:\n\u2013The/send_task/{task} endpoint sends messages to a queue called\ntask_queue .\n\u2013The messages are persistent (using delivery_mode=2 ), meaning they\nwill be saved to disk until they are processed by a consumer.\nT o consume messages, you would write a separate service that listens to the\ntask_queue and processes the messages asynchronously .",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 97,
+    "content": "Example of a consumer that listens for messages:\ndefcallback (ch, method, properties, body):\nprint(f\"Received task: {body.decode() }\")\n# Consumer - Processing messages from a queue\ndefstart_consumer ():\nchannel.basic_consume(queue ='task_queue' , on_message_callback =callback,\nauto_ack =True) ,\u2192\nprint('Waiting for messages. To exit press CTRL+C' )\nchannel.start_consuming()\nstart_consumer()\nIn this consumer example:\n\u2013The consumer listens to the task_queue and processes the messages\nasynchronously .\n6.2.2 W orking with an API Gateway\nIn a microservices architecture, an API Gateway serves as the entry point for external\nclients and aggregates requests to various services. The API Gateway routes client\nrequests to the appropriate backend services and can also provide features such as\nauthentication, rate limiting, logging, and load balancing.\nAn API Gateway helps centralize communication and provides a single point of entry\ninto the system, making it easier to manage and scale microservices.\n1. Role of API Gateway\nThe API Gateway acts as a reverse proxy for incoming requests. Instead of clients\ncalling individual services directly , all client requests are routed through the API",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 98,
+    "content": "Gateway . The API Gateway then forwards requests to the relevant microservices\nand returns the response to the client.\n\u2022 Routing : The API Gateway is responsible for routing requests to the\nappropriate microservice based on the URL, HTTP method, and headers.\n\u2022 Authentication and Authorization : The API Gateway can handle\nsecurity concerns such as OAuth2, JWT tokens, and user authentication.\nIt can forward authentication data to the backend services or handle it\ncentrally .\n\u2022 Aggregation : If a client needs data from multiple services, the API\nGateway can aggregate responses from multiple microservices and send them\nback as a single response.\n2. W orking with F astAPI and API Gateway\nWhile F astAPI doesn't come with a built-in API Gateway , it can be used in\nconjunction with API Gateway solutions such as Kong ,Nginx , or A WS API\nGateway to provide these features. These API Gateway solutions help route\nrequests to the right services and offer additional functionality .\n\u2022 Kong : Kong is a widely used open-source API Gateway that can route\nrequests to F astAPI microservices, provide authentication, load balancing,\nand more.\n\u2022 Nginx : Nginx is a high-performance web server that can also serve as an\nAPI Gateway , handling load balancing and reverse proxying for F astAPI\nservices.\nExample using F astAPI with Nginx as an API Gateway:\n\u2022 Install and configure Nginx to route requests to different F astAPI services.",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 99,
+    "content": "\u2022 Define location blocks in Nginx to proxy requests to F astAPI applications\nrunning on different ports or containers.\nserver{\nlisten80;\nlocation /users/ {\nproxy_pass http://user_service:8001 ;\n}\nlocation /orders/ {\nproxy_pass http://order_service:8002 ;\n}\n}\nIn this configuration:\n\u2022 Requests to /users/ are forwarded to the F astAPI service running at\nuser_service:8001 .\n\u2022 Requests to /orders/ are forwarded to the F astAPI service running at\norder_service:8002 .\n3. Benefits of API Gateway in Microservices\n\u2022 Centralized Management : An API Gateway centralizes the handling of\ncross-cutting concerns such as security , rate limiting, caching, and logging,\nensuring consistency across services.\n\u2022 Security : It can handle authentication, such as OAuth2 or JWT validation,\nbefore requests are forwarded to the backend services.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 100,
+    "content": "\u2022 Rate Limiting and Throttling : API Gateways can impose limits on how\nmany requests a user or service can make to prevent overloading backend\nservices.\nConclusion\nInter-service communication is a critical aspect of microservices architectures.\nUsing tools like Redis and RabbitMQ allows F astAPI services to communicate\nasynchronously , improving performance and scalability . Redis provides simple and fast\nmessage brokering through the Pub/Sub pattern, while RabbitMQ supports message\nqueuing for reliable background task processing. Additionally , an API Gateway helps\ncentralize communication, route requests to the appropriate services, and manage\ncross-cutting concerns such as security and rate limiting. By utilizing these tools and\npatterns, you can build e\ufb00icient, scalable, and reliable microservices with F astAPI.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 101,
+    "content": "Chapter 7\nDeploying F astAPI in Production\n7.1 Running F astAPI with Gunicorn and Uvicorn\nWhen deploying F astAPI applications in a production environment, it's crucial to use\nan ASGI server (Asynchronous Server Gateway Interface) that is capable of handling\nmultiple requests concurrently and e\ufb00iciently . F astAPI is built on top of Starlette ,\nwhich is an ASGI-based framework. Therefore, F astAPI applications need an ASGI-\ncompatible server to run in production, and two of the most commonly used ASGI\nservers are Uvicorn and Gunicorn .\nThis section will compare Uvicorn and Gunicorn in the context of F astAPI, discuss\ntheir respective strengths, and guide you through the process of setting up a secure\nproduction environment for F astAPI.\n7.1.1 Comparing Uvicorn vs. Gunicorn\nUvicorn\nUvicorn is an ASGI server designed for fast performance and is especially suited for",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 102,
+    "content": "asynchronous web applications. It\u2019s written in Python and relies on uvloop and\nhttptools , which provide high-performance networking and HTTP handling.\n\u2022 Asynchronous Support : Uvicorn is inherently designed for asynchronous web\napplications, which makes it ideal for F astAPI. Since F astAPI heavily utilizes\nasynchronous programming ( async def ), Uvicorn can handle many requests\nconcurrently without blocking, resulting in highly e\ufb00icient handling of multiple\nsimultaneous connections.\n\u2022 Performance : Uvicorn provides excellent performance, especially for high-\nthroughput applications. It is particularly well-suited for real-time applications,\nW ebSockets, and APIs that require long-lived connections. It is fast and\nlightweight, optimized for modern HTTP workloads.\n\u2022 Use Case : Uvicorn is typically used as the application server in smaller-scale\ndeployments or environments where asynchronous I/O and high concurrency are\ncrucial.\nGunicorn\nGunicorn (Green Unicorn) is a widely-used Python WSGI (W eb Server Gateway\nInterface) HTTP server. It works with synchronous Python web frameworks like Flask,\nDjango, and others. Gunicorn is often used with Uvicorn as the worker class to serve\nF astAPI applications.\n\u2022 Synchronous vs. Asynchronous : Gunicorn itself is synchronous, but it can\nbe configured to work with asynchronous workers like Uvicorn or Gevent. This\nmakes it versatile and capable of handling both synchronous and asynchronous\napplications.",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 103,
+    "content": "\u2022 W orker Models : Gunicorn can spawn multiple workers (processes), which can\nbe configured to handle different types of tasks. Gunicorn can also handle load\nbalancing between these workers.\n\u2022 Scalability : Since Gunicorn runs multiple workers, it can scale horizontally\nacross multiple CPU cores. When combined with asynchronous workers like\nUvicorn, it offers the best of both worlds: the concurrency of asynchronous\nworkers and the ability to scale using multiple processes.\n\u2022 Use Case : Gunicorn is often used in more robust or larger-scale production\nenvironments where high concurrency is required along with the ability to scale\nacross multiple CPUs and handle a variety of workloads.\n7.1.2 Setting Up a Secure Production Environment\nWhen deploying F astAPI with Uvicorn and Gunicorn, it\u2019s essential to ensure that the\ndeployment is secure and optimized for production use. Below are the key steps and\nbest practices to set up a secure and e\ufb00icient F astAPI production environment.\n\u2022 Step 1: Install Uvicorn and Gunicorn\nFirst, you'll need to install both Uvicorn and Gunicorn . While Uvicorn is\nrequired to run F astAPI, Gunicorn is used to run Uvicorn workers in a production\nsetting.\npipinstall gunicorn uvicorn\n\u2022 Step 2: Running F astAPI with Uvicorn\nT o run a F astAPI app with Uvicorn , you can use the following command:",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 104,
+    "content": "uvicorn app:app --host0.0.0.0--port8000--reload\n\u2013app:app : Refers to the F astAPI application instance in the app.py file.\n\u2013--host 0.0.0.0 : Binds the server to all available network interfaces.\n\u2013--port 8000 : Specifies the port to listen on.\n\u2013--reload : Enables auto-reload during development (not recommended for\nproduction).\nF or production, you should remove --reload and ensure the server is bound\nsecurely .\n\u2022 Step 3: Running F astAPI with Gunicorn and Uvicorn W orkers\nT o run F astAPI with Gunicorn using Uvicorn workers, execute the following\ncommand:\ngunicorn -w4-kuvicorn.workers.UvicornWorker app:app --host0.0.0.0--port\n8000 ,\u2192\n\u2013-w 4 : Specifies the number of worker processes. Adjust this based on the\nnumber of available CPU cores.\n\u2013-k uvicorn.workers.UvicornWorker : Configures Gunicorn to use Uvicorn\nworkers for asynchronous processing.\n\u2013app:app : Refers to the F astAPI application instance.\n\u2013--host 0.0.0.0 --port 8000 : Specifies the binding for the server.",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 105,
+    "content": "\u2022 Step 4: Enabling HTTPS\nIn a production environment, it is critical to serve your API over HTTPS to\nencrypt data in transit and ensure the security of sensitive information. Y ou\ncan configure HTTPS in various ways, but a common approach is to use Nginx\nas a reverse proxy to manage SSL/TLS encryption, while Gunicorn serves the\napplication.\n1. Generate SSL Certificates : Y ou can generate SSL certificates using Let's\nEncrypt for free, or use a third-party provider.\n2. Set Up Nginx : Configure Nginx to act as a reverse proxy , forwarding\nrequests to Gunicorn.\nExample Nginx configuration for SSL:\nserver{\nlisten443ssl;\nserver_name yourdomain.com ;\nssl_certificate /etc/ssl/certs/yourdomain.com.crt ;\nssl_certificate_key /etc/ssl/private/yourdomain.com.key ;\nlocation /{\nproxy_pass http://127.0.0.1:8000 ;# Forward traffic to Gunicorn\nproxy_set_header Host$host;\nproxy_set_header X-Real-IP $remote_addr ;\nproxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for ;\nproxy_set_header X-Forwarded-Proto $scheme;\n}\n}",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 106,
+    "content": "This configuration will ensure that Nginx handles SSL encryption and forwards\nrequests to your F astAPI application running on Gunicorn.\n1. Redirect HTTP to HTTPS : T o ensure that users always connect over\nHTTPS, you can configure Nginx to redirect all HTTP tra\ufb00ic to HTTPS.\nserver{\nlisten80;\nserver_name yourdomain.com ;\nreturn301https:// $server_name$request_uri ;\n}\n\u2022 Step 5: Performance T uning\nOptimizing F astAPI for production requires considering several factors such as\nCPU, memory , and request handling. Here are some key tips for performance\ntuning:\n\u2013 Set the Number of W orkers Appropriately : The number of Gunicorn\nworkers should be set based on the CPU resources available. A general\nguideline is to set workers to 2 * (CPU cores) + 1 .\nF or example, if you have a machine with 4 CPU cores:\ngunicorn -w9-kuvicorn.workers.UvicornWorker app:app --host0.0.0.0\n--port8000 ,\u2192\n\u2013 Optimize Uvicorn W orkers : Uvicorn works best with asyncio . Make\nsure your F astAPI application is written with asynchronous endpoints (using\nasync def ), so the server can handle many requests concurrently .",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 107,
+    "content": "\u2013 Load Balancing : If you're deploying to a cloud environment or across\nmultiple servers, you may want to set up a load balancer to distribute\nrequests across multiple instances of your F astAPI app. T ools like NGINX\nor cloud-native solutions (e.g., A WS ELB, Google Cloud Load Balancer) can\nhelp balance the load.\n\u2022 Step 6: Monitoring and Logging\nIn a production environment, it\u2019s essential to monitor your application for\nperformance, availability , and errors. Integrating logging and monitoring tools\nsuch as Prometheus ,Grafana , or ELK stack can help you track the health of\nyour F astAPI application.\n\u2013 Logging : Ensure that you have appropriate logging in place for debugging\nand monitoring. F astAPI allows for easy integration with Python\u2019s logging\nlibrary .\nimport logging\nlogging.basicConfig(level =logging.INFO)\nlogger=logging.getLogger( \"uvicorn\" )\nlogger.info(\"FastAPI app started\" )\n\u2013 Error Handling : Set up proper error handling for common issues like\ndatabase connection failures, invalid requests, and unauthorized access.\n\u2022 Step 7: Handling Environment V ariables and Secrets\nWhen deploying F astAPI applications in production, it's important to securely\nmanage sensitive data such as API keys, database credentials, and other secrets.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 108,
+    "content": "Use environment variables or a secret management service like A WS\nSecrets Manager or HashiCorp V ault .\nY ou can access environment variables in F astAPI like this:\nimport os\ndb_url=os.getenv(\"DATABASE_URL\" )\nConclusion\nRunning F astAPI with Uvicorn and Gunicorn is an excellent choice for\ndeploying high-performance APIs in a production environment. Uvicorn provides\nfast, asynchronous processing, while Gunicorn allows for scaling through\nmultiple worker processes. T o ensure a secure, e\ufb00icient production environment,\nyou should:\n\u2013 Use HTTPS to encrypt communication with SSL certificates.\n\u2013 Optimize Gunicorn and Uvicorn settings for your server\u2019s resources.\n\u2013 Set up proper monitoring, logging, and error handling.\n\u2013 Consider using an API Gateway for managing tra\ufb00ic and scaling.\nBy following these steps and best practices, you can deploy F astAPI applications\neffectively in production with excellent performance and security .",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 109,
+    "content": "7.2 Deploying F astAPI to Cloud Servers\nIn modern application deployment, cloud infrastructure has become the go-to choice\nfor scaling, flexibility , and high availability . F astAPI, with its asynchronous nature and\nperformance optimizations, is an ideal candidate for cloud deployments. Whether you\u2019re\nusing A WS (Amazon W eb Services) or GCP (Google Cloud Platform) , the\nprocess generally involves containerizing the application using Docker for consistent\ndeployment and scaling across different environments.\nThis section will guide you through the process of deploying F astAPI to cloud servers,\ncovering the use of Docker for containerization and deployment on A WS and GCP .\n7.2.1 Using Docker to Containerize the Application\nContainerization is a process of packaging an application and its dependencies into a\nstandardized unit (a container) that can run consistently across different environments.\nDocker is the most popular containerization tool that allows developers to create,\ndeploy , and run applications in containers.\n\u2022 Step 1: Install Docker\nT o get started with Docker, you need to install it on your development machine.\nDocker is available for Windows, macOS, and Linux. F ollow the installation\ninstructions on the o\ufb00icial Docker website:\n\u2013 Docker for Windows :https://www.docker.com/products/\ndocker-desktop\n\u2013 Docker for macOS :https://www.docker.com/products/\ndocker-desktop\n\u2013 Docker for Linux :https://docs.docker.com/engine/install/",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 110,
+    "content": "Once Docker is installed, you can verify the installation by running the following\ncommand in your terminal:\ndocker--version\n\u2022 Step 2: Create a Dockerfile\nA Dockerfile is a script that contains instructions on how to build a Docker\nimage for your application. Here\u2019s an example of a simple Dockerfile for deploying\na F astAPI application:\n# Use an official Python runtime as a parent image\nFROMpython:3.9-slim\n# Set the working directory inside the container\nWORKDIR /app\n# Copy the current directory contents into the container at /app\nCOPY./app\n# Install any needed dependencies\nRUNpipinstall --no-cache-dir -rrequirements.txt\n# Expose the application on port 8000\n# Command to run the FastAPI application with Uvicorn\nCMD[\"uvicorn\" ,\"app:app\" ,\"--host\" ,\"0.0.0.0\" ,\"--port\" ,\"8000\"]\nExplanation of the Dockerfile:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 111,
+    "content": "\u2013 FROM python:3.9-slim : Specifies the base image to use, in this case, the\no\ufb00icial Python 3.9 image.\n\u2013WORKDIR /app : Sets the working directory in the container where the\napp\u2019s files will reside.\n\u2013 COPY . /app : Copies the contents of your local project directory to the\n/app directory in the container.\n\u2013 RUN pip install --no-cache-dir -r requirements.txt : Installs\ndependencies defined in your requirements.txt file.\n\u2013 EXPOSE 8000 : Exposes port 8000, which F astAPI will listen to.\n\u2013 CMD [\u201duvicorn\u201d, \u201dapp:app\u201d, \u201d--host\u201d, \u201d0.0.0.0\u201d, \u201d--port\u201d, \u201d8000\u201d] :\nDefines the command to run the F astAPI app using Uvicorn.\n\u2022 Step 3: Build and Run the Docker Container\nAfter creating the Dockerfile, you can build the Docker image using the following\ncommand:\ndockerbuild-tfastapi-app .\nThis command will build the image and tag it as fastapi-app .\nOnce the image is built, you can run the container:\ndockerrun-d-p8000:8000fastapi-app\nThis will start the F astAPI application inside the container, and it will be\naccessible on port 8000 of your machine.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 112,
+    "content": "\u2022 Step 4: T est the Container Locally\nBefore deploying to the cloud, you can verify that your F astAPI application is\nrunning correctly by navigating to http://localhost:8000 in your browser. Y ou\nshould see the F astAPI documentation or the response from your API endpoints.\nIf you access http://localhost:8000/docs , you should see the automatically\ngenerated Swagger UI for your F astAPI application.\n7.2.2 Deploying on A WS (Amazon W eb Services)\nAmazon W eb Services (A WS) provides a range of cloud services for deploying and\nmanaging applications. F or F astAPI, you can deploy your containerized application on\nAmazon Elastic Container Service (ECS) or A WS Elastic Beanstalk , among\nother services.\n\u2022 Step 1: Push Docker Image to Amazon Elastic Container Registry\nBefore deploying your F astAPI app on A WS, you need to upload your Docker\nimage to Amazon ECR (Elastic Container Registry), which is a fully managed\ncontainer registry service.\n1. Create a repository in Amazon ECR :\n\u2013 Go to the Amazon ECR console .\n\u2013 Click Create repository , give it a name (e.g., fastapi-app ), and\ncreate the repository .\n2. Authenticate Docker to ECR :\nRun the following A WS CLI command to authenticate Docker to your ECR\nregistry:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 113,
+    "content": "awsecrget-login-password --region us-east-1 |dockerlogin--username\nAWS--password-stdin <aws_account_id>.dkr.ecr.us-east-1.amazonaws.com ,\u2192\n3. T ag the Docker Image :\nT ag your Docker image to match the ECR repository URL:\ndockertagfastapi-app:latest\n<aws_account_id>.dkr.ecr.us-east-1.amazonaws.com/fastapi-app:latest ,\u2192\n4. Push the Docker Image to ECR :\nFinally , push the tagged image to your ECR repository:\ndockerpush\n<aws_account_id>.dkr.ecr.us-east-1.amazonaws.com/fastapi-app:latest ,\u2192\n\u2022 Step 2: Deploy on ECS (Elastic Container Service)\nOnce your Docker image is in Amazon ECR, you can deploy it using Amazon\n1. Create an ECS Cluster :\n\u2013 Go to the Amazon ECS console and create a new ECS cluster\n(F argate is a good option for serverless scaling).\n2. Create a T ask Definition :\n\u2013 Create a new ECS task definition that points to your container in ECR.\n3. Run the T ask in ECS :\n\u2013 Use your ECS cluster to run the F astAPI container, and configure any\nscaling or networking settings as required.",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 114,
+    "content": "4. Set Up Load Balancer (Optional) :\n\u2013 If necessary , set up an Elastic Load Balancer (ELB) to distribute\nincoming tra\ufb00ic to the ECS service.\n\u2022 Step 3: Configure Security Groups and Networking\nEnsure that your ECS instance has the correct security group settings and is\naccessible over the appropriate port (usually 80 or443 for HTTP/HTTPS). Y ou\ncan also set up a custom domain with Route 53 for a more user-friendly URL.\n7.2.3 Deploying on GCP (Google Cloud Platform)\nGoogle Cloud Platform (GCP) offers powerful tools for deploying containerized\napplications through Google Kubernetes Engine (GKE) or Google Cloud Run .\n\u2022 Step 1: Push Docker Image to Google Container Registry (GCR)\nGoogle Cloud provides Google Container Registry (GCR) for storing Docker\nimages.\n1. T ag the Docker Image :\nT ag your Docker image to match the GCR repository URL:\ndockertagfastapi-app:latest gcr.io/<your-project-id>/fastapi-app:latest\n2. Push Docker Image to GCR :\nPush your tagged image to Google Cloud\u2019s container registry:\ndockerpushgcr.io/<your-project-id>/fastapi-app:latest",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 115,
+    "content": "\u2022 Step 2: Deploy on Google Cloud Run\nGoogle Cloud Run is a fully managed compute platform that runs containers in\na serverless environment.\n1. Deploy the Docker Image to Cloud Run :\nY ou can deploy the container directly from the Google Cloud Console or use\nthe following gcloud CLI command:\ncloudrundeployfastapi-app \\\n--image gcr.io/<your-project-id>/fastapi-app:latest \\\n--platform managed \\\n--region us-central1 \\\n--allow-unauthenticated\n2. Configure Domain and SSL :\nAfter deploying, you\u2019ll receive a URL for your service. Y ou can configure a\ncustom domain and set up SSL using Google-managed certificates for secure\ncommunication.\n\u2022 Step 3: Scaling and Monitoring\nOnce deployed, Cloud Run will automatically scale your application based on\nincoming requests. Y ou can monitor your application\u2019s performance using Google\nCloud Monitoring and Cloud Logging to track request rates, error rates, and\nmore.\nConclusion\nDeploying F astAPI to cloud servers involves a series of steps to ensure scalability ,\nsecurity , and performance. Dockerizing your F astAPI application ensures that it can",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 116,
+    "content": "run consistently across different environments, while services like Amazon ECS and\nGoogle Cloud Run allow you to easily scale your application without worrying about\ninfrastructure management.\nBy leveraging containerization with Docker, cloud services like A WS and GCP , and\nfollowing best practices for deployment, you can successfully deploy your F astAPI\napplications to the cloud and ensure that they can handle growing tra\ufb00ic and demands\ne\ufb00iciently .",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 117,
+    "content": "Conclusion\nFinal Review and F urther Learning Resources\nAs we near the end of this practical guide to mastering F astAPI with Python, let\u2019s\ntake a moment to reflect on the key concepts and tools you\u2019ve learned throughout the\nchapters. Additionally , we\u2019ll provide you with resources that will further deepen your\nunderstanding of F astAPI and help you continue learning and growing in the world of\nweb development, APIs, and microservices.\nRecap of Key T akeaways\nIn this book, we covered a broad range of topics related to F astAPI, from the basics of\nsetting up your first application to more advanced topics such as database integration,\nasynchronous operations, and microservices architecture. Below is a recap of the most\ncrucial points from each section:\n1. Why F astAPI?\n\u2022 F astAPI is a high-performance web framework that supports asynchronous\nprogramming, automatic data validation, and interactive API documentation\n(via Swagger UI and ReDoc). It\u2019s an excellent choice for building modern\nAPIs that require fast response times and high concurrency .",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 118,
+    "content": "2. Getting Started with F astAPI\n\u2022 W e installed F astAPI and Uvicorn, set up the first F astAPI application,\nand explored how to run and interact with APIs using Swagger UI and\nReDoc for documentation. F astAPI\u2019s ease of setup and automatic generation\nof documentation are key features that distinguish it from many other\nframeworks.\n3. Building APIs with F astAPI\n\u2022 W e learned how to define routes and work with different HTTP methods\n(GET, POST, PUT, DELETE), dynamic path parameters, and query\nparameters. The simplicity of defining routes in F astAPI makes it easy to\ndevelop clean and maintainable APIs quickly .\n4. Data V alidation with Pydantic\n\u2022 Pydantic models were introduced for data validation, making it easy to\nenforce type checks, automatically validate incoming data, and handle errors\ngracefully . By using Pydantic, we ensure that the data our API handles is\nalways well-structured and validated before any business logic is processed.\n5. Improving Performance with Async\n\u2022 W e explored the difference between synchronous and asynchronous\noperations, and how using async def in F astAPI enables better\nperformance, especially when dealing with high I/O-bound tasks. F astAPI\u2019s\nsupport for asynchronous programming allows for greater scalability and\nresponsiveness under load.\n6. W orking with Databases",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 119,
+    "content": "\u2022 F astAPI\u2019s integration with databases like SQLite and PostgreSQL using\nSQLAlchemy was covered in depth. W e demonstrated how to create CRUD\n(Create, Read, Update, Delete) APIs, and how to manage database sessions\nand transactions e\ufb00iciently . This is a critical part of building dynamic and\ndata-driven applications.\n7. Best Practices for API Design\n\u2022 Best practices like structuring a F astAPI project, managing security concerns\n(authentication, CORS, and sensitive data), and adhering to API design\nprinciples were discussed. Designing APIs that are clean, secure, and\nscalable is essential for long-term success.\n8. Building Microservices with F astAPI\n\u2022 W e learned the key principles of microservices architecture, including\nhow to structure microservices, scale F astAPI applications, and manage\ncommunication between services using tools like Redis and RabbitMQ.\nBuilding microservices can lead to more maintainable and scalable\napplications.\n9. Deploying F astAPI in Production\n\u2022 W e covered the deployment process in detail, including how to set up\nGunicorn and Uvicorn for production environments, and how to\ncontainerize applications using Docker. Additionally , we walked through\nthe process of deploying F astAPI applications to cloud platforms like A WS\nand GCP , ensuring that your API can scale and run securely in production\nenvironments.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 120,
+    "content": "By following this book, you have gained practical experience in building, securing, and\ndeploying F astAPI applications. Y ou are now well-equipped to create high-performance\nAPIs, scale them to microservices, and deploy them e\ufb00iciently to production.\nAdditional Resources to Master F astAPI\nT o continue learning and mastering F astAPI, here are some additional resources that\nwill help you deepen your knowledge and stay updated with the latest developments in\nthe F astAPI ecosystem:\n1. O\ufb00icial F astAPI Documentation\n\u2022 The F astAPI o\ufb00icial documentation is the most comprehensive and up-\nto-date resource for learning more about F astAPI. It provides detailed\nexplanations, example code, and in-depth tutorials for advanced topics such\nas dependency injection, OAuth2 authentication, W ebSocket support, and\nmore.\n2. F astAPI GitHub Repository\n\u2022 The F astAPI GitHub repository is a great place to explore the source code,\nreport bugs, contribute, and understand the development process. By\nreviewing the codebase, you can learn best practices and design patterns\nused in F astAPI development.\n3. T utorials and Courses\n\u2022 There are numerous tutorials and online courses available that cover F astAPI\nfrom beginner to advanced levels. Some highly recommended resources\ninclude:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 121,
+    "content": "\u2013 Udemy: Mastering F astAPI : A comprehensive video course that\ntakes you through building APIs with F astAPI, covering topics from\nsetting up a project to deployment.\n\u2013 F reeCodeCamp : A free full course on Y ouT ube that guides you step-\nby-step through building and deploying APIs with F astAPI.\n4. Pydantic Documentation\n\u2022 Since F astAPI heavily relies on Pydantic for data validation, learning about\nPydantic models is crucial. Visit the Pydantic documentation for a deeper\nunderstanding of how to use Pydantic models for data parsing, validation,\nand serialization.\n5. Python Asynchronous Programming\n\u2022 F astAPI leverages Python\u2019s\nasyncio\nlibrary for asynchronous programming. T o improve your understanding of\nasync programming, explore these resources:\n\u2013AsyncIO Documentation : The o\ufb00icial asyncio documentation is\nan excellent starting point for learning asynchronous programming in\nPython.\n\u2013 Real Python AsyncIO T utorials : The Real Python site offers a wide\nrange of tutorials on asynchronous programming in Python, including\nhow to write async applications with asyncio .\n6. Books on API Design and Microservices",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 122,
+    "content": "\u2022 F or a deeper dive into\nAPI design principles\nand\nmicroservices architecture\n, the following books are highly recommended:\n\u2013\u201dDesigning Data-Intensive Applications\u201d by Martin\nKleppmann : This book covers architectural patterns, data models,\nand technologies that are useful when designing scalable and high-\nperformance APIs and microservices.\n\u2013\u201dMicroservices Patterns\u201d by Chris Richardson : This book\nfocuses on designing, building, and deploying microservices in real-\nworld applications. It provides practical guidance on how to create\nmaintainable and scalable systems.\n7. Join the F astAPI Community\n\u2022 Engaging with the\nF astAPI community\nis a great way to stay up-to-date with the latest releases, learn from others,\nand get help when needed. Consider joining:\n\u2013 F astAPI Discord Server : Join the F astAPI Discord community to\nchat with developers, ask questions, and collaborate.\n\u2013 F astAPI Discussions on GitHub : Participate in the GitHub\nDiscussions for F astAPI to ask questions, share knowledge, and discuss\nnew features.\n8. Explore Advanced T opics",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 123,
+    "content": "\u2022 As you grow more comfortable with F astAPI, consider exploring these\nadvanced topics:\n\u2013W ebSockets : F astAPI provides robust support for W ebSockets,\nallowing you to build real-time applications. Learn how to create real-\ntime APIs for chat applications or live data streaming.\n\u2013 GraphQL : F astAPI supports building APIs with GraphQL, an\nalternative to REST APIs. Explore the integration of F astAPI with\nlibraries like Graphene to build GraphQL APIs.\n\u2013 Machine Learning with F astAPI : F astAPI can easily integrate with\nmachine learning models, allowing you to serve predictive APIs. Explore\nhow to deploy ML models using F astAPI and serve predictions.\nConclusion\nCongratulations on completing this guide to mastering F astAPI with Python! By\nnow, you should have a solid understanding of F astAPI's core features, how to build\nand scale APIs, and best practices for deployment. As with any technology , continuous\npractice and learning are key to mastering it.\nW e encourage you to continue exploring F astAPI through hands-on projects,\ncontributing to the community , and staying updated with new developments. The\nskills you\u2019ve gained from this guide will help you build high-performance APIs and\nmicroservices, allowing you to tackle a wide range of web development challenges.",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 124,
+    "content": "Appendices\nThe appendices of this guide serve as a valuable resource for additional reference\nmaterial, examples, and deeper insights to help reinforce your understanding of\nF astAPI and Python in real-world scenarios. This section will provide you with key\ntools, configurations, and common challenges you might face during your development\njourney . Let's explore these useful appendices:\nAppendix A: F astAPI Command Line T ools\nF astAPI comes with a set of command-line tools that simplify many common\ntasks during development. These tools allow you to run the application, generate\ndocumentation, and configure various environment variables. Here are some important\ncommands you should be familiar with:\n1. Running F astAPI with Uvicorn\n\u2022 T o run the F astAPI application locally during development, you can use the\nuvicorn\nserver. F or example:",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 125,
+    "content": "uvicorn main:app --reload\nThis command tells\nuvicorn\nto run the F astAPI application defined in\nmain.py\n, with the application instance being\napp\n, and enables live reloading so that the app restarts whenever changes are\nmade to the code.\n2. Serving in Production with Gunicorn\n\u2022 F or production environments, you might want to use\nGunicorn\n(Green Unicorn) in combination with Uvicorn to achieve better performance\nand scalability . Here\u2019s an example of running a F astAPI app with Gunicorn:\ngunicorn -w4-kuvicorn.workers.UvicornWorker main:app\nThis command starts Gunicorn with 4 worker processes and the Uvicorn\nworker class to run F astAPI in production.\n3. Accessing the Interactive Documentation",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 126,
+    "content": "\u2022 Once your F astAPI application is running, you can access the interactive\nSwagger UI and ReDoc for API documentation. Simply navigate to:\n\u2013 Swagger UI: http://localhost:8000/docs\n\u2013 ReDoc:http://localhost:8000/redoc",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 127,
+    "content": "Appendix B: Environment Configuration\nEnvironment configuration plays a key role in managing settings that vary between\ndevelopment, testing, and production environments. Y ou can leverage environment\nvariables to manage your configurations without hardcoding values in your code. Here's\nhow to set up configuration management for F astAPI:\n1. Using .env Files\n\u2022 Create a\n.env\nfile to store environment-specific settings like database URL, API keys, and\nother secrets. This file should not be committed to version control.\nDATABASE_URL =postgresql://user:password@localhost/dbname\nSECRET_KEY =your-secret-key\nDEBUG=True\n2. Loading Environment V ariables with Python-dotenv\n\u2022 Install the python-dotenv package to load these environment variables into\nyour application at runtime:\npipinstall python-dotenv\n\u2022 In yourmain.py or application file, load the variables like this:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 128,
+    "content": "from dotenv importload_dotenv\nimport os\nload_dotenv() # Load environment variables from .env file\ndatabase_url =os.getenv(\"DATABASE_URL\" )\nsecret_key =os.getenv(\"SECRET_KEY\" )\n3. Configuration Management with Pydantic\n\u2022 Y ou can also define a configuration model using\nPydantic\nfor structured validation of your environment variables. F or example:\nfrom pydantic importBaseSettings\nclass Settings (BaseSettings):\ndatabase_url: str\nsecret_key: str\nclass Config:\nenv_file =\".env\"\nsettings =Settings()\nThis method will ensure that the application reads and validates your environment\nvariables in a type-safe manner.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 129,
+    "content": "Appendix C: Common F astAPI Errors and\nDebugging Tips\nAs with any development process, you might encounter errors while working with\nF astAPI. Here are some common issues and tips on how to resolve them:\n1. Module Not F ound Error\n\u2022 If you see an error like\nModuleNotFoundError: Nomodulenamed'fastapi'\n, it\u2019s likely that F astAPI is not installed. Y ou can install it with:\npipinstall fastapi\n2. ImportError: cannot import name 'F astAPI'\n\u2022 This can occur if you have a file named\nfastapi.py\nin the same directory as your application. Rename this file to avoid\nconflicting with the F astAPI library:\nmv fastapi .py myapp .py\n3. \u201dAddress already in use\u201d Error",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 130,
+    "content": "\u2022 This error typically occurs when the port F astAPI tries to run on is already\noccupied. Change the port number to resolve this:\nuvicorn main:app --reload --port8001\n4. Type V alidation Errors\n\u2022 F astAPI uses\nPydantic\nto perform data validation. If you encounter validation errors, check the\nrequest payload structure against the expected data model. F or example:\n\u2013 Error:ValidationError: 1 validation error for Item name\n\u2013 Fix: Ensure the client sends the correct data types in the request, e.g.,\nname: str .\n5. CORS Errors\n\u2022 When calling your F astAPI app from a different domain or port, you might\nface Cross-Origin Resource Sharing (CORS) issues. T o handle these, add the\nCORS middleware:\nfrom fastapi.middleware.cors importCORSMiddleware\napp=FastAPI()\norigins =[\n\"http://localhost\" ,\n\"http://localhost:8000\" ,\n\"https://your-frontend.com\" ,",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 131,
+    "content": "]\napp.add_middleware(\nCORSMiddleware,\nallow_origins =origins, # Allow specific origins\nallow_credentials =True,\nallow_methods =[\"*\"],# Allow all HTTP methods\nallow_headers =[\"*\"],# Allow all headers\n)\n6. Database Connection Issues\n\u2022 If your application cannot connect to the database, ensure that the\ndatabase URL in your environment variables is correct. Also, check\nwhether the database service is running and accessible from your application.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 132,
+    "content": "Appendix D: Useful F astAPI Extensions\nF astAPI has a wide range of extensions and third-party integrations that can help with\ntasks such as authentication, background tasks, testing, and more. Some of the most\nuseful extensions include:\n1. F astAPI Security\n\u2022 F astAPI has built-in support for OAuth2, JWT, and other common\nauthentication protocols. If you need to implement security for your API,\ncheck out the\nfastapi.security\nmodule:\nfrom fastapi.security importOAuth2PasswordBearer,\nOAuth2PasswordRequestForm ,\u2192\noauth2_scheme =OAuth2PasswordBearer(tokenUrl =\"token\")\n2. Background T asks\n\u2022 F astAPI allows you to execute background tasks asynchronously . Here\u2019s an\nexample of adding background tasks to your API:\nfrom fastapi importBackgroundTasks\ndefwrite_log (message: str):\nwithopen(\"log.txt\" ,\"a\") aslog:\nlog.write(message)",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 133,
+    "content": "@app.post(\"/send-notification/\" )\nasync defsend_notification (background_tasks: BackgroundTasks):\nbackground_tasks .add_task(write_log, \"Notification sent\" )\nreturn{\"message\" :\"Notification sent in the background\" }\n3. F astAPI Users\n\u2022 F astAPI Users\nis a library that simplifies user authentication, registration, and management.\nIt includes features like OAuth2, JWT, password recovery , and more:\npip install fastapi -users\n4. F astAPI T estClient\n\u2022 F or writing tests, F astAPI provides a\nT estClient\nto simulate requests to your application and inspect responses. This makes\nwriting unit and integration tests easier:\nfrom fastapi.testclient importTestClient\nclient=TestClient(app)\nresponse =client.get(\"/items/\" )\nassertresponse .status_code ==200",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 134,
+    "content": "Appendix E: F astAPI Example Project\nAs a final reference, you can download and explore a fully functional F astAPI example\nproject that demonstrates the principles covered in this book. This project will include:\n\u2022 A complete API with CRUD operations\n\u2022 Integration with a relational database (SQLite/PostgreSQL)\n\u2022 Asynchronous endpoints\n\u2022 Security mechanisms (OAuth2, JWT)\n\u2022 Dockerization and deployment scripts\nY ou can find the example project repository on GitHub or in the accompanying\nresources section.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 135,
+    "content": "References\n1. F astAPI Documentation\nF astAPI\u2019s o\ufb00icial documentation is one of the most comprehensive and up-to-date\nresources available. It covers everything from installation to advanced use cases,\nand it\u2019s a great resource for learning about F astAPI\u2019s features and functionality .\n\u2022 URL:https://fastapi.tiangolo.com/\n2. Python Documentation\nThe o\ufb00icial Python documentation is essential for understanding Python\nfundamentals, which is necessary when working with F astAPI. It provides\ndetailed explanations of Python\u2019s core features, including asynchronous\nprogramming, which is important for F astAPI applications.\n\u2022 URL:https://docs.python.org/\n3. Pydantic Documentation\nPydantic is a key dependency of F astAPI for data validation and serialization.\nThis documentation explains how Pydantic works and how to use it effectively\nin your applications.\n\u2022 URL:https://pydantic-docs.helpmanual.io/",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 136,
+    "content": "4. \u201cFluent Python\u201d by Luciano Ramalho\nThis book is highly recommended for anyone wanting to master Python. It covers\nmany advanced topics, including asynchronous programming, which is essential\nfor building high-performance APIs with F astAPI.\n\u2022 Publisher: O'Reilly Media\n5. \u201cPython Microservices Development\u201d by T arek Ziad\u00e9\nThis book provides a great foundation for building microservices with Python,\nwith a focus on frameworks like Flask, F astAPI, and others. It includes real-\nworld examples that align well with F astAPI development for building scalable\nmicroservices.\n\u2022 Publisher: Packt Publishing\n6. \u201cDesigning Data-Intensive Applications\u201d by Martin Kleppmann\nThis book dives into designing high-performance, reliable, and scalable data\nsystems. It is valuable for F astAPI developers looking to understand the core\nprinciples of working with databases and APIs at scale.\n\u2022 Publisher: O'Reilly Media\n7. Real Python T utorials\nReal Python provides a wide variety of tutorials that cover many aspects of\nPython, including asynchronous programming and API development, both of\nwhich are key concepts in F astAPI.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 137,
+    "content": "\u2022 URL:https://realpython.com/\n8. PostgreSQL Documentation\nSince many F astAPI applications interact with databases, especially relational\ndatabases like PostgreSQL, the PostgreSQL documentation is a helpful resource\nfor understanding how to effectively interact with this powerful database.\n\u2022 URL:https://www.postgresql.org/docs/\n9. SQLAlchemy Documentation\nSQLAlchemy is a popular Python library for interacting with relational databases.\nF astAPI often uses SQLAlchemy for ORM (Object-Relational Mapping). The\no\ufb00icial documentation is a must-read for anyone using SQLAlchemy with\nF astAPI.\n\u2022 URL:https://www.sqlalchemy.org/\n10. \u201cThe Art of Scalability\u201d by Martin L. Abbott and Michael T. Fisher\nThis book discusses scaling both the architecture and the teams behind high-\nperformance applications. It's a useful reference for those building APIs with\nscalability in mind, as F astAPI is known for its high performance and scalability .\n\u2022 Publisher: Addison-W esley Professional\n1. Docker Documentation\nF astAPI applications are often deployed using Docker for containerization. Docker\ndocumentation is essential for understanding how to containerize your F astAPI\napplication and deploy it e\ufb00iciently in different environments.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 138,
+    "content": "\u2022 URL:https://docs.docker.com/\n1. Uvicorn Documentation\nUvicorn is an ASGI server used by F astAPI to serve HTTP requests.\nUnderstanding Uvicorn is crucial for optimizing the performance of F astAPI\napplications.\n\u2022 URL:https://www.uvicorn.org/\n1. AsyncIO Documentation\nAsyncIO is Python's built-in library for asynchronous programming, and it's an\nessential part of F astAPI's high-performance capabilities. The documentation\ncovers how to write asynchronous code, which is central to F astAPI's\nperformance.\n\u2022 URL:https://docs.python.org/3/library/asyncio.html\n1. \u201cBuilding Microservices\u201d by Sam Newman\nThis book provides a solid foundation for microservices architecture, an approach\nwidely used in modern F astAPI applications. It offers best practices and design\npatterns for creating reliable, scalable microservices.\n\u2022 Publisher: O'Reilly Media\n1. GitHub Repositories and Open Source Projects\n\u2022 F astAPI GitHub Repository\n: Explore the o\ufb00icial F astAPI codebase for a deeper understanding of how\nF astAPI works behind the scenes and for inspiration on building your own\nF astAPI applications.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 139,
+    "content": "\u2013 URL:https://github.com/tiangolo/fastapi\n\u2022 F astAPI Examples\n: The o\ufb00icial repository contains numerous examples demonstrating how to use\nF astAPI for different types of applications, including authentication, database\naccess, and more.\n\u2013 URL:https://github.com/tiangolo/fastapi/tree/master/examples",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  }
+]

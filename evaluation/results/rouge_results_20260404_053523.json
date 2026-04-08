@@ -1,0 +1,157 @@
+{
+  "evaluation_metadata": {
+    "date": "2026-04-04T05:35:23.269311",
+    "model": "google/flan-t5-base",
+    "academic_level": "university",
+    "success_criterion": "ROUGE-L F1 >= 0.45",
+    "use_stemmer": true,
+    "api_base_url": "http://localhost:8000"
+  },
+  "aggregate_results": {
+    "chapters_evaluated": 5,
+    "chapters_skipped": 0,
+    "chapters_passing": 0,
+    "average_rouge1_f1": 0.2675,
+    "average_rouge2_f1": 0.0619,
+    "average_rouge_l_f1": 0.1849,
+    "criterion_met": false
+  },
+  "per_chapter_results": [
+    {
+      "id": "producing_oss_ch1",
+      "book_id": "producing_open_source_software",
+      "chapter_number": 1,
+      "chapter_title": "Introduction",
+      "reference_summary": "This Chapter talks about open source softwarre and why it is free. It shows the history of open source and why it is huge part of modern computer infrastructure, it shows the difference between free and open source software .",
+      "generated_summary": "Open source software has become the backbone of modern information technology. It runs on your phone, on your laptop and desktop computers, and in embedded microcontrollers for household appliances, automobiles, industrial machinery and countless other devices that we too often forget even have software. Open-source software is not a monopoly on unrealistic requirements, vague specifications, poor staff management, ignoring user feedback, or any of the other hobgoblins already well known to the software industry.",
+      "scores": {
+        "rouge1": {
+          "precision": 0.2133,
+          "recall": 0.4103,
+          "f1": 0.2807
+        },
+        "rouge2": {
+          "precision": 0.0541,
+          "recall": 0.1053,
+          "f1": 0.0714
+        },
+        "rougeL": {
+          "precision": 0.1333,
+          "recall": 0.2564,
+          "f1": 0.1754
+        }
+      },
+      "rouge_l_f1": 0.1754,
+      "passed": false
+    },
+    {
+      "id": "producing_oss_ch2",
+      "book_id": "producing_open_source_software",
+      "chapter_number": 2,
+      "chapter_title": "Getting Started",
+      "reference_summary": "This chapter is talking about how to start open book source project and it covers things like choosing license and how to announce the project for getting contributors. It tells about why the first impression of a project matters for attarcting developers.",
+      "generated_summary": "This chapter focuses on the design of your project's web site. This chapter discusses the transition from open source to open source. This chapter describes what you need to know about starting an open source project. The first step in a project is to decide what the project is about. The second step is to package it.",
+      "scores": {
+        "rouge1": {
+          "precision": 0.3276,
+          "recall": 0.4524,
+          "f1": 0.38
+        },
+        "rouge2": {
+          "precision": 0.0877,
+          "recall": 0.122,
+          "f1": 0.102
+        },
+        "rougeL": {
+          "precision": 0.2069,
+          "recall": 0.2857,
+          "f1": 0.24
+        }
+      },
+      "rouge_l_f1": 0.24,
+      "passed": false
+    },
+    {
+      "id": "comp_graphics_ch1",
+      "book_id": "computer_graphics_using_java_2d_and_3d_compress",
+      "chapter_number": 1,
+      "chapter_title": "Overview of Computer Graphics",
+      "reference_summary": "This chapter tells about basics of computer graphics and how the field changed. It covers the java programming language as the main tool used in the book and also overview of java 2d and java 3d apis.",
+      "generated_summary": "Computer Graphics Programming Evolution of Computer Graphics Programing is a textbook on computer graphics that focuses on the evolution of computer graphics from low-level, platform-dependent methods to abstract, high-level, and portable environments. The most common display device for computer graphics programs is a CRT monitor.",
+      "scores": {
+        "rouge1": {
+          "precision": 0.1667,
+          "recall": 0.2162,
+          "f1": 0.1882
+        },
+        "rouge2": {
+          "precision": 0.0426,
+          "recall": 0.0556,
+          "f1": 0.0482
+        },
+        "rougeL": {
+          "precision": 0.1458,
+          "recall": 0.1892,
+          "f1": 0.1647
+        }
+      },
+      "rouge_l_f1": 0.1647,
+      "passed": false
+    },
+    {
+      "id": "comp_graphics_ch2",
+      "book_id": "computer_graphics_using_java_2d_and_3d_compress",
+      "chapter_number": 2,
+      "chapter_title": "2D Graphics: Basics",
+      "reference_summary": "This chapter shows the fundamentals of 2d graphics and coordinate systems. It introduces graphics 2d class in java and has code examples showing how to implement operations in java.",
+      "generated_summary": "Understand the architecture and operations of a 2D graphics system. Understand the 2D coordinate systems and equations of graphs. Understand the geometry of a 3D geometric object. Understand the concept of a world coordinate system, or user coordinate system (UOC) for 2D graphics.",
+      "scores": {
+        "rouge1": {
+          "precision": 0.2558,
+          "recall": 0.3793,
+          "f1": 0.3056
+        },
+        "rouge2": {
+          "precision": 0.0476,
+          "recall": 0.0714,
+          "f1": 0.0571
+        },
+        "rougeL": {
+          "precision": 0.186,
+          "recall": 0.2759,
+          "f1": 0.2222
+        }
+      },
+      "rouge_l_f1": 0.2222,
+      "passed": false
+    },
+    {
+      "id": "algorithms_ch2",
+      "book_id": "algorithms_and_data_structures",
+      "chapter_number": 2,
+      "chapter_title": "Programming",
+      "reference_summary": "This chapter introduce main programming concepts to study algorithms and data structures and it talks about basic structure and data types of a program and shows examples .",
+      "generated_summary": "This book provides an introduction to the subject of simple programming environments. It introduces the basic concepts of computer graphics, and introduces some of the more advanced aspects of computer graphics. A program for a robot car to patrol the walls of a city consists of two parts: first, find a wall, the problem we just solved. Second, move along the wall forever while maintaining two conditions: first, never lose touch with the wall; at all times, keep within one step of it. Wall-following algorithm described informally: The robot inside a unit square turns forever, never finding a direction to take a step.",
+      "scores": {
+        "rouge1": {
+          "precision": 0.1154,
+          "recall": 0.4444,
+          "f1": 0.1832
+        },
+        "rouge2": {
+          "precision": 0.0194,
+          "recall": 0.0769,
+          "f1": 0.031
+        },
+        "rougeL": {
+          "precision": 0.0769,
+          "recall": 0.2963,
+          "f1": 0.1221
+        }
+      },
+      "rouge_l_f1": 0.1221,
+      "passed": false
+    }
+  ],
+  "skipped": []
+}

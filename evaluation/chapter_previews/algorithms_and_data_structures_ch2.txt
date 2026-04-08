@@ -1,0 +1,820 @@
+BOOK:    algorithms_and_data_structures
+CHAPTER: 2 — Programming
+PAGES:   7-32
+=================================================================
+
+--- Page 7 ---
+Part I: Programming
+environments for motion,
+graphics, and geometry
+Part I of this text book will discuss:
+•simple programming environments
+•program design
+•informal versus formal notations
+•reducing a solution to primitive operations, and programming as an activity independent of language.
+The purpose of an artificial programming environment
+A program can be designed with the barest of tools, paper and pencil, or in the programmer's head. In the realm
+of such informal environments, a program design may contain vague concepts expressed in an informal notation.
+Before  he or she can execute this  program,  the programmer needs  a  programming  environment , typically a
+complex system with many distinct  components: a computer and its operating system, utilities, and program
+libraries; text and program editors; various programming languages and their processors. Such real programming
+environments force programmers to express themselves in formal notations.
+Programming is the realization of a solution to a problem, expressed in terms of those operations provided by a
+given programming environment. Most programmers work in environments that provide very powerful operations
+and tools.
+The more powerful a programming environment, the simpler the programming task, at least to the expert who
+has achieved mastery of this environment. Even an experienced programmer may need several months to master a
+new programming environment, and a novice may give up in frustration at the multitude of concepts and details he
+or she must understand before writing the simplest program.
+The simpler a programming environment, the easier it is to write and run small programs, and the more work it
+is to write substantial, useful programs. In the early days of computing, before the proliferation of programming
+languages during the 1960s, most programmers worked in environments that were exceedingly simple by modern
+standards: Acquaintance with an assembler, a loader, and a small program library sufficed. The programs they
+wrote  were  small  compared  to  what  a  professional  programmer  writes  today.  The  simpler  a  programming
+environment is, the better suited it is for learning to program. Alas, today simple environments are hard to find!
+Even a home computer is equipped with complex software that is not easily ignored or bypassed. For the sake of
+education it is useful to invent artificial programming environments. Their only purpose is to illustrate some
+important concepts in the simplest possible setting and to facilitate insight. Part I of this book introduces such a toy
+
+--- Page 8 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+programming environment suitable for programming graphics and motion, and illustrates how it can gradually be
+enriched to approach a simple but useful graphics environment.
+Textbooks on computer graphics.  The computer-driven graphics screen is a powerful new medium for
+communication.  Visualization  often  makes  it  possible  to  present  the  results  of  a  computation  in  intuitively
+appealing  ways  that  convey  insights  not  easily  gained  in  any  other  manner.  To  exploit  this  medium,  every
+programmer  must  master  basic  visualization  techniques.  We  refer  the  reader  interested  in  a  systematic
+introduction to computer graphics to such excellent textbooks as [BG 89], [FDFH 90], [NS 79], [Rog 85], [Wat 89],
+and [Wol 89].
+Algorithms and Data Structures 8  A Global Text
+
+--- Page 9 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+1. Reducing a task to given
+primitives: programming
+motion
+Learning objectives:
+•primitives for specifying motion
+•expressing an algorithm in informal notations and in high- and low-level programming languages
+•program verification
+•program optimization
+A robot car, its capabilities, and the task to be performed
+Some aspects of programming can be learned without a computer, by inventing an artificial programming
+environment as a purely mental exercise. The example of a vehicle that moves under program control in a fictitious
+landscape  is  a  microcosmos  of  programming  lore.  In  this  section  we  introduce  important  concepts  that  will
+reappear later in more elaborate settings.
+The environment. Consider a two-dimensional square grid, a portion of which is enclosed by a wall made up
+of horizontal and vertical line segments that run halfway between the grid points ( Exhibit 1.1). A robot car enclosed
+within the wall moves along this grid under computer control, one step at a time, from grid point to adjacent grid
+point. Before and after each step, the robot's state is described by a location (grid point) and a direction (north, east,
+south, or west).
+Exhibit 1.1: The robot's crosshairs show its current location on the grid.
+The robot is controlled by a program that uses the following commands:
+left Turn 90 degrees counterclockwise.
+right Turn 90 degrees clockwise.
+forward Move one step, to the next grid point in front of
+you
+goto # Send program control to the label #.
+if touch goto # If you are touching a wall to your front, send
+program control to the label #.
+Algorithms and Data Structures 9  A Global Text
+
+--- Page 10 ---
+1. Reducing a task to given primitives: programming motion
+A program for the robot is a sequence of commands with distinct labels. The labels serve merely to identify the
+commands and need not be arranged either consecutively or in increasing order. Execution begins with the first
+command and proceeds to successive commands in the order in which they appear, except when flow of control is
+redirected by either of the goto commands.
+Example
+The following program moves the robot forward until it bumps into a wall:
+1if touch goto 4
+2forward
+3goto 1
+4{ there is no command here; just a label }
+In developing programs for the robot, we feel free to use any high-level language we prefer, and embed robot
+commands in it. Thus we might have expressed our wall-finding program by the simpler statement
+while not touch do forward;
+and then translated it into the robot's language.
+A program for this robot car to patrol the walls of a city consists of two parts: First, find a wall, the problem we
+just solved. Second, move along the wall forever while maintaining two conditions:
+1.Never lose touch with the wall; at all times, keep within one step of it.
+2.Visit every spot along the wall in a monotonic progression.
+The mental image of walking around a room with eyes closed, left arm extended, and the left hand touching the
+wall at all times will prove useful. To mirror this solution we start the robot so that it has a wall on its immediate left
+rather than in front. As the robot has no sensor on its left side, we will let it turn left at every step to sense the wall
+with its front bumper, then turn right to resume its position with the wall to its left.
+Wall-following algorithm described informally
+Idea of solution: Touch the wall with your left hand; move forward, turning left or right as required to keep
+touching the wall.
+Wall-following  algorithm described  in English:  Clockwise,  starting  at  left, look  for  the first  direction  not
+blocked by a wall, and if found, take a step in that direction.
+Let us test this algorithm on some critical configurations. The robot inside a unit square turns forever, never
+finding a direction to take a step ( Exhibit 1.2). In Exhibit 1.3 the robot negotiates a left-hand spike. After each step,
+there is a wall to its left-rear. In Exhibit 1.4 the robot enters a blind alley. At the end of the alley, it turns clockwise
+twice, then exits by the route it entered.
+Exhibit 1.2: Robot in a box spins on its heels.
+
+--- Page 11 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+Exhibit 1.3: The robot turns around a spike.
+Exhibit 1.4: Backing up in a blind alley.
+Algorithm specified in a high-level language
+The ideas presented informally in above section are made precise in the following elegant, concise program:
+{ wall to left-rear }
+loop
+{ wall to left-rear }
+left;
+{ wall to left-front }
+while touch do
+{ wall to right-front }
+right;
+{ wall to left-front }
+endwhile;
+{ wall to left-front }
+forward;
+{ wall to left-rear }
+forever;
+{ wall to left-rear }
+Program verification.  The comments in braces are  program invariants: Assertions about the state of the
+robot that are true every time the flow of control reaches the place in the program where they are written. We need
+three types of invariants to verify the wall-following program: "wall to left-rear", "wall to left-front", and "wall to
+right-front". The relationships between the robot's position and the presence of a nearby wall that must hold for
+each assertion to be true are illustrated in Exhibit 1.5. Shaded circles indicate points through which a wall must
+pass. Each robot command transforms its  precondition (i.e. the assertion true before the command is executed)
+into its  postcondition (i.e. the assertion true after its execution). Thus each of the commands 'left', 'right', and
+'forward' is a predicate transformer , as suggested in Exhibit 1.6.
+Exhibit 1.5: Three types of invariants relate the positions of robot and wall.
+Algorithms and Data Structures 11  A Global Text
+
+--- Page 12 ---
+1. Reducing a task to given primitives: programming motion
+Exhibit 1.6: Robot motions as predicate transformers.
+Algorithm programmed in the robot's language
+A  straightforward  translation  from  the  high-level  program  into  the  robot's  low-level  language  yields  the
+following seven-line wall-following program:
+loop
+left; 1left
+while touch do 2if touch goto 4
+3goto 6
+right; 4right
+endwhile; 5goto 2
+forward; 6forward
+forever; 7goto 1
+The robot's program optimized
+In  designing a  program  it  is  best  to  follow  simple,  general  ideas,  and  to  decide  on  details  in  the  most
+straightforward manner, without  regard for  the many alternative  ways  that are always  available  for handling
+details. Once a program is proven correct, and runs, then we may try to improve its efficiency, measured by time
+and memory requirements. This process of program transformation  can often be done syntactically, that is merely
+by considering the definition of individual statements, not the algorithm as a whole. As an example, we derive a
+five-line version of the wall-following program by transforming the seven-line program in two steps.
+If we have the complementary primitive  'if not touch goto #', we can simplify the flow of the program at the left
+as shown on the right side.
+{ wall to left-rear } { wall to left-rear }
+1left 1left
+2if touch goto 4 2if not touch goto 6
+3goto 6
+{ wall to right-front } { wall to right-front }
+4right 4right
+
+--- Page 13 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+5goto 2 5goto 2
+6forward 6forward
+7goto 1 7goto 1
+An optimization technique called loop rotation allows us to shorten this program by yet another instruction. It
+changes the structure of the program significantly, as we see from the way the labels have been permuted. The
+assertion "wall to right-front" attached to line 4 serves as an invariant of the loop  "keep turning right while you
+can't advance".
+{ wall to right-front }
+4right
+2if touch goto 4
+6forward
+1left
+7goto 2
+Programming projects
+1.Design a data structure suitable for storing a wall made up of horizontal and vertical line segments in a
+square grid of bounded size. Write a "wall-editor", i.e. an interactive program that lets the user define and
+modify an instance of such a wall.
+2.Program the wall-following algorithm and animate its execution when tracking a wall entered with the wall-
+editor. Specifically, show the robot's position and orientation after each change of state.
+Algorithms and Data Structures 13  A Global Text
+
+--- Page 14 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+2. Graphics primitives and
+environments
+Learning objectives:
+•turtle graphics
+•QuickDraw: A graphics toolbox
+•frame program
+•interactive graphics input/output
+•example: polyline input
+Turtle graphics: a basic environment
+Seymour Papert [Pap80] introduced the term  turtle graphics to denote a set of primitives for line drawing.
+Originally implemented in the programming language Logo, turtle graphics primitives are now available for several
+computer systems and languages. They come in different versions, but the essential point is the same as that
+introduced in the example of the robot car: The pen (or "turtle") is a device that has a state (position, direction) and
+is driven by incremental operations “move” and “turn” that transform the turtle to a new state depending on its
+current state:
+move(s){ take s unit steps in the direction you are facing }
+turn(d){ turn counterclockwise d degrees }
+The turtle's initial state is set by the following operations:
+moveto(x,y){ move to the position (x,y) in absolute coordinates }
+turnto(d){ face d degrees from due east }
+In addition, we can specify the color of the trail drawn by the moving pen:
+pencolor(c){ where c = white, black, none, etc. }
+Example
+The following program fragment approximates a circle tangential to the x-axis at the origin by drawing a 36-
+sided polygon:
+moveto(0, 0);{ position pen at origin }
+turnto(0);{ face east }
+step := 7;{ arbitrarily chosen step length }
+do 36 times{ 36 sides · 10° = 360° }
+{ move(step);  turn(10) }{ 10 degrees counterclockwise }
+In graphics programming we are likely to use basic figures, such as circles, over and over again, each time with a
+different size and position. Thus we wish to turn a program fragment such as the circle approximation above into a
+reusable procedure.
+Algorithms and Data Structures 14  A Global Text
+
+--- Page 15 ---
+2. Graphics primitives and environments
+Procedures as building blocks
+A program is built from components at many different levels of complexity. At the lowest level we have the
+constructs provided by the language we use: constants, variables, operators, expressions, and simple (unstructured)
+statements. At the next higher level we have procedures: they let us refer to a program fragment of arbitrary size
+and complexity as a single entity, and build hierarchically nested structures. Modern programming languages
+provide yet another level of packaging: modules, or packages, useful for grouping related data and procedures. We
+limit our discussion to the use of procedures.
+Programmers accumulate their own collection of useful program fragments. Programming languages provide
+the concept of a  procedure as the major tool for turning fragments into  reusable building blocks. A procedure
+consists of two parts with distinct purposes:
+1.The  heading specifies an important part of the procedure's external behavior through the list of  formal
+parameters: namely, what type of data moves in and out of the procedure.
+2.The body implements the action performed by the procedure, processing the input data and generating the
+output data.
+A program fragment that embodies a single coherent concept is best written as a procedure. This is particularly
+true if we expect to use this fragment again in a different context. The question of how general we want a procedure
+to be deserves careful thought. If the procedure is too specific, it will rarely be useful. If it is too general, it may be
+unwieldy: too large, too slow, or just too difficult to understand. The generality of a procedure depends primarily on
+the choice of formal parameters.
+Example: the long road toward a procedure “circle”
+Let us illustrate these issues by discussing design considerations for a procedure that draws a circle on the
+screen. The program fragment above for drawing a regular polygon is easily turned into
+procedure ngon(n,s: integer);  { n = number of sides, s = step
+size }
+var  i,j: integer;
+begin
+j := 360 div n;
+for i := 1 to n do  { move(s);  turn(j) }
+end;
+But, a useful procedure to draw a circle requires additional arguments. Let us start with the following:
+procedure circle(x, y, r, n: integer);
+{ centered at (x, y);  r = radius;  n = number of sides }
+var  a, s, i: integer;  { angle, step, counter }
+begin
+moveto(x, y – r);  { bottom of circle }
+turnto(0);  { east }
+a := 360 div n;
+s := r · sin(a);  { between inscribed and circumscribed polygons }
+for  i := 1  to  n  do  { move(s);  turn(a) }
+end;
+This procedure places the burden of choosing n on the programmer. A more sophisticated, "adaptive" version
+might choose the number of sides on its own as a function of the radius of the circle to be drawn. We assume that
+lengths are measured in terms of pixels (picture elements) on the screen. We observe that a circle of radius r is of
+
+--- Page 16 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+length 2πr. We approximate it by drawing short-line segments, about 3 pixels long, thus needing about 2·r line
+segments.
+procedure circle(x, y, r: integer);  { centered at (x, y);  radius
+r}
+var  a, s, i: integer;  { angle, step, counter }
+begin
+moveto(x, y – r);  { bottom of circle }
+turnto(0);  { east }
+a := 180 div r;  { 360 / (# of line segments) }
+s := r · sin(a);  { between inscribed and circumscribed polygons }
+for  i := 1  to  2 · r  do  { move(s);  turn(a) }
+end;
+This circle procedure still suffers from severe shortcomings:
+1.If we discretize a circle by a set of pixels, it is an unnecessary detour to do this in two steps as done above:
+first, discretize the circle by a polygon; second, discretize the polygon by pixels. This two-step process is a
+source of unnecessary work and errors.
+2.The approximation of the circle by a polygon computed from vertex to vertex leads to rounding errors that
+accumulate. Thus the polygon may fail to close, in particular when using integer computation with its
+inherent large rounding error.
+3.The procedure attempts to draw its circle on an infinite screen. Computer screens are finite, and attempted
+drawing beyond the screen boundary may or may not cause an error. Thus the circle ought to be clipped at
+the boundaries of an arbitrarily specified rectangle.
+Writing a good circle procedure is a demanding task for professionals. We started this discussion of desiderata
+and difficulties of a simple library procedure so that the reader may appreciate the thought and effort that go into
+building a useful programming environment. In chapter 14 we return to this problem and present one possible goal
+of "the long road toward a procedure 'circle'". We now make a huge jump from the artificially small environments
+discussed so far to one of today's realistic programming environments for graphics
+QuickDraw: a graphics toolbox
+For  the  sake  of  concreteness,  the  next  few  sections  show  programs  written  for  a  specific  programming
+environment: MacPascal using the QuickDraw library of graphics routines [App 85]. It is not our purpose to
+duplicate a manual, but only to convey the flavor of a realistic graphics package and to explain enough about
+QuickDraw for the reader to understand the few programs that follow. So our treatment is highly selective and
+biased.
+Concerning the circle that we attempted to program above, QuickDraw offers five procedures for drawing circles
+and related figures:
+procedure FrameOval(r: Rect);
+procedure PaintOval(r: Rect);
+procedure EraseOval(r: Rect);
+procedure InvertOval(r: Rect);
+procedure FillOval(r: Rect; pat: Pattern);
+Each one inscribes an oval in an aligned rectangle r (sides parallel to the axes) so as to touch the four sides of r.
+If r is a square, the oval becomes a circle. We quote from [App 85]:
+Algorithms and Data Structures 16  A Global Text
+
+--- Page 17 ---
+2. Graphics primitives and environments
+FrameOval draws an outline just inside the oval that fits inside the specified rectangle, using the current
+grafPort's pen pattern, mode, and size. The outline is as wide as the pen width and as tall as the pen height.
+It's drawn with the pnPat, according to the pattern transfer mode specified by pnMode. The pen location is
+not changed by this procedure.
+Right away we notice a trade-off when comparing QuickDraw to the simple turtle graphics environment we
+introduced earlier. At one stroke, “FrameOval” appears to be able to produce many different pictures, but before we
+can exploit this power, we have to learn about grafPorts, pen width, pen height, pen patterns, and pattern transfer
+modes. 'FrameOval' draws the perimeter of an oval, 'PaintOval' paints the interior as well, 'EraseOval' paints an oval
+with the current grafPort's background pattern, 'InvertOval' complements the pixels: 'white' becomes 'black', and
+vice versa. 'FillOval' has an additional argument that specifies a pen pattern used for painting the interior.
+We may not need to know all of this in order to use one of these procedures, but we do need to know how to
+specify a rectangle. QuickDraw has predefined a type 'Rect' that, somewhat ambiguously at the programmer's
+choice, has either of the following two interpretations:
+type Rect  = record  top, left, bottom, right: integer  end;
+type Rect  = record  topLeft, botRight: Point  end;
+with one of the interpretations of type 'Point' being
+type Point = record  v, h: integer  end;
+Exhibit  2.1 illustrates  and  provides  more  information  about  these  concepts.  It  shows  a  plane  with  first
+coordinate v that runs from top to bottom, and a second coordinate h that runs from left to right. (The reason for v
+running from top to bottom, rather than vice versa as used in math books, is compatibility with text coordinates
+where lines are naturally numbered from top to bottom.) The domain of v and h are the integers from –215= –32768
+to 215– 1 = 32767. The points thus addressed on the screen are shown as intersections of grid lines. These lines and
+grid points are infinitely thin - they have no extension. The pixels are the unit squares between them. Each pixel is
+paired with its top left grid point. This may be enough information to let us draw a slightly fat point of radius 3
+pixels at the grid point with integer coordinates (v, h) by calling
+PaintOval(v – 3, h – 3, v + 3, h + 3);
+Exhibit 2.1: Screen coordinates define the location of pixels.
+To understand the procedures of this section, the reader has to understand a few details about two key aspects of
+interactive graphics:
+•timing and synchronization of devices and program execution
+•how screen pictures are controlled at the pixel level
+
+--- Page 18 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+Synchronization
+In interactive applications we often wish to specify a grid point by letting the user point the mouse-driven cursor
+to some spot on the screen. The 'procedure GetMouse(v, h)' returns the coordinates of the grid point where the
+cursor is located at the moment 'GetMouse' is executed. Thus we can track and paint the path of the mouse by a
+loop such as
+repeat  GetMouse(v, h);  PaintOval(v – 3, h – 3, v + 3, h + 3)
+until stop;
+This does not give the user any timing control over when he or she wants the computer to read the coordinates
+of the mouse cursor. Clicking the mouse button is the usual way to tell the computer "Now!". A predefined boolean
+function  'Button'  returns  'true'  when  the  mouse  button  is  depressed,  'false'  when  not.  We  often  synchronize
+program execution with the user's clicks by programming busy waiting loops:
+repeat until Button; { waits for the button to be pressed }
+while Button do; { waits for the button to be released }
+The following procedure waits for the next click:
+procedure waitForClick;
+begin  repeat until Button;  while Button do  end;
+Pixel acrobatics
+The QuickDraw pen has four parameters that can be set to draw lines or paint textures of great visual variety:
+pen location 'pnLoc', pen size 'pnSize' (a rectangle of given height and width), a pen pattern 'pnPat', and a drawing
+mode 'pnMode'. The pixels affected by a motion of the pen are shown in Exhibit 2.2.
+Exhibit 2.2: Footprint of the pen.
+Predefined values of 'pnPat' include 'black', 'gray', and 'white'. 'pnPat' is set by calling the predefined 'procedure
+PenPat(pat: Pattern)' [ e.g. 'PenPat(gray)']. As 'white' is the default background, drawing in 'white' usually serves for
+erasing.
+The result of drawing also depends critically on the transfer mode 'pnMode', whose values include 'patCopy',
+'patOr',  and  'patXor'.  A  transfer  mode  is  a  boolean  operation  executed  in  parallel  on  each  pair  of  pixels  in
+corresponding positions, one on the screen and one in the pen pattern.
+•'patCopy' uses the pattern pixel to overwrite the screen pixel, ignoring the latter's previous value; it is the
+default and most frequently used transfer mode.
+•'patOr' paints a black pixel if either or both the screen pixel or the pattern pixel were black; it progressively
+blackens the screen.
+Algorithms and Data Structures 18  A Global Text
+
+--- Page 19 ---
+2. Graphics primitives and environments
+•'patXor' (exclusive-or, also known as "odd parity") sets the result to black  iff exactly one of (screen pixel,
+pattern pixel) is black. A white pixel in the pen leaves the underlying screen pixel unchanged; a black pixel
+complements it. Thus a black pen inverts the screen.
+'pnMode' is set by calling the predefined 'procedure PenMode(mode: integer)' [ e.g. 'PenMode(patXor)'].
+The meaning of the remaining predefined procedures our examples use, such as 'MoveTo' and 'LineTo', is easily
+guessed. So we terminate our peep into some key details of a powerful graphics package, and turn to examples of its
+use.
+A graphics frame program
+Reusable software is a time saving concept that can be practiced profitably in the small. We keep a program that
+contains nothing but a few of the most useful input/output procedures, displays samples of their results, and
+conducts a minimal dialog so that the user can step through its execution. We call this a frame program because its
+real purpose is to facilitate development and testing of new procedures by embedding them in a ready-made, tested
+environment. A simple frame program like the one below makes it very easy for a novice to write his first interactive
+graphics program.
+This particular frame program contains procedures 'GetPoint', 'DrawPoint', 'ClickPoint', 'DrawLine', 'DragLine',
+'DrawCircle', and 'DragCircle' for input and display of points, lines, and circles on a screen idealized as a part of a
+Euclidean plane, disregarding the discretization due to the raster screen. Some of these procedures are so short that
+one asks why they are introduced at all. 'GetPoint', for example, only converts integer mouse coordinates v, h into a
+point p with real coordinates. It enables us to refer to a point p without mentioning its coordinates explicitly. Thus,
+by bringing us closer to standard geometric notation, 'GetPoint' makes programs more readable.
+The procedure 'DragLine', on the other hand, is a very useful routine for interactive input of line segments. It
+uses the rubber-band technique , which is familiar to users of graphics editors. The user presses the mouse button
+to fix the first endpoint of a line segment, and keeps it depressed while moving the mouse to the desired second
+endpoint. At all times during this motion the program keeps displaying the line segment as it would look if the
+button were released at that moment. This rubber band keeps getting drawn and erased as it moves across other
+objects on the screen. The user should study a key detail in the procedure 'DragLine' that prevents other objects
+from  being  erased  or  modified  as  they  collide  with  the  ever-refreshed  rubber  band:  We  temporarily  set
+'PenMode(patXor)'. We encourage you to experiment by modifying this procedure in two ways:
+1.Change the first call of the 'procedure DrawLine(L.p 1, L.p2, black)' to 'DrawLine(L.p 1, L.p2, white)'. You will
+have turned the procedure 'DragLine' into an artful, if somewhat random, painting brush.
+2.Remove the call 'PenMode(patXor)' (thus reestablishing the default 'pnMode = patCopy'), but leave the first
+'DrawLine(L.p1, L.p2, white)', followed by the second 'DrawLine(L.p 1, L.p2, black)'. You now have a naive
+rubber-band routine: It alternates erasing (draw 'white') and drawing (draw 'black') the current rubber
+band, but in so doing it modifies other objects that share pixels with the rubber band. This is our first
+example of the use of the versatile exclusive-or; others will follow later in the book.
+program Frame;
+{ provides mouse input and drawing of points, line segments,
+circles }
+typepoint = record  x, y: real  end;
+lineSegment = record  p1, p2: point  { endpoints }  end;
+
+--- Page 20 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+varc, p: point;
+r: real;  { radius of a circle }
+L: lineSegment;
+procedure WaitForClick;
+begin  repeat until Button;  while Button do  end;
+procedure GetPoint (var p: point);
+var  v, h: integer;
+begin
+GetMouse(v, h);
+p.x := v;  p.y := h  { convert integer to real }
+end;
+procedure DrawPoint(p: point; pat: Pattern);
+const  t = 3;  { radius of a point }
+begin
+PenPat(pat);
+PaintOval(round(p.y) – t, round(p.x) – t, round(p.y) + t,
+round(p.x) + t)
+end;
+procedure ClickPoint(var p: point);
+begin  WaitForClick;  GetPoint(p);  DrawPoint(p, Black)  end;
+function Dist(p, q: point): real;
+begin  Dist := sqrt(sqr(p.x – q.x) + sqr(p.y – q.y))  end;
+procedure DrawLine(p1, p2: point; pat: Pattern);
+begin
+PenPat(pat);
+MoveTo(round(p1.x), round(p1.y));
+LineTo(round(p2.x), round(p2.y))
+end;
+procedure DragLine(var L: lineSegment);
+begin
+repeat until Button;  GetPoint(L.p1);  L.p2 := L.p1;
+PenMode(patXor);
+while Button do  begin
+DrawLine(L.p1, L.p2, black);
+{ replace 'black' by 'white' above to get an artistic drawing
+tool }
+GetPoint(L.p2);
+DrawLine(L.p1, L.p2, black)
+end;
+PenMode(patCopy)
+end;  { DragLine }
+procedure DrawCircle(c: point; r: real; pat: Pattern);
+begin
+PenPat(pat);
+FrameOval(round(c.y – r), round(c.x – r), round(c.y + r),
+round(c.x + r))
+end;
+procedure DragCircle(var c: point; var r: real);
+var  p: point;
+begin
+repeat until Button;  GetPoint(c);  r := 0.0;  PenMode(patXor);
+while Button do  begin
+DrawCircle(c, r, black);
+GetPoint(p);
+Algorithms and Data Structures 20  A Global Text
+
+--- Page 21 ---
+2. Graphics primitives and environments
+r := Dist(c, p);
+DrawCircle(c, r, black);
+end;
+PenMode(patCopy)
+end;  { DragCircle }
+procedure Title;
+begin
+ShowText;  { make sure the text window and … }
+ShowDrawing;  { … the graphics window show on the screen }
+WriteLn('Frame program');
+WriteLn('with simple graphics and interaction routines.');
+WriteLn('Click to proceed.');
+WaitForClick
+end;  { Title }
+procedure What;
+begin
+WriteLn('Click a point in the drawing window.');
+ClickPoint(p);
+WriteLn('Drag mouse to enter a line segment.');
+DragLine(L);
+WriteLn('Click center of a circle and drag its radius');
+DragCircle(c, r)
+end;  { What }
+procedure Epilog;
+begin  WriteLn('Bye.')  end;
+begin  { Frame }
+Title;  What;  Epilog
+end.  { Frame }
+Example of a graphics routine: polyline input
+Let us illustrate the use of the frame program above in developing a new graphics procedure. We choose
+interactive polyline input as an example. A polyline is a chain of directed straight-line segments—the starting point
+of the next segment coincides with the endpoint of the previous one. 'Polyline' is the most useful tool for interactive
+input of most drawings made up of straight lines. The user clicks a starting point, and each subsequent click
+extends the polyline by another line segment. A double click terminates the polyline.
+We  developed  'PolyLine'  starting  from  the  frame  program  above,  in  particular  the  procedure  'DragLine',
+modifying and  adding a few  procedures. Once  'Polyline'  worked, we simplified the  frame  program a bit. For
+example,  the  original  frame  program  uses  reals  to  represent  coordinates  of  points,  because  most  geometric
+computation is done that way. A polyline on a graphics screen only needs integers, so we changed the type 'point' to
+integer coordinates. At the moment, the code for polyline input is partly in the procedure 'NextLineSegment' and in
+the procedure 'What'. In the next iteration, it would probably be combined into a single self-contained procedure,
+with all the subprocedures it needs, and the frame program would be tossed out—it has served its purpose as a
+development tool.
+program PolyLine;
+{ enter a chain of line segments and compute total length }
+{ stop on double click }
+typepoint = record  x, y: integer;  end;
+varstop: boolean;
+length: real;
+
+--- Page 22 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+p, q: point;
+function EqPoints (p, q: point): boolean;
+begin  EqPoints := (p.x = q.x) and (p.y = q.y)  end;
+function Dist (p, q: point): real;
+begin  Dist := sqrt(sqr(p.x – q.x) + sqr(p.y – q.y))  end;
+procedure DrawLine (p, q: point; c: Pattern);
+begin  PenPat(c);  MoveTo(p.x, p.y);  LineTo(q.x, q.y)  end;
+procedure WaitForClick;
+begin  repeat until Button;  while Button do  end;
+procedure NextLineSegment (var stp, endp: point);
+begin
+endp := stp;
+repeat
+DrawLine(stp, endp, black);  { Try 'white' to generate artful
+pictures! }
+GetMouse(endp.x, endp.y);
+DrawLine(stp, endp, black)
+until Button;
+while Button do
+end;  { NextLineSegment }
+procedure Title;
+begin
+ShowText;  ShowDrawing;
+WriteLn('Click to start a polyline.');
+WriteLn('Click to end each segment.');
+WriteLn('Double click to stop.')
+end;  { Title }
+procedure What;
+begin
+WaitForClick;  GetMouse(p.x, p.y);
+stop := false;  length := 0.0;
+PenMode(patXor);
+while  not stop  do  begin
+NextLineSegment(p, q);
+stop := EqPoints(p, q);  length := length + Dist(p, q);  p := q
+end
+end;  { What }
+procedure Epilog;
+begin  WriteLn('Length of polyline = ', length);  WriteLn('Bye.')
+end;
+begin  { PolyLine }
+Title;  What;  Epilog
+end.  { PolyLine }
+Programming projects
+1.Implement a simple package of turtle graphics operations on top of the graphics environment available on
+your computer.
+2.Use this package to implement and test a procedure 'circle' that meets the requirements listed at the end of
+the section “Turtle graphics: a basic environment”.
+Algorithms and Data Structures 22  A Global Text
+
+--- Page 23 ---
+2. Graphics primitives and environments
+3.Implement your personal graphics frame program as described in “A graphics frame program”. Your effort
+will pay off in time saved later, as you will be using this program throughout the entire course.
+
+--- Page 24 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+3. Algorithm animation
+I hear and I forget, I see and I remember, I do and I understand.
+A picture is worth a thousand words—the art of presenting information in visual form.
+Learning objectives:
+•adding animation code to a program
+•examples of algorithm snapshots
+Computer-driven visualization: characteristics and techniques
+The computer-driven graphics screen is a powerful new communications medium; indeed, it is the only two-way
+mass communications medium we know. Other mass communications media–the printed e.g. recorded audio and
+video—are one-way streets suitable for delivering a monolog. The unique strength of our new medium is interactive
+presentation of information. Ideally, the viewer drives the presentation, not just by pushing a start button and
+turning  a  channel  selector,  but  controls  the  presentation  at  every  step.  He  controls  the  flow  not  only  with
+commands such as "faster", "slower", "repeat", "skip", "play this backwards", but more important, with a barrage of
+"what if?" questions. What if the area of this triangle becomes zero? What if we double the load on this beam? What
+if world population grows a bit faster? This powerful new medium challenges us to use it well.
+When using any medium, we must ask: What can it do well, and what does it do poorly? The computer-driven
+screen is ideally suited for rapid and accurate display of information that can be deduced from large amounts of
+data by means of straightforward algorithms and lengthy computation. It can do so in response to a variety of user
+inputs as long as this variety is contained in an algorithmically tractable, narrow domain of discourse. It is not
+adept at tasks that require judgment, experience, or insight. By comparison, a speaker at the blackboard is slow and
+inaccurate and can only call upon small amounts of data and tiny computations; we hope she makes up for this
+technical shortcoming by good judgment, teaching experience, and insight into the subject. By way of another
+comparison, books and films may accurately and rapidly present results based on much data and computation, but
+they lack the ability to react to a user's input.
+Algorithm  animation,  the  technique  of  displaying  the state  of  programs  in  execution, is  ideally  suited  for
+presentation on a graphics screen. There is a need for this type of computation, and there are techniques for
+producing them. The reasons for animating programs in execution fall into two major categories, which we label
+checking and exploring.
+Checking
+To understand an algorithm well, it is useful to understand it from several distinct points of view. One of them is
+the static point of view on which  correctness proofs are based: Formulate invariants on the data and show that
+these are preserved under the program's operations. This abstract approach appeals to our rational mind. A second,
+equally important point of view, is dynamic: Watch the algorithm go through its paces on a variety of input data.
+This concrete approach appeals to our intuition. Whereas the static approach relies mainly on "thinking", the
+dynamic approach calls mostly for "doing" and "perceiving", and thus is a prime candidate for visual human-
+Algorithms and Data Structures 24  A Global Text
+
+--- Page 25 ---
+3. Algorithm animation
+computer interaction. In this use of algorithm animation, the user may be checking his understanding of the
+algorithm, or may be checking the algorithm's correctness—in principle, he could reason this out, but in practice, it
+is faster and safer to have the computer animation as a double check.
+Exploring
+In a growing number of applications, computer visualization cannot be replaced by any other technique. This is
+the case, for example, in exploratory data analysis, where a scientist may not know a priori what she is looking for,
+and  the only way to look  at a mass of data is  to generate pictures  from it  (see  a  special  issue  on scientific
+visualization [Nie 89]). At times static pictures will do, but in simulations ( e.g. of the onset of turbulent flow) we
+prefer to see an animation over time.
+Turning to the  techniques of animation , computer technology is in the midst of extremely rapid evolution
+toward ever-higher-quality interactive image generation on powerful graphics workstations (see [RN 91] for a
+survey of the state of the art). Fortunately, animating algorithms such as those presented in this book can be done
+adequately with the graphics tools available on low-cost workstations. These algorithms operate on discrete data
+configurations (such as matrices, trees, graphs), and use standard data structures, such as arrays and lists. For such
+limited classes of algorithms, there are software packages that help produce animations based on specifications,
+with a minimum of extra programming required. An example of an algorithm animation environment is the BALSA
+system [Bro 88, BS 85]. A more recent example is the XYZ GeoBench, which animates geometric algorithms
+In our experience, the bottleneck of algorithm animation is not the extra code required, but graphic design.
+What do you want to show, and how do you display it, keeping in mind the limitations of the system you have to
+work with? The key point to consider is that data does not look like anything until we have defined a mapping from
+the data space into visual space. Defining such a mapping ranges from trivial to practically impossible.
+1.For  some  kinds  of  data, such  as  geometric  data  in  two-  and  three-dimensional  space,  or  real-valued
+functions of one or two real variables, there are natural mappings that we learned in school. These help us
+greatly in getting a feel for the data.
+2.Multidimensional data (dimension ≥ 3) can be displayed on a two-dimensional screen using a number of
+straight forward techniques, such as projections into a subspace, or using color or gray level as a fourth
+dimension. But our power of perception diminishes rapidly with increasing dimensionality.
+3.For discrete combinatorial data there is often no natural or accepted visual representation. As an example,
+we often draw a graph by mapping nodes into points and edges into lines. This representation is natural for
+graphs that are embedded in Euclidean space, such as a road network, and we can readily make sense of a
+map with thousands of cities and road links. When we extend it to arbitrary graphs by placing a node
+anywhere on the screen, on the other hand, we get a random crisscrossing of lines of little intuitive value.
+In addition to such inherent problems of visual representation, practical difficulties of the most varied type
+abound. Examples:
+•Some screens are awfully small, and some data sets are awfully large for display even on the largest screens.
+•An animation has to run within a narrow speed range. If it is too fast, we fail to follow, or the screen may
+flicker disturbingly; if too slow, we may lack the time to observe it.
+
+--- Page 26 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+In conclusion, we hold that it is not too difficult to animate simple algorithms as discussed here by interspersing
+drawing statements into the normal code. Independent of the algorithm to be animated, you can call on your own
+collection of display and interaction procedures that you have built up in your frame program (in the section "A
+graphics frame program). But designing an adequate graphic representation is hard and requires a creative effort
+for each algorithm—that is where animators/programmers will spend the bulk of their effort. More on this topic in
+Example: the convex hull of points in the plane
+The following program is an illustrative example for algorithm animation. 'ConvexHull' animates an  on-line
+algorithm that constructs half the convex hull (say, the upper half) of a set of points presented incrementally. It
+accepts one point at a time, which must lie to the right of all preceding ones, and immediately extends the convex
+hull. The algorithm is explained in detail in “sample problems and algorithms”.
+program ConvexHull;  { of n ≤ 20 points in two dimensions }
+constnmax = 19;  { max number of points }
+r = 3; { radius of point plot }
+varx, y, dx, dy: array[0 .. nmax] of integer;
+b: array[0 .. nmax] of integer;  { backpointer }
+n: integer;  { number of points entered so far }
+px, py: integer;  { new point }
+procedure PointZero;
+begin
+n := 0;
+x[0] := 5;  y[0] := 20;  { the first point at fixed location }
+dx[0] := 0;  dy[0] := 1;  { assume vertical tangent }
+b[0] := 0;  { points back to itself }
+PaintOval(y[0] – r, x[0] – r, y[0] + r, x[0] + r)
+end;
+function NextRight: boolean;
+begin
+if  n ≥ nmax  then
+NextRight := false
+else  begin
+repeat until Button;
+while Button do  GetMouse(px, py);
+if  px ≤ x[n]  then
+NextRight := false
+else  begin
+PaintOval(py – r, px – r, py + r, px + r);
+n := n + 1;  x[n] := px;  y[n] := py;
+dx[n] := x[n] – x[n – 1]; { dx > 0 } dy[n] := y[n] – y[n –1];
+b[n] := n – 1;
+MoveTo(px, py);  Line(–dx[n], –dy[n]);  NextRight := true
+end
+end
+end;
+procedure ComputeTangent;
+var i: integer;
+begin
+i := b[n];
+while  dy[n] · dx[i] > dy[i] · dx[n]  do  begin  { dy[n]/dx[n] >
+dy[i]/dx[i] }
+Algorithms and Data Structures 26  A Global Text
+
+--- Page 27 ---
+3. Algorithm animation
+i := b[i];
+dx[n] := x[n] – x[i];  dy[n] := y[n] – y[i];
+MoveTo(px, py);  Line(–dx[n], –dy[n]);
+b[n] := i
+end;
+MoveTo(px, py);  PenSize(2, 2);  Line(–dx[n], –dy[n]);  PenNormal
+end;
+procedure Title;
+begin
+ShowText;  ShowDrawing;  { make sure windows lie on top }
+WriteLn('The convex hull');
+WriteLn('of n points in the plane sorted by x-coordinate');
+WriteLn('is computed in linear time.');
+Write('Click next point to the right, or Click left to quit.')
+end;
+begin  { ConvexHull }
+Title;  PointZero;
+while  NextRight  do  ComputeTangent;
+Write('That's it!')
+end.
+A gallery of algorithm snapshots
+The screen dumps shown in Exhibit 3.1 were taken from demonstration programs that we use to illustrate topics
+discussed in class. Although snapshots cannot convey the information and the impact of animations, they may give
+the reader ideas to try out. We select two standard algorithm animation topics (sorting and random number
+generation), and an example showing the effect of cumulative rounding errors.
+Exhibit 3.1: Initial configuration of data, …
+
+--- Page 28 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+Exhibit 3.1: … and snapshots from two sorting algorithms.
+Visual test for randomness
+Our visual system is amazingly powerful at detecting patterns of certain kinds in the midst of noise. Random
+number generators (RNGs) are intended to simulate "noise" by means of simple formulas. When patterns appear in
+the visual representation of supposedly random numbers, chances are that this RNG will also fail more rigorous
+statistical tests. The eyes' pattern detection ability serves well to disqualify a faulty RNG but cannot certify one as
+adequate.  Exhibit 3.2 shows a simulation of the Galton board. In theory, the resulting density diagram should
+approximate a bellshaped Gaussian distribution. Obviously, the RNG used falls short of expectations.
+Exhibit 3.2: One look suffices to unmask a bad RNG.
+Numerics of chaos, or chaos of numerical computation?
+The following example shows the effect of rounding errors and precision in linear recurrence relations. The d-
+step linear recurrence with constant coefficients in the domain of real or complex numbers,
+Algorithms and Data Structures 28  A Global Text
+
+--- Page 29 ---
+3. Algorithm animation
+is one of the most frequent formulas evaluated in scientific and technical computation (e.g. for the solution of
+differential equations). By proper choice of the constants c i and of initial values z 0, z1, … , zd–1 we can generate
+sequences zk that when plotted in the plane of complex numbers form many different figures. With d= 1 and |χ 1|= 1,
+for example, we generate circles. The pictures in  Exhibit 3.3 were all generated with d = 3 and conditions that
+determine a curve that is most easily described as a circle 3 running around the perimeter of another circle 2 that
+runs around a stationary circle 1. We performed this computation with a floating-point package that lets us pick
+precision P (i.e. the number of bits in the mantissa). The resulting pictures look a bit chaotic, with a behavior we
+have come to associate with fractals—even if the mathematics of generating them is completely different, and linear
+recurrences computed without error would look much more regular. Notice that the first two images are generated
+by the same formula, with a single bit of difference in the precision used. The whim of this 1-bit difference in
+precision changes the image entirely.
+
+--- Page 30 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+Algorithms and Data Structures 30  A Global Text
+
+--- Page 31 ---
+3. Algorithm animation
+Exhibit 3.3: The effect of rounding errors in linear recurrence relations.
+Programming projects
+1.Use  your  personal  graphics  frame  program  (the  programming  project  of  “graphics  primitives  and
+environments”) to implement and animate the convex hull algorithm example.
+
+--- Page 32 ---
+This book is licensed under a Creative Commons Attribution 3.0 License
+2.Use  your  graphics  frame  program  to implement  and  animate  the  behavior  of  recurrence  relations  as
+discussed in the section “A gallery of algorithm snapshots”.
+3.Extend your graphics frame program with a set of dialog control operations sufficient to guide the user
+through the various steps of the animation of recurrence relations: in particular, to give him the options, at
+any time, to enter a new set of parameters, then execute the algorithm and animate it in either 'movie
+mode' (it runs at a predetermined speed until stopped by the user), or 'step mode' [the display changes only
+when the user enters a logical command 'next' (e.g. by clicking the mouse or hitting a specific key)].
+Algorithms and Data Structures 32  A Global Text

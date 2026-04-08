@@ -1,0 +1,157 @@
+{
+  "evaluation_metadata": {
+    "date": "2026-04-04T05:21:24.016883",
+    "model": "google/flan-t5-base",
+    "academic_level": "university",
+    "success_criterion": "ROUGE-L F1 >= 0.45",
+    "use_stemmer": true,
+    "api_base_url": "http://localhost:8000"
+  },
+  "aggregate_results": {
+    "chapters_evaluated": 5,
+    "chapters_skipped": 0,
+    "chapters_passing": 0,
+    "average_rouge1_f1": 0.3061,
+    "average_rouge2_f1": 0.0552,
+    "average_rouge_l_f1": 0.1818,
+    "criterion_met": false
+  },
+  "per_chapter_results": [
+    {
+      "id": "producing_oss_ch1",
+      "book_id": "producing_open_source_software",
+      "chapter_number": 1,
+      "chapter_title": "Introduction",
+      "reference_summary": "This Chapter talks about open source softwarre and why it is free. It shows the history of open source and why it is huge part of modern computer infrastructure, it shows the difference between free and open source software .",
+      "generated_summary": "Open source software has become the backbone of modern information technol- ogy. It runs on your phone, on your laptop and desktop computers, and in embedded microcontrollers for household appliances, automobiles, industrial machinery and countless other devices that we too of- ten forget even have software. Open source is especially prevalent on the servers that provide online ser- vices on the Internet.",
+      "scores": {
+        "rouge1": {
+          "precision": 0.2581,
+          "recall": 0.4103,
+          "f1": 0.3168
+        },
+        "rouge2": {
+          "precision": 0.0656,
+          "recall": 0.1053,
+          "f1": 0.0808
+        },
+        "rougeL": {
+          "precision": 0.1452,
+          "recall": 0.2308,
+          "f1": 0.1782
+        }
+      },
+      "rouge_l_f1": 0.1782,
+      "passed": false
+    },
+    {
+      "id": "producing_oss_ch2",
+      "book_id": "producing_open_source_software",
+      "chapter_number": 2,
+      "chapter_title": "Getting Started",
+      "reference_summary": "This chapter is talking about how to start open book source project and it covers things like choosing license and how to announce the project for getting contributors. It tells about why the first impression of a project matters for attarcting developers.",
+      "generated_summary": "Start a free software project. Decide what kind of information is useful for both users and de- velopers. Understand the importance of scaled pre- sentation. Understand that appearances matter if you don't know how to make a good impression on people.",
+      "scores": {
+        "rouge1": {
+          "precision": 0.2857,
+          "recall": 0.2857,
+          "f1": 0.2857
+        },
+        "rouge2": {
+          "precision": 0.0244,
+          "recall": 0.0244,
+          "f1": 0.0244
+        },
+        "rougeL": {
+          "precision": 0.1429,
+          "recall": 0.1429,
+          "f1": 0.1429
+        }
+      },
+      "rouge_l_f1": 0.1429,
+      "passed": false
+    },
+    {
+      "id": "comp_graphics_ch1",
+      "book_id": "computer_graphics_using_java_2d_and_3d_compress",
+      "chapter_number": 1,
+      "chapter_title": "Overview of Computer Graphics",
+      "reference_summary": "This chapter tells about basics of computer graphics and how the field changed. It covers the java programming language as the main tool used in the book and also overview of java 2d and java 3d apis.",
+      "generated_summary": "Chapter 1: Overview of Computer Graphics (This item omitted from WebBook edition) Objectives To understand the basic objectives and scope of computer graphics. To identify computer graphics applications. [Page 2] 1.1. Introduction Computer graphics studies the theory and techniques of modeling, processing, and rendering of graphical objects in computers.",
+      "scores": {
+        "rouge1": {
+          "precision": 0.28,
+          "recall": 0.3784,
+          "f1": 0.3218
+        },
+        "rouge2": {
+          "precision": 0.0612,
+          "recall": 0.0833,
+          "f1": 0.0706
+        },
+        "rougeL": {
+          "precision": 0.18,
+          "recall": 0.2432,
+          "f1": 0.2069
+        }
+      },
+      "rouge_l_f1": 0.2069,
+      "passed": false
+    },
+    {
+      "id": "comp_graphics_ch2",
+      "book_id": "computer_graphics_using_java_2d_and_3d_compress",
+      "chapter_number": 2,
+      "chapter_title": "2D Graphics: Basics",
+      "reference_summary": "This chapter shows the fundamentals of 2d graphics and coordinate systems. It introduces graphics 2d class in java and has code examples showing how to implement operations in java.",
+      "generated_summary": "To understand the architecture and operations of a 2D graphics system. To understand 2D coordinate systems and equations of graphs. To be able to identify the various coordinate spaces in a rendering pipeline. [Page 32] 2.1. Introduction This chapter introduces basic concepts of 2D computer graphics systems and the Java 2D package.",
+      "scores": {
+        "rouge1": {
+          "precision": 0.3208,
+          "recall": 0.5862,
+          "f1": 0.4146
+        },
+        "rouge2": {
+          "precision": 0.0769,
+          "recall": 0.1429,
+          "f1": 0.1
+        },
+        "rougeL": {
+          "precision": 0.1887,
+          "recall": 0.3448,
+          "f1": 0.2439
+        }
+      },
+      "rouge_l_f1": 0.2439,
+      "passed": false
+    },
+    {
+      "id": "algorithms_ch2",
+      "book_id": "algorithms_and_data_structures",
+      "chapter_number": 2,
+      "chapter_title": "Programming",
+      "reference_summary": "This chapter introduce main programming concepts to study algorithms and data structures and it talks about basic structure and data types of a program and shows examples .",
+      "generated_summary": "Part I: Programming environments for motion, graphics, and geometry Part I of this text book will discuss: •simple programming environments •program design •informal versus formal notations •reducing a solution to primitive operations •programming as an activity independent of language •the purpose of an artificial programming environment.",
+      "scores": {
+        "rouge1": {
+          "precision": 0.1522,
+          "recall": 0.2593,
+          "f1": 0.1918
+        },
+        "rouge2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "rougeL": {
+          "precision": 0.1087,
+          "recall": 0.1852,
+          "f1": 0.137
+        }
+      },
+      "rouge_l_f1": 0.137,
+      "passed": false
+    }
+  ],
+  "skipped": []
+}

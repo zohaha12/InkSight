@@ -1,0 +1,1090 @@
+[
+  {
+    "number": 1,
+    "content": "An Introduction to\nMatlab and Mathcad\nSpring 2014 Edition\nTroy Siemers, Ph.D.\nDepartment of Mathematics and Computer Science\nVirginia Military Institute",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 2,
+    "content": "Copyright \u00a92014 Troy Siemers\nLicensed to the public under Creative Commons\nAttribution-Noncommercial 3.0 United States Li-\ncense",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 3,
+    "content": "Thanks\nMany thanks to Greg Hartman for his huge amount of help with the L ATEX\nlayout.\nThanks to students for \fnding errors in the drafts leading up to this text,\nincluding Chris Fraser, Stephen States, Heather Chichura and Joey Bishop.\nThe L ATEX community has provided a large amount of online (and free!) as-\nsistance, including MiKT EXand T EXnicCenter. These are \rexible and powerful\ntools that allowed me to produce a text with just the look I wanted. Many\nthanks.\niii",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 4,
+    "content": "",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 5,
+    "content": "Preface\nA Note to Students, Teachers, and other Readers\nThis text is used in a mathematical software course at VMI that provides\nan introduction to Matlab and Mathcad. However, it is also intended to be a\ncourse book instead of an all inclusive resource. I encourage my students to take\nfull advantage of the built-in help capabilities of these software packages, addi-\ntional texts (I keep a few in a small library that is always available to students)\nand to use Google - I certainly did when learning the material and still do today.\nThis text is much shorter than a traditional text. I have tried to provide the\nright amount of discussion and examples. The exercise sets have a small number\nof problems, but I assign all of them when I teach the course. I have tried to\ngive problems that come from real-world situations and contemporary data and\naren't simply contrived just to \fll space. Some of the problems reference the\nelectronic course management system at VMI (Angel), but these can be ignored\nas the data sets are also included in the Appendix.\nThis text is also an \\open\" text. If you wish to change the text for your\nneeds, please do so. I would also share source \fles if you are interested. The\nCreative Commons copyright must be honored and that any changes be ac-\nknowledged and that the resulting work be used only in non-commercial areas.\nNote that throughout the text, I make reference to colors (regarding text\nor pictures). This book is printed in black and white on purpose, but you can\ncontact me for the full color pdf version (www.vmi.edu/math >faculty).\nI welcome any comments or corrections.\nSincerely,\nTroy Siemers\ntroy@vmi.edu\nv",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 6,
+    "content": "",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 7,
+    "content": "Contents\nThanks iii\nPreface v\nTable of Contents vii\n1 Matlab: Introduction 1\n1.1 Matlab: Introduction . . . . . . . . . . . . . . . . . . . . . . . . . 1\n1.2 Matlab: Layout . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1\n1.3 Matlab: Command Window Examples . . . . . . . . . . . . . . . 3\n1.4 Matlab: Editor . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4\n1.5 Matlab: Headers . . . . . . . . . . . . . . . . . . . . . . . . . . . 5\n1.6 Matlab: Editor Tips . . . . . . . . . . . . . . . . . . . . . . . . . 6\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8\n2 Matlab: Matrices 9\n2.1 Matlab: Matrices . . . . . . . . . . . . . . . . . . . . . . . . . . . 9\n2.2 Matlab: Using Matrices . . . . . . . . . . . . . . . . . . . . . . . 12\n2.3 Matlab: Matrix Operations . . . . . . . . . . . . . . . . . . . . . 14\n2.4 Matlab: Common Matrix Functions . . . . . . . . . . . . . . . . 15\n2.5 Matlab: Systems of Equations . . . . . . . . . . . . . . . . . . . . 19\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21\n3 Matlab: Functions 23\n3.1 Matlab: Built-In Functions . . . . . . . . . . . . . . . . . . . . . 23\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29\n4 Matlab: Graphics 30\n4.1 Matlab: Graphics . . . . . . . . . . . . . . . . . . . . . . . . . . . 30\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35\n5 Matlab: User De\fned Functions 37\n5.1 Matlab: User-De\fned Functions . . . . . . . . . . . . . . . . . . . 37\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 8,
+    "content": "Contents\n6 Matlab: Input/Output 43\n6.1 Matlab: Input Commands . . . . . . . . . . . . . . . . . . . . . . 43\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50\n7 Matlab: Programming Structures 51\n7.1 Matlab: Relational Operators . . . . . . . . . . . . . . . . . . . . 51\n7.2 Matlab: Logical Operators . . . . . . . . . . . . . . . . . . . . . . 51\n7.3 Matlab: ifandswitch commands . . . . . . . . . . . . . . . . 53\n7.4 Matlab: for andwhile Loops . . . . . . . . . . . . . . . . . . . 54\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57\n8 Matlab: Applications 58\n8.1 Matlab: Numerical Methods . . . . . . . . . . . . . . . . . . . . . 58\n8.2 Matlab Traveling Salesman . . . . . . . . . . . . . . . . . . . . . 60\n9 Matlab: Curve Fitting 63\n9.1 Matlab: Curve Fitting . . . . . . . . . . . . . . . . . . . . . . . . 63\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 68\n10 Mathcad: Introduction 70\n10.1 Mathcad: Introduction . . . . . . . . . . . . . . . . . . . . . . . . 70\n11 Mathcad: Entering Equations 72\n11.1 Mathcad: Equations . . . . . . . . . . . . . . . . . . . . . . . . . 72\n11.2 Mathcad: Editing Equations . . . . . . . . . . . . . . . . . . . . 77\n11.3 Mathcad: Units . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 81\n12 Mathcad: Given/Find and Solve 82\n12.1 Mathcad: Given/Find Blocks . . . . . . . . . . . . . . . . . . . . 82\n12.2 Mathcad: Solve Blocks . . . . . . . . . . . . . . . . . . . . . . . . 84\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 86\n13 Mathcad: Functions 87\n13.1 Mathcad: Built-in Functions . . . . . . . . . . . . . . . . . . . . 87\n13.2 Mathcad: User-De\fned Functions . . . . . . . . . . . . . . . . . . 88\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 90\n14 Mathcad: Matrices 91\n14.1 Mathcad: Matrix De\fnition . . . . . . . . . . . . . . . . . . . . . 91\n14.2 Mathcad: Editing Matrices . . . . . . . . . . . . . . . . . . . . . 93\n14.3 Mathcad: Referencing Parts of Matrices . . . . . . . . . . . . . . 95\n14.4 Mathcad: Solving Systems of Linear Equations . . . . . . . . . . 97\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 101\nviii",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 9,
+    "content": "15 Mathcad: Graphing 103\n15.1 Mathcad: Graphing . . . . . . . . . . . . . . . . . . . . . . . . . 103\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 110\n16 Mathcad: Curve Fitting 111\n16.1 Mathcad: Curve Fitting . . . . . . . . . . . . . . . . . . . . . . . 111\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 116\n17 Mathcad: Calculus and Symbolics 118\n17.1 Mathcad: Calculus . . . . . . . . . . . . . . . . . . . . . . . . . . 118\n17.2 Mathcad: Symbolics . . . . . . . . . . . . . . . . . . . . . . . . . 119\nExercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121\nAppendix 123\nIndex 124\nix",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 10,
+    "content": "",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 11,
+    "content": "Chapter 1\nMatlab: Introduction\nIn this section, we discuss the basics of Matlab.\n1.1 Matlab: Introduction\nThere are many di\u000berent software packages available. It's important to under-\nstand the di\u000berent capabilities of each as one software package may be the best\ntool depending on the task. Here, we introduce Matlab, which stands for MA-\nTrix LABoratory. Matlab is cost-e\u000bective, easy to learn and blends powerful\nnumber crunching capabilities with graphical display. It is an excellent tool for\nworking with large data sets.\nOther packages that you may wish to consider, include Mathematica, Maple,\nFortran, C, C++, or Java. In some cases, even a basic TI calculator or Excel is\nthe appropriate tool.\nMatlab has become the industry standard for use in many \felds includ-\ning Mathematics, Bioinformatics, Finance, and Engineering. The basic Matlab\npackage includes the core package and Simulink, a platform for modeling dy-\nnamic systems. Matlab can also be enhanced through the addition of \\tool-\nboxes\" (available from Mathworks) including such topics as Control Systems,\nImage Processing, Splines and SimBiology.\n1.2 Matlab: Layout\nWe now take a look at the (default) layout of Matlab:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 12,
+    "content": "Chapter 1 Matlab: Introduction\nYou can customize how the layout appears, but there are a few main com-\nponents:\nCommand Window\nThe command window is where you can perform basic calculations, enter\ncommands, run programs, and view the numeric output.\nCommand History\nThe command history keeps a record of past commands that were entered\nin the command window. To run a command again from the command history,\nyou can simply double click it. Or, if you want to alter the command before\nrunning it, you can click and drag it to the command window, change it and\nthen run it (by hitting Enter).\nDirectory and Workspace (in tabs)\nThe directory shows the \fles in the current directory (which itself is listed at\nthe top of the screen). These \fles can be run by double clicking, or by clicking\nand dragging them into the command window. The workspace keeps track of\nthe variables that are created. Double clicking a variable in the workspace opens\na spreadsheet where the variable can be altered.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Introduction"
+  },
+  {
+    "number": 13,
+    "content": "1.3 Matlab: Command Window Examples\nCurrent Directory\nWhen you run any program, it is important that your Current Directory is\nset to the location of your program. You can also run programs in a di\u000berent\ndirectory by setting the \\path\" to that directory. To keep it simple, we will not\nexplain how to do this here, but refer you to the help \fles.\nHelp\nThe help capabilities in Matlab are well documented. It does take some time\nto understand Matlab syntax, but if a user is familar with another programming\nlanguage, the commands are easy to pick up. Functions in Matlab are also well\nnamed, so you can often guess the name of a function that you may need.\n1.3 Matlab: Command Window Examples\nLet's try some basic examples in the command window. Enter 5+5 in the com-\nmand window (and press Enter)\n>> 5+5\nans =\nThe value 10 has been assigned to the variable ans. Next, try the following\n>>a=5+5\na=\n>>b=5+5; % the semicolon suppresses output.\nA few things to note. First, assignment of values to the variables is right\nto left (whatever is on the right of the equals sign is assigned to the variable\non the left). Here, both both aandbare equal to 10, but only a's value is\ndisplayed because the semicolon is used to suppress the output to the screen.\nThis is a very useful tool in programs where, for example, you want to hide the\nintermediate calculations.\nWhile there are thousands of commands in Matlab, here are a few that you\nwill use often:\nclc clears the command window\nclear all clears all the variables\nclear variablename clears the variable named variablename\nclose all closes all open plot windows\nctrl + c stops a running process (important later!)",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 14,
+    "content": "Chapter 1 Matlab: Introduction\nThere are several rules about the naming of variables (look those up in Help\nor Google), but in particular, all variable names must start with a letter and\nall variables are case sensitive (upper case and lower case letters are considered\ndi\u000berent)!! So, for example, the variables Math andmath are treated as di\u000berent\nvariables.\nOne \fnal \\peculiar\" aspect of Matlab, is that you can only edit the line\nyou are on!! You can however recall previous commands with the up and down\narrow keys, or type text and use the up and down arrow keys to scroll through\nthe commands starting with that text.\n1.4 Matlab: Editor\nIt is tedious to type everything into the command window, not to mention trying\nto \fx any errors. We now look at the Editor , where you will write your Matlab\nscript \fles (basic programs) and function \fles (user-de\fned functions).\nAs with many aspects of Matlab, there are usually many ways to perform a\ntask. To start the Editor window, you can either type edit in the command\nwindow or you can click on the \\new script\" button\n.\nThe Editor is shown below. In the blue bar at the top of this image, you can\nsee that the \fle is currently Untitled. The asterisk indicates that the \fle has\nnot been saved since the last change to the \fle. Try entering the text exactly\nas shown.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Introduction"
+  },
+  {
+    "number": 15,
+    "content": "1.5 Matlab: Headers\nThere are few more key parts to this \fle. Any text that follows a percent sign\n(%) is a comment and is colored green. These are ignored when the program\nis actually run, but are an important part of the documentation of the \fle. It\nis crucial that you document your \fles properly both to remind yourself what\nparts of the program do and to inform any other users that may work with the\nprogram in the future.\nAs you type lines into the program (hitting Enter at the end of the lines),\neither orange or red lines may appear on the right. You can hover your\ncursor over these lines to see related messages. In general, orange lines are\nsuggestions, for example, that you should add semicolons on the end of lines to\nsuppress output, or perhaps that another command would be better. Red lines\nindicate errors. You should pay close attention to these. The messages related\nto red lines may indicate missing parentheses, a missing \\end\" to close a loop,\nor something worse, like improper syntax. In this particular \fle, we are missing\na semicolon in the de\fnition of the variable a(the orange line) and haven't\ncompleted the line for the de\fnition of c(the red line).\nWhen you save this program, the \fle name will have a \\.m\" extension. We\nrefer you to the help \fles for proper naming conventions of \fles (and variables\nin general).\n1.5 Matlab: Headers\nFor each assignment for this course, you will be submitting either a script or\nfunction M-\fle. At the top of each \fle, you must include a descriptive header\n(as comments). They must look like the following, adjusted to \ft your name,\nthe date, etc.\n% Troy Siemers\n% Program Name: Assignment1.m\n% Date: 10 January 2010\n% Course: MA110\n% Description: In this assignment, we focus on how\n% matrices are entered and referenced in Matlab. We also\n% use component-wise multiplication and\n% matrix exponentiation.\nWe can not stress enough the importance of proper documentation. You may\nbe working with other people on coding or may return to a \fle that you wrote\nseveral days ago (or weeks, years, etc.). Without the comments to explain your\nwork (to others or as reminder to yourself), it is often di\u000ecult to understand\nthe code (and \fx it when it doesn't function properly).",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 16,
+    "content": "Chapter 1 Matlab: Introduction\n1.6 Matlab: Editor Tips\nHere we include some tips and keyboard shortcuts that come up often and can\nsave time. Note that many of these are accessible by using the right mouse\nbutton while in the Editor.\nBlock Commenting\nInstead of deleting code, it is often adventageous to simply \\comment it\nout\" for later editing. To do this, simply highlight the code that you wish to\ncomment out and use Ctrl + R . Note that if you only want to comment out\na single line, just make sure your cursor is on the line and use Ctrl + R (you\ndon't have to highlight the whole line). You can uncomment any of these later\nby highlighting any comment lines and using Ctrl + T .\nRunning Code\nThere are several ways to execute your \fles, but there are a few short-cuts\nwhen running script \fles. To run the entire \fle, you can either use the F5key\nor click on the green \\run\" button\n. To see how smaller blocks of code may\nrun, you can highlight sections of the code and use the F9button.\nIndenting\nInside of several structures, like loops, it is important that you indent the\ncode properly. This not only for correct syntax, but also makes for easier read-\ning. To make sure code is indented in the right way, simply highlight the code\nand typeCtrl + I .\nExample 1\nFor this example, you could run these commands one at a time at the >>in\nthe Command Window, but we will create a script M-\fle in the Editor, which\nwe open by typing edit and hitting return or you can click on the \\new script\"\nbutton\n. Enter the following commands on separate lines:\nSideLength = sqrt(5)\nValue = cos(pi)\nDegValue = cosd(180)\nradius = 5;\nArea = pi *radius^2\nNow save the \fle as test.m . To run the \fle you have the options listed in",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Introduction"
+  },
+  {
+    "number": 17,
+    "content": "1.6 Matlab: Editor Tips\nthis chapter, but another easy way is to go to the Command Window and type\ntest at the>>line. The output for this \fle should look like:\nSideLength =\n2.2361\nValue =\n-1\nDegValue =\n-1\nArea =\n78.5398\nNote that there was no output of the value for radius to the Command\nWindow (the semicolon suppresses the output), but the value was stored in the\nvariable named radius (and can be found in the Workspace window - look!).",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 18,
+    "content": "Chapter 1 Matlab: Introduction\nChapter 1 Exercises\n1. Which of the following are valid and useable variable names? Explain your answers\na. Homework 1\nb. 1Homework\nc. Homework#1\nd. Homework 1\ne. HoMeWoRkNuMbEr1\n2. Compute the following using the correct order of operations\na.2\u00004\u0003(53\u00002+ 2\u0003(5 + 6))\nb.2\u00004\u000353\u00002\n2\u0003(5 + 6)\nc.2\u00004\u000353\u00002\n5+ 6\n3. The volume of a truncated pyramid with a square base is given by\n3(a2+ab+b2)h\nwherehis the height, ais the length of one of the sides of the base and bis the length\nof the sides of one of the top (also a square). Find the volume if a= 5;b= 3;h= 10\nby \frst de\fning a;b andhas separate variables and then de\fning Vin terms of\nthem.\n4. The escape velocity from a planet is given by v=r\nRwhereGis the\ngravitational constant, Mis the mass and Ris the radius of the planet. Compute\nthe escape velocity of both earth and the moon using an online source to \fnd the\nconstants. In each case, \frst de\fne G;M andRand then de\fne vin terms of\nthem. Make sure to give the citation of your source.\n5. Stirling's formula for computing the factorial is given by n!\u0019p\n2\u0019n\u0010n\ne\u0011n\n. For\neach ofn= 1;2;3;\u0001\u0001\u0001;20, compute both sides of this approximation. Hint: Use\nthefactorial command in Matlab.\n6. In considering Stirling's formula, since the numbers grow so quickly in using the\nfactorial, it can be advantageous to use the natural logarithm function. A related\napproximation is given by ln(n!)\u0019nlnn\u0000n. Compute the di\u000berence ln(n!)\u0000\n(nlnn\u0000n)forn= 10;20;30;40;50. What is the largest value of nthat Matlab\nwill allow in this di\u000berence calculation?",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Introduction"
+  },
+  {
+    "number": 19,
+    "content": "Chapter 2\nMatlab: Matrices\nIn this section, we discuss how matrices are created, referenced and used in\ncalculations.\n2.1 Matlab: Matrices\nEach variable in Matlab is stored as a matrix , which is an array of numbers\narranged in a rectangle of m rows and n columns. One says that such a matrix\nis an m by n matrix, written as m \u0002n. Avector is any matrix that has either\nonly one row (a \\row vector\") or one column (a \\column vector\"). A scalar, or\nnumber, is stored as a matrix that has exactly one row and one column (i.e, a\n1\u00021 matrix).\nLet's look at some examples of how matrices are entered in Matlab. Each\nmatrix is enclosed in the symbols [and], each comma (or space) separates\nentries on the same row and each semicolon indicates a new row.\nExample 2\n>> A = [1,2,3,4;5,6,7,8] (orA = [1 2 3 4;5 6 7 8] )\ngives the 2\u00024 matrix\n1 2 3 4\n5 6 7 8\nand\ngives the 4\u00021 matrix",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 20,
+    "content": "Chapter 2 Matlab: Matrices\nand\ngives the 1\u00021 matrix (i.e. a scalar)\nYou may have noticed that the semicolon is used in a new way in the last\nexample. It is perhaps unfortunate, but there are symbols that are reused\nthroughout Matlab code (including the semicolon, colon and comma) and the\nmeaning of a particular symbol will depend on context. Semicolons are used\ninside matrix de\fnitions to indicate a new row while semicolons are used at the\nend of a line to suppress output. Let's look at a few more examples.\nExample 3\nSuppose we wanted a matrix with the values 1 through 19 in a single (row)\nvector. We could enter this as\n>> M = [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19]\nalthough this takes a little while to type (what if we wanted 1 to 1000?!).\nInstead we use the colon operator . The syntax to create this same matrix of\n1 to 19 is shortened to\nIn the last example, we can think of the colon as a \\range operator.\" Note\nthat Matlab also accepts the slightly shorter M = 1:19 as well, which will be\nuseful when we come to loops. In fact, the colon is more \rexible (pun intended?)\nas we see in the next example.\nExample 4\nThe matrix de\fned as",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Matrices"
+  },
+  {
+    "number": 21,
+    "content": "2.1 Matlab: Matrices\nis the same as if we typed\nWhat is going on in this example? Well, the general form in using two colons\nthis way is\nstart value : step size : end value\nInN, the 2 means to simply count \\by twos\" starting at 1 and ending at 19.\nThere's a slight limitation in that if we tried P = [1:2:20] we would also\ngetPto equal[1 3 5 7 9 11 13 15 17 19] . Where's the 20? Well, the\nsyntax ofstart:step:end actually means to begin at start , add thestep\none at a time and then stop at the point where adding one more step size would\ntake us past the end value. So, in the matrix P, we have to stop at 19 since\nadding two more would take us to 21 (past the end value of 20). But, suppose\nwe actually wanted to end exactly at your last value? That's where we use the\ncommand linspace instead.\nExample 5\n>> P = linspace(1,6,4)\nHere we get\n1.0000 2.6667 4.3333 6.0000\nYou can see that we started at 1 and ended at 6 and have 4 total values.\nThat's the exact syntax:\nlinspace(start,end,number of values)\nThere are two special matrices that come up a lot too:\nExample 6\n>> G = ones(3,4)\ngives the 3\u00024 matrix of all ones:\n1 1 1 1\n1 1 1 1\n1 1 1 1",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 22,
+    "content": "Chapter 2 Matlab: Matrices\n>> H = zeros(2,5)\ngives the 2\u00025 matrix of all zeros:\n0 0 0 0 0\n0 0 0 0 0\n2.2 Matlab: Using Matrices\nLet's look at how we can reference parts of a matrix.\nExample 7\nConsider the matrix A = [1 2 3 4;5 6 7 8] . There are actually two\nways to view this matrix, either as a rectangular array of 2 rows and 4 columns,\nor as a list of 8 elements. Suppose we wanted to isolate the 7 in the matrix A\nand store it as the variable temp . First, we can think of the 7 as being located\nin the second row and third column. In this case, we can type:\n>> temp = A(2,3)\nwith the result being:\ntemp =\nSecond, we can think of 7 as being one of the eight elements total. But, it\nis crucial to realize that we count elements in this way using a \\column prece-\ndence.\" This means that we count, one at a time, down the columns. This\nmeans that we can think of 7 as being located in the 6th entry, or:\n>> temp = A(6)\nalso gives the result:\ntemp =\nFor completeness, in the last example, if we think of Aas a matrix:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Matrices"
+  },
+  {
+    "number": 23,
+    "content": "2.2 Matlab: Using Matrices\nor, thinking of Aas a vector:\nIf we wanted to store the entire \frst row of Ain the variable firstrow , we\nwould say that we want \\all four columns of the \frst row.\" This suggests that\nwe can use the colon operator to shorten our work. Namely,\n>> firstrow = A(1,1:4)\nwhich gives\nfirstrow =\n1 2 3 4\nBut, there's an even shorter way to do this! If the colon doesn't have a start\nand end value, it simply lists all possible values! Namely,\n>> firstrow = A(1,:)\nalso gives\nfirstrow =\n1 2 3 4\nOk, now what if we wanted the \frst row, but not the element in the \frst\ncolumn? There are two ways to do this. First, we can use the colon as:\n>> mostoffirstrow = A(1,2:4)\nwhich gives\nmostoffirstrow =\n2 3 4\nBut, what if the matrix changes and we don't know how big Ahas changed\nto? Those sneaky programmers at Mathworks have a work around:\n>> mostoffirstrow = A(1,2:end)\nalso gives\nmostoffirstrow =\n2 3 4",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 24,
+    "content": "Chapter 2 Matlab: Matrices\n2.3 Matlab: Matrix Operations\nHere we will explore the algebra of matrices. It would be wise for the reader to\nhave a basic knowledge of matrix algebra (or even linear algebra), but we will\ntry and give plenty of explanatory examples.\nJust as for scalars, many of the common algebraic operations apply to ma-\ntrices. The symbols + and \u0000carry over quite nicely in \\element-by-element\"\noperations as one would expect (or at least hope for). Similarly, if you want\nelement-by-element multiplication, division, or even exponentiation, these are\ngiven by:\u0003;:=and:^(yes, those each have a preceeding period and are pro-\nnounced \\dot times\" ,\\dot divide\" and\\dot exponent\" ). Operations like\n\\regular\" multiplication, division, exponents, etc. have a very di\u000berent meaning\nthan one who hasn't been exposed to linear algebra might expect. We also have\noperations like the matrix transpose.\nLet's look at some examples using the matrices A = [1 2 3 4;5 6 7 8]\nandB = [1; 6; 0; 9] . Again,\n1 2 3 4\n5 6 7 8\nand\nExample 8 Scalar Multiplication\nHere we show how to multiply every entry in a matrix by a scalar:\ngives\nans =\n3 6 9 12\n15 18 21 24\nOne special operation for matrices is the matrix transpose , given by either\ntranspose(A) or the shorter A'. The transpose of a matrix is another matrix\nwith the rows and columns interchanged.\nExample 9 Transpose",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Matrices"
+  },
+  {
+    "number": 25,
+    "content": "2.4 Matlab: Common Matrix Functions\nans =\n1 5\n2 6\n3 7\n4 8\nand\nans =\n1 6 0 9\nThe example A^2 gives an error saying Amust be square (here it is good to\nknow some linear algebra), but A:^2 gives element-by-element squaring:\nExample 10 Element by element squaring\nans =\n1 4 9 16\n25 36 49 64\nFinally, we can create \\block\" matrices from smaller matrices by treating\nthem as elements themselves and using the comma (or space) and the semicolon\nto create rows and columns. We just have to make sure the dimensions of the\nmatrices line up properly. For example, we can stack two matrices.\nExample 11 Stacking Matrices\n>> A = [1 2 3 4;5 6 7 8];B = [1; 6; 0; 9];AoverBprime = [A ; B']\nAoverBprime =\n1 2 3 4\n5 6 7 8\n1 6 0 9\n2.4 Matlab: Common Matrix Functions\nsize andlength\nMany functions involving matrices will only work if the dimensions of the\nmatrices satisfy certain conditions. The size(M) command returns the num-",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 26,
+    "content": "Chapter 2 Matlab: Matrices\nber of rows and columns in M.\nExample 12 size of a matrix\n>> A = [1 2 3 4;5 6 7 8];size(A)\nans =\n2 4\nand\n>> B = [1; 6; 0; 9];size(B)\nans =\n4 1\nThesize command is also what is known as an \\overloaded\" function in\nthat it can be used in a couple of ways. Suppose we only wanted to know only\nthe number of rows in a matrix M. We could \fnd the size(M) , store this as\na variable and then select the \frst entry. Instead, the size command takes a\nsecond entry that will allow us to get what we want.\nExample 13 Number of Rows or Columns Using size\n>> A = [1 2 3 4;5 6 7 8];size(A,1)\nans =\n(the number of rows)\nand\n>> A = [1 2 3 4;5 6 7 8];size(A,2)\nans =\n(the number of columns).\nThe length of a vector (either a row or column) is simply the number of\nelements in the vector:\nExample 14 Length of a vector\n>> c=1:5;",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Matrices"
+  },
+  {
+    "number": 27,
+    "content": "2.4 Matlab: Common Matrix Functions\n>> length(c)\nans =\nHowever, the \\length of a matrix\" is de\fned in Matlab as the larger of the\nnumber of rows and the number of columns. That is, length(A) is equivalent\ntomax(size(A)) .\nmax andmin\nThese two functions are (almost) self explanatory. For the matrix that we\nare using, A = [1 2 3 4;5 6 7 8] , if we try max(A) , we get5 6 7 8 .\nWhat's going on? Remember that Matlab works on column precedence so\nthat what max is doing is not \fnding the maximum value of the entire ma-\ntrix, but instead \fnding the maximums of each column. The only exception\noccurs when the starting matrix is either a row or column vector. For exam-\nple, forB = [1; 6; 0; 9] ,max(B) does give us 9(the largest value in B).\nSo, to get the largest element in A, we would have to \\nest\" the functions as\nmax(max(A)) , which would give us 8.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 28,
+    "content": "Chapter 2 Matlab: Matrices\nsum andprod\nOnce again, these seem reasonably named functions (see previous bullet).\nAnd once again, they return not the sum nproduct of every entry in matrix, but\nthe column sumsnproducts with the exception being for vectors, in which case\nyou do get the sum nproduct of every entry in the vector. But, what if you want\nto get the sum along the rows? Well, once again sum is an overloaded operator\nand we can use:\nExample 15 Column and Row sums\n>> sum(A)\nans =\n6 8 10 12\n(the column sums)\nand\n>> sum(A,2)\nans =\n(the row sums)\nFor those that know more linear algebra, we list some familar commands.\ncross anddot\nThese are the functions to \fnd the cross product or dot product of two vec-\ntors using dot(v1,v2) andcross(v1,v2) . A few things to note. First, the\nvectors both have to be the same length, but it doesn't matter if they are both\nrow vectors, both column vectors, or even one of each. Second, for the cross\nproduct, recall that you need them both to be of length 3 (i.e. each of dimension\n1\u00023 or 3\u00021).\ndet andinv\nFor a square matrix S, you can \fnd the determinant and inverse using the\ncommands det(S) andinv(S) . You can also use the command S^(-1) al-\nthough a common mistake is to forget the parentheses around the \u00001.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Matrices"
+  },
+  {
+    "number": 29,
+    "content": "2.5 Matlab: Systems of Equations\neye\nThe folks at Mathworks do have an interesting sense of humor. To create the\n5\u00025 identity matrix, for example, you could type all 25 entries of ones and zeros,\nor you can use the command eye(5) . Get it? \\eye\"? Get it? Nevermind.\n2.5 Matlab: Systems of Equations\nWe can use matrices to solve systems of linear equations. Here it is a good idea\nto read up a bit on some matrix algebra.\nSuppose we have the following system of equations:\n<\n:3x+ 2y\u0000z= 10\n\u0000x+ 3y+ 2z= 5\nx\u0000y\u0000z =\u000019\n=\n;\nWe will solve this system, i.e. \fnd the values of the variables that satisfy all\nof the equations simultaneously, in three ways: using reduced row echelon form,\nusing matrix inverses, and using \\left division.\"\nMethod 1 : Reduced Row Echelon Form\nHere we create the \\augmented matrix\" of the coe\u000ecients of the variables\nwith the constants to the right of the equals signs.\n>> AugmentedMatrix = [3 2 -1 10;-1 3 2 5;1 -1 -1 -1];\n>> rref(AugmentedMatrix)\nans =\n1 0 0 -2\n0 1 0 5\n0 0 1 -6\nThis tells us that there is only one way to solve this system, i.e. only one\nsolution, namely x = -2, y = 5, z = -6 . You can check that is correct\nby substituting these values back into the system of equations:\n<\n:3(\u00002) + 2(5)\u0000(\u00006) = 10\n\u0000(\u00002) + 3(5) + 2(\u00006) = 5\n(\u00002)\u0000(5)\u0000(\u00006) =\u000019\n=\n;\nand verifying that they are all correct.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 30,
+    "content": "Chapter 2 Matlab: Matrices\nMethod 2 : Using the matrix inverse\nHere we create two matrices, one for the coe\u000ecients of the variables and one\nfor the constants to the right of the equals signs. Note that we can de\fne these\non the same line to save space:\n>> Coeffs = [3 2 -1;-1 3 2;1 -1 -1]; Constants=[10; 5; -1];\nSince the determinant of Coeffs is non-zero (check!) we can solve the sys-\ntem with the inverse:\n>> inv(Coeffs) *Constants\nans =\n-2\n-6\nThis also tells us that the only solution is x = -2, y = 5, z = -6 .\nMethod 3 : Using left division\nThe motivation for this method is complicated. We suggest that you read\nthe Matlab documentation on left (and right) division of matrices. Again we\ncreate the two matrices, Coeffs andConstants\n>> Coeffs = [3 2 -1;-1 3 2;1 -1 -1]; Constants=[10; 5; -1];\nand use the backslash (be careful to use the correct slash):\n>> CoeffsnConstants\nans =\n-2\n-6\nThis also tells us that the only solution is x = -2, y = 5, z = -6 .",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Matrices"
+  },
+  {
+    "number": 31,
+    "content": "2.5 Matlab: Systems of Equations\nChapter 2 Exercises\n1. Basic calculations\na. Using colons, create the matrix that contains the numbers from 1 to 491 by\nsteps of 10.\nb. Usinglinspace , create the matrix that contains the numbers from 1 to 491\nby steps of 10.\nc. Using colons, create a 1\u000250matrix containing evenly spaced numbers from\n1 to 32 (inclusive).\nd. Usinglinspace , create a 1\u000250matrix containing evenly spaced numbers\nfrom 1 to 32 (inclusive).\n2. Consider the 5\u00025\\Hilbert matrix\"\n666641 1=2 1=3 1=4 1=5\n1=2 1=3 1=4 1=5 1=6\n1=3 1=4 1=5 1=6 1=7\n1=4 1=5 1=6 1=7 1=8\n1=5 1=6 1=7 1=8 1=93\na. Find the determinant of H5.\nb. Find the transpose and inverse of H5.\nc. Using the commands in the text, \fnd the dimensions of H5, the column sums,\nand the row sums of H5.\nd. Use the max function to determine the value of the maximum entry of H5.\ne. Find the eigenvalues and eigenvectors of H5.\nf. Find the matrices H2\n5;H5:^2andH5:=H5and explain your answers.\ng. By referencing H5, create a matrix that consists of the 2nd and 3rd rows of\nH5(do not simply retype the entries).\n3. Counterclockwise rotation in two dimensions (about the origin) can be done through\nmatrix multiplication (multiplying on the left) by the matrix\n\u0014cos\u0012\u0000sin\u0012\nsin\u0012cos\u0012\u0015\nRotate the point (x;y) = (\u00002;3)counterclockwise about the origin by each of\n\u0012= 30\u000e;90\u000eand200\u000eand give the \fnal positions in each case.\n4. Counterclockwise rotation in two dimensions about an arbitrary point, P, can be\ndone by a translation (moving Pto the origin), rotation about the origin (through\nmatrix multiplication as in the last problem), and then retranslation (of the origin\nback toP) .\nRotate the point (x;y) = (\u00002;3)counterclockwise about the point (1;3)by each\nof\u0012= 30\u000e;90\u000eand200\u000eand give the \fnal positions in each case.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Exercises"
+  },
+  {
+    "number": 32,
+    "content": "Chapter 2 Matlab: Matrices\n5. Rotation in 3-dimensions is a more di\u000ecult process. For example, if you rotate\nthe point (1;0;0)counterclockwise around the zaxis, you will arrive at the point\n(0;1;0). Look up (online) for the matrix that corresponds how to rotate by an angle\n\u0012around the zaxis in 3D and make sure you cite the online source. Implement\nthis matrix to indicate the rotation of (1;0;0)about thezaxis by\u0012radians for\n\u0012=\u0019=4;\u0019=2and\u0019=8.\n6. In computing an approximating function for a set of data, a spline is often used.\nThe theory of splines is covered in numerical analysis, but for a speci\fc data set,\nthe following system of equations must be solved.\n>>>><\n>>>>=\n>>>>;\nFind the values for S1throughS5by solving this system in three ways:\na. Using the command rref .\nb. Using left division.\nc. Using the matrix inverse.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Matrices"
+  },
+  {
+    "number": 33,
+    "content": "Chapter 3\nMatlab: Functions\nIn this section, we look at some functions that are built-in to Matlab. In a later\nsection, we discuss how a user may write their own.\n3.1 Matlab: Built-In Functions\nAs with most parts of Matlab, the Help window is useful in describing the func-\ntions that are in Matlab, Simulink, and any toolbox add-ons that you may have.\nTo access the entire list of functions, grouped in various ways, click on the Help\nbutton, the one shaped like a question mark at the top of the main Matlab\nwindow, or simply use the F1 button. Once on the Help window, you can click\non \\MATLAB Functions\" at the bottom.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 34,
+    "content": "Chapter 3 Matlab: Functions\nIn discovering what a function does, we suggest to simply try it. Let's start\nwith the matrix A = [1 2 49 4;25 36 3 81] and look at the output from\nseveral functions. First type in\n\u000fsqrt(A)\nThe output:\n>> sqrt(A)\nans =\n1.0000 1.4142 7.0000 2.0000\n5.0000 6.0000 1.7321 9.0000\nis (hopefully) what you might expect. It \fnds the square root of each of the\nentries. If you know a little more linear algebra and was expecting the \\prin-\ncipal\" square root, or a matrix Bso thatB*B = A , this is created using\nB = sqrtm(A) .\n\u000fsin(A), sind(A)\nThe function sin(A) \fnds the sine of every entry in A, assuming the entries\nofAare in radians:\n>> sin(A)\nans =\n0.8415 0.9093 -0.9538 -0.7568\n-0.1324 -0.9918 0.1411 -0.6299\nand the function sind(A) does the same, but assumes the entries of Aare\nin degrees:\n>> sind(A)\nans =\n0.0175 0.0349 0.7547 0.0698\n0.4226 0.5878 0.0523 0.9877\nThe other trigonometric functions are similarly named.\n\u000fexp(A), log(A), log10(A)\nThese three functions are base eexponentiation, the natural log and the\nlogarithm base 10. They act entry-wise:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Functions"
+  },
+  {
+    "number": 35,
+    "content": "3.1 Matlab: Built-In Functions\n>> exp(A)\nans =\n1.0e+035 *\n0.0000 0.0000 0.0000 0.0000\n0.0000 0.0000 0.0000 1.5061\n>> log(A)\nans =\n0 0.6931 3.8918 1.3863\n3.2189 3.5835 1.0986 4.3944\n>> log10(A)\nans =\n0 0.3010 1.6902 0.6021\n1.3979 1.5563 0.4771 1.9085\nWe do see something curious here for the function exp(A) . It looks like all\nof the entries are zero until a closer look shows the leading term \\ 1.0e+035 *\".\nThis means that every entry in the answer is multiplied by this factor 1035(a\nrather large number). The fact that the other entries look like zero is that there\naren't enough decimal places to store each answer.\n\u000fmean(A), median(A), std(A)\nThese are some of the basic statistical functions. The output for these are\nthe mean, meadian, and standard deviation of the columns of A.\n>> mean(A)\nans =\n13.0000 19.0000 26.0000 42.5000\n>> std(A)\nans =\n16.9706 24.0416 32.5269 54.4472\n>> median(A)\nans =\n13.0000 19.0000 26.0000 42.5000",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 36,
+    "content": "Chapter 3 Matlab: Functions\n\u000fsort(A), sortrows(A)\nThe command sort rearranges the data in the columns of Ain increasing\norder. The command sortrows sorts the rows of Ain increasing order (deter-\nmined by the \frst column).\n>> sort(A)\nans =\n1 2 3 4\n25 36 49 81\n>> sortrows(A)\nans =\n1 2 49 4\n25 36 3 81\nHowever, both of these functions can take other arguments. For example,\nthesort function can also be used to sort the columns, or can sort using either\n`descend' or `ascend'. The sortrows function can also be used to sort accord-\ning to other columns. See the Help \fles for more details.\n\u000fflipud(A), fliplr(A)\nThese two functions are abbreviations of \\\rip up-and-down\" and \\\rip left-\nto-right\". That's exactly what they do:\n>> flipud(A)\nans =\n25 36 3 81\n1 2 49 4\n>> fliplr(A)\nans =\n4 49 2 1\n81 3 36 25\n\u000ffind\nThe function find is used to located the position of values in a matrix.\n>> find(A==1)",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Functions"
+  },
+  {
+    "number": 37,
+    "content": "3.1 Matlab: Built-In Functions\nans =\nA couple of comments about this example. First, there is a double equals\nsign inA==1 . There will be more about this in a future chapter (on relational\noperators), but you can read this as a question \\does Aequal 1?.\" The entire\nlinefind(A==1) indicates the location where the (element of) Adoes in fact\nequal 1 (namely the \frst entry). Another example:\n>> find(a>5)\nans =\nHere we must again remember to read down the columns of Ato get to the\n2nd, 4th, 5th and 8th entries. We can tweak this last example to get the exact\nrows and columns containing entries greater than 5:\n>> [r,c]=find(A>5);[r,c]\nans =\n2 1\n2 2\n1 3\n2 4\nHere we have given the find function two outputs to write to, the variables\nrandc, which are displayed together for easier reading using [r,c] . The\noutput indicates that the entries of Athat are greater than 5 can be found in\nthe 2nd row & 1st column, 2nd row & 2nd column, 1st row & 3rd column, and\n2nd row & 4th column.\nIn the next example, we investigate the function meshgrid . Themeshgrid\nfunction is used to transform vectors xandyinto arrays XandYof sizes ap-\npropriate for computation and plotting.\nExample 16 Using meshgrid\nSuppose we wanted to compute the area of a triangle for all possible combi-\nnations of the base, ranging from 7 to 10 units, and the height, ranging from 2\nto 6 units. Here's the set up (output suppressed):\n>> Base = 7:10;",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 38,
+    "content": "Chapter 3 Matlab: Functions\n>> Height = 2:6;\nNow, we can't just multiply these two matrices together, nor can we \\dot\nmultiply\" them either, since the dimensions of Base , 1\u00024, andHeight , 1\u00025,\ndo not line up properly in either case. Instead we resize using meshgrid :\n>> [NewBase,NewHeight] = meshgrid(Base,Height)\nThis creates two matrices, NewBase andNewHeight , which are both 5 \u00024.\nWe did not suppress the output, so one can see that these are:\nNewBase =\n7 8 9 10\n7 8 9 10\n7 8 9 10\n7 8 9 10\n7 8 9 10\nand\nNewHeight =\n2 2 2 2\n3 3 3 3\n4 4 4 4\n5 5 5 5\n6 6 6 6\nWe can now \\dot multiply\" them together:\n>> Area= (NewBase. *NewHeight)/2\nArea =\n7.0000 8.0000 9.0000 10.0000\n10.5000 12.0000 13.5000 15.0000\n14.0000 16.0000 18.0000 20.0000\n17.5000 20.0000 22.5000 25.0000\n21.0000 24.0000 27.0000 30.0000",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Functions"
+  },
+  {
+    "number": 39,
+    "content": "3.1 Matlab: Built-In Functions\nChapter 3 Exercises\n1. Consider a triangle ABC . Suppose the length of the sides AB andAC are 3 and\n4, resp. Let \u0012denote the angle at the vertex A. Use the law of cosines to create a\ntable with two columns: the \frst column containing \u0012in increments of 10 degrees\nfrom 0 to 180 degrees and the second column containing the length of the side BC.\nFirst de\fne the variables AB;AC and\u0012and then de\fne BC in terms of them.\nWhat is the average length of BC for\u0012between 20 and 150 degrees?\n2. Two blocks of masses m1andm2are connected by a string over a smooth pulley as\nshown. Assume that m2>m 1. If the coe\u000ecient of friction is \u0016andr=m1=m2,\nthen the masses will move at a constant speed ( m2slides down the slope) if the\nangle\u0012is given by cos(\u0012) =\u0000\u0016r+p\n1\u0000r2+\u00162\n1 +\u00162.\n\u0012m2\nm1\na. Compute the values of the angle \u0012ifm2is twice the value of m1and\u0016ranges\nfrom 0 to 1 in increments of 0.1.\nb. Compute the values of the angle \u0012ifm2is ten times the value of m1and\u0016\nranges from 0 to 1 in increments of 0.1.\nc. What can you say if m1=m2?\n3. Write a \fle that will convert a given number of seconds into years, days, hours, min-\nutes and seconds. Use this \fle to give the conversion for 1,000 seconds, 1,000,000\nseconds and 1,000,000,000 seconds. Some of the following commands may help\nfix,floor ,mod, andrem.\n4. For a continuous money stream, we have the equation F=PertwhereFis \fnal\nvalue,ris the interest rate, Pis the principal, and tis time. Use the meshgrid\nand theexp commands to \fnd possible values of FforPranging from 10;000 to\n50;000 (in increments of 10;000) andtranging from 0 to 10 (in increments of 1).\nYou can select the value of r, but use a reasonable, real-world interest rate (explain\nhow you chose your value of rtoo).\n5. A uniform beam is freely hinged at its ends x= 0 andx=L, so that the ends are\nat the same level. It carries a uniformly distributed load of Wper unit length and\nthere is a tension Talong thex-axis. The de\rection yof the beam a distance x\nfrom on end is given by\ny=W\u0001EI\nT2\u0014cosh [a(L=2\u0000x)]\ncosh(aL=2)\u00001\u0015\n+Wx(L\u0000x)\nwherea2=T=EI ,Eis Young's Modulus of the beam and Iis the moment of\ninertia of a cross-section of a beam. If the beam is 10mlong, the tension is 1000N,\nthe load 100N=m andEIis104, make a table of xversusywherexranges from\n0 to 10 in increments of 1m. Make sure to de\fne the variables a;W;EI;T andx\nand then de\fne yin terms of them.",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": true,
+    "chapter_title": "Exercises"
+  },
+  {
+    "number": 40,
+    "content": "Chapter 4\nMatlab: Graphics\nIn this section, we discuss the graphics capabilities of Matlab.\n4.1 Matlab: Graphics\nThe main commands that we will use in this chapter are\nplot ,subplot ,figure andhold\nand the customizations\nxlim ,ylim ,xlabel ,ylabel , andtitle .\nPlots in Matlab are created by simply \\connecting the dots.\" This means\nthat you have to provide the actual coordinates of the points \u0000both thexand\nycoordinates. It is not enough to simply say plot y=x2, you must give exactly\nwhichxvalues you want squared.\nExample 17 Basic Plot\nDe\fne:\n>> x = [1:10]; y = [4 15 7 17 8 19:23];\nThen to plot the corresponding coordinates, connected by line segments, use\nplot(x,y)\nThat's all you do. The resulting plot is:",
+    "has_figure": true,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 41,
+    "content": "4.1 Matlab: Graphics\nLet's take the last example and add some markers and labels.\nExample 18 Plot with labels\n>> x = [1:10]; y = [4 15 7 17 8 19:23];\n>> plot(x,y,'-->b')\n>> title('My plot')\n>> xlim([0,11])\n>> ylim([0,30])\n>> text(7,15,'My function')\nThe plot is now:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 42,
+    "content": "Chapter 4 Matlab: Graphics\nIn this last example, you can see that there is a title, the limits on the graph\nare now 0 to 11 (for x) and 0 to 30 (for y), and there is text on the screen,\nstarting at the coordinate (7,15). The symbols '-->b ' indicate that the lines\nshould be dashed, the points marked with triangles and the lines colored blue\n(the default color if none is provided).\nIf you want to plot more than one set of data in the same \fgure window,\nthere are two ways to do this. You can put both in the same plot command\nor by using the hold command with two plot commands (see next example).\nExample 19 Two Functions - one plot command\n>> x1 = [1:10];y1 = [4 15 7 17 8 19:23];\n>> x2 = [3:3:12];y2 = [0 5 3 10];\n>> plot(x1,y1,x2,y2,'+')\n>> xlim([0,13]),ylim([-1,25])\nThe plot is now:\nSo, from this example we can see that if you want to use the same plot\ncommand, you simply list the pairings, (with any details following each pair)\nx1,y1,x2,y2,x3,y3, \u0001\u0001\u0001. The default colors start with blue followed by\ngreen. The symbol '+' means that the second plot is points (not lines) marked\nwith plus signs.\nExample 20 Two Functions - two plot commands\nWe use data from the last example, but use the hold command.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Graphics"
+  },
+  {
+    "number": 43,
+    "content": "4.1 Matlab: Graphics\n>> x1 = [1:10];y1 = [4 15 7 17 8 19:23];\n>> x2 = [3:3:12];y2 = [0 5 3 10];\n>> hold on\n>> plot(x1,y1)\n>> plot(x2,y2,'+')\n>> xlim([0,13]),ylim([-1,25])\nThe plot is now:\nIn the last example, if you didn't include the hold command, the second\nplot would simply overwrite the \frst. Also, since we didn't specify new colors,\nboth plots are blue (the default color of a single plot).\nHere we look at the subplot command as well as bar graphs and pie charts\nto create multiple graphs on the same \fgure.\nExample 21 The subplot command\n>> x = [1,2,4,5,8]; y = [x;1:5];\n>> subplot(2,3,1), bar(x)\n>> subplot(2,3,2), bar(y)\n>> subplot(2,3,3), bar3(y)\n>> subplot(2,1,2), pie(x)",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 44,
+    "content": "Chapter 4 Matlab: Graphics\nIn this example, the subplot on each line does two things. First, it (invisi-\nbly) subdivides the \fgure into rows and columns and second, it indicates where\nthe plot will be shown (counting across the rows). That is:\nsubplot(# rows,# columns, location)\nYou can see in the example that even though the plot was \\broken up\" into 2\nrows and 3 columns in the \frst three subplot lines, the fourth line re-subdivides\nthe plot into 2 rows and 1 column so that the \fnal plot can take up the entire\nbottom of the plot. Using the subplots does not require the hold command.\nThe previous examples give just a beginning of the graphics capabilities of\nMatlab (including 3D as in the last example). We will see more graphics in the\nremainder of the text, but we suggest reading through the help \fles for (many)\nmore details.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Graphics"
+  },
+  {
+    "number": 45,
+    "content": "4.1 Matlab: Graphics\nChapter 4 Exercises\nFor each problem, include appropriate titles and labels. Make sure to use xlim andylim\nso that the plots \ft well in their \fgure windows.\n1. The double logistic curve is de\fned by\ny= sign(x\u00005)\u0001\n1\u0000exp\"\n\u0000\u0012x\u00005\n50\u00132#!\nUse the command linspace to getxvalues from\u0000100 to100 and plotyfor\nthesexvalues. Add appropriate labels (something simple) to the axes and a title.\n2. For the functions y=ex=5,y= sin(x),y=pxforxbetween 0 and 10:\na. Plot all three on the same plot, but with di\u000berent colors (use linspace with\nenough points so that the curves look smooth). Put in a descriptive title and\nadd text inside the window to label the individual graphs.\nb. Plot all three in the same \fgure window, but with each in their own subplot\nand each with its own descriptive title.\n3. Plot the following curves, either on separate plot windows or as subplots in the\nsame \fgure window, by \frst de\fning the parameter t=linspace(0,6 \u0019)and then\nde\fningxandyin terms oft. Use the standard plot command to plot them and\nadd appropriate titles. For each, adjust tfor a smoother curve as necessary.\na. Cardioid: x= 2 cost\u0000cos 2t;y= 2 sint\u0000sin 2t.\nb. Astroid: x= cos3t;y= sin3t.\nc. Hypotrochoid: x= 2 cost+ 5 cos\u00002\n3t\u0001\n;y= 2 sint\u00005 sin\u00002\n3t\u0001\n.\nd. Epicycloid: x= 6:5 cos(t)\u0000cos(6:5t);y= 6:5 sin(t)\u0000sin(6:5t)\n4. In the same \fgure window, plot y= sin(t+\u001e)for each of \u001e= 0;\u0019=4and\u0019=2,\non the range for tfrom 0to2\u0019. Using the text command, label the plots inside\nthe \fgure window. Also, use xlim ,ylim to make the plots \ft nicely in the plot\nwindow.\nProblems continue on the next page...",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Exercises"
+  },
+  {
+    "number": 46,
+    "content": "Chapter 4 Matlab: Graphics\n5. The following data are coordinates of an analemma. Look up the de\fnition of an\nanalemma and give a short description here. Make sure to cite your source.\ny x\n89:814\u00004:67\n83:222\u00006:824\n71:282\u00007:7697\n60:581\u00007:33\n50:572\u00006:22\n41:748\u00004:759\n38:36\u00004:105\n32:748\u00003:045\n26:664\u00001:957\n21:141\u00001:146\n17:445\u00000:946\n14:548\u00001:193\n13:38\u00001:713\n13:1497\u00001:946\n13:569\u00002:388\n14:942\u00002:854\n18:269\u00003:087\n22:189\u00002:84\n28:455\u00001:992\n34:742\u00000:834\n38:876\u00000:117\n43:349 0:607\n52:124 1:824\n64:591 2:842\n74:997 2:775\n85:45 1:196\n90:649\u00001:265\n91:403\u00002:559\nAs you can see, the data was unfortunately entered backwards so that the second\ncolumn gives the xcoordinate and the \frst column gives the ycoordinate. First\nenter the data into a 2-column matrix (in a variable of your choice). Use fliplr\nto rede\fne the columns and de\fne the variable xby referencing the \frst column\nandyby referencing the second column. Plot the data with an appropriate title.\nNote that you may have to adjust the data so that the analemma is a closed \fgure.\nExtra credit Use the data to \fnd the length of the analemma curve.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Graphics"
+  },
+  {
+    "number": 47,
+    "content": "Chapter 5\nMatlab: User De\fned\nFunctions\nIn this section, we discuss how to create new functions in Matlab.\n5.1 Matlab: User-De\fned Functions\nUp to now, the M-\fles that you have created are called \\script\" \fles. Now we\nuse the editor to create function M-\fles. Why would you want to do this?\nWell, Matlab has many built-in functions, but you may need to create your own\nto solve a specialized problem.\nLets look at how a function is put together. In the command window, if you\nwere to type\n>> help sin\nyou would get\nSIN Sine of argument in radians.\nSIN(X) is the sine of the elements of X.\nSee also asin , sind\nReference page in Help browser\ndoc sin\nIn reading this, you can see the purpose of the function, the correct usage\nof the function and references to additional related functions. When you create\nyour own functions, you will also need to create similar information.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 48,
+    "content": "Chapter 5 Matlab: User De\fned Functions\nHere's how to create a function in Matlab. In the Editor window, follow\nthese steps:\n1) On the \frst line(s) put comments that describe the function and, most impor-\ntantly, a usage statement or HOW THE USER ENTERS THE FUNCTION!!!\n2) On the next line, put the word function followed by:\na) In[ ], put the variable(s) (separated by commas) for the function output(s).\nb) The = symbol\nc) Your function name\nd) In( ), put the variable(s) (separated by commas) for the function input(s).\n3) On the following lines, put the calculations that de\fne the output variables\nbased on the input variables.\nEasy right??\nA couple of comments before we get to some examples.\nKey Idea 1 Function Tips\n1) If you have exactly one output the brackets aren't\nneeded (see step 2a)\n2) Functions must follow the same naming conventions\nas for variables (do a Google search)\nLet's look at an example of a function that computes the area of a triangle.\nExample 22 Area of a triangle function\nHere is the syntax that you would type into an editor window:\n% Usage: Area=TriangleArea(base,height)\n% Inputs: base and height are scalars\n% Output: Area - area of a triangle\nfunction Area=TriangleArea(base,height)\nArea = 0.5 *base.*height;\nNow save this \fle as TriangleArea.m . Your \fle name must exactly match\nthe name of the function (except for the .m part) or else the function will not\nrun.\nIn order to execute any function, you cannot use the Matlab run button.\nYou must run the function from the command window or another M-\fle since\nyou need to provide the input(s). First, check that you have provided enough\ncomments about how to use the function:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: User De\fned Functions"
+  },
+  {
+    "number": 49,
+    "content": "5.1 Matlab: User-De\fned Functions\n>> help TriangleArea\nwhich will give your description of how to use the function. Now, run the\nfunction with:\n>> A = TriangleArea(3,4)\nNOTE: In the program TriangleArea.m the variables Area, base and\nheight are called local variables. That means they are only used in this spe-\nci\fc program. They don't appear outside the function (or in the Workspace).\nExample 23 Rectangle function\nHere is the syntax that you would type into an editor window:\n% Usage: [Area,Perimeter]=Rectangle(base,height)\n% Inputs: base and height are vectors of the same length\n% Outputs:\n% Area - area of a rectangle\n% Perimeter perimeter of a rectangle\nfunction [Area,Perimeter]=Rectangle(base,height)\nArea = base. *height;\nPerimeter = 2 *(base+height);\nNow save this \fle as Rectangle.m Again, make sure the usage comments\nare correct:\n>> help Rectangle\nto see your helpful comments. Now run the function:\n>> [A,P] = Rectangle(3,4)\nHere again we are reminded of the fact that Area andPerimeter are lo-\ncal to the function, so when we run the function, we can call the outputs by\ndi\u000berent names. When we run the function we use the shorter AandPto store",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 50,
+    "content": "Chapter 5 Matlab: User De\fned Functions\nthe areas and perimeters.\nWhat happens if you try to run the function without output variables? Try\n>> Rectangle(3,4)\nans =\nYou only get the value that would have been assigned to the \frst output\nvariable (here it's the area). Since the calculations are just as they would be for\nmatrices, we can try:\n>> base = 1:4; height = [3 6 10 12];\nand run the function:\n>> [A,P] = Rectangle(base,height)\n3 12 30 48\n8 16 26 32\nwhich gives us the areas and perimeters of the rectangles of the correspond-\ning bases and heights.\nHere are a few commands of interest:\nnargin('TriangleArea') (number of inputs)\nnargout('TriangleArea') (number of outputs)\nnargin('mesh') (variable number of inputs)\ntype('TriangleArea') (returns code of M \fle)\nOne more example:\ntype('sin')\ngives an output of \u2018sin\u2019 is a built-in function , which indicates that\nthis last one is a built-in function whose code is not accessible.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: User De\fned Functions"
+  },
+  {
+    "number": 51,
+    "content": "5.1 Matlab: User-De\fned Functions\nChapter 5 Exercises\nWhen you submit this assignment, there should be seven separate \fles. Problems 1-6\nshould be in their own function m-\fles (properly commented of course). Problem 7 should\nbe a separate script m-\fle that uses the code from the \frst 6 problems. Make sure each\nof your \fles starts with your VMI id (mine would be siemerstjFunction ).\n1. The height of a projectile is given by\nf(t) =\u00009:8\n2t2+ 147t+ 500; t> 0\nCreate the function ProjMotion that has one input, time , and two outputs\nheight andvelocity .\n2. Create an appropriately named conversion function that has one input ( dollars )\nand one output ( ConversionTable ). The conversion table should contain four\ncolumns, with dollars in the \frst column and the conversions into Yen, Euros,\nand British Pounds in the next three columns (look up the current conversion rates\nonline and cite your source).\n3. Create a function called plotlines with two inputs and no outputs with the\nfollowing details. The \frst input should be a 1\u00022matrix (representing the base\npoint, B, in the plane). The second input should be a 2\u00022matrix (representing\ntwo more points in the plane, P and Q). When the function is run, there should be\na plot of two line segments, BP and BQ, with the two distances displayed halfway\nalong each line.\n4. Create a function called RemRow with two inputs Mandn. The output should be a\nmatrixNewM that comes from removing the nth row of M.\n5. Create a function called RemCol with two inputs Mandn. The output should be a\nmatrixNewM that comes from removing the nth column of M.\n6. Create a function that will convert a given number of seconds (the input of the\nfunction) into years, days, hours, minutes and seconds (listed in one 1\u00025matrix\noutput). Some of the following commands may help: fix,floor ,mod, andrem.\n7. In this problem, you will use your functions from the previous problems, running\nthem with speci\fc numeric input(s).\n(a) Run your ProjMotion function for 0 to 30 seconds in increments of 0.5 sec-\nonds and use the output to plot time versusheight . Use the output of the\nfunction (and appropriate Matlab functions) to \fgure out at what time the\nobject starts to fall back to the ground.\n(b) Run your currency conversion function to give the output from an input\ndollars ) ranging from 0 to 100 in increments of 5.\n(c) Run your plotlines function with the inputs [1, 1] and[2, 4;5, 6] .\nYour output should look like",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": true,
+    "chapter_title": "Exercises"
+  },
+  {
+    "number": 52,
+    "content": "Chapter 5 Matlab: User De\fned Functions\n(d) Run your RemRow function with inputs [1 2 3; 4 5 6; 7 8 9] and2.\nThe output should be the matrix with the 2nd row removed.\n(e) Run your RemCol function with inputs [1 2 3; 4 5 6; 7 8 9] and2.\nThe output should be the matrix with the 2nd columns removed.\n(f) Run your time conversion function to give the conversion for 1,000 seconds,\n1,000,000 seconds and 1,000,000,000 seconds.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: User De\fned Functions"
+  },
+  {
+    "number": 53,
+    "content": "Chapter 6\nMatlab: Input/Output\nIn this section, we discuss the input/output (I/O) capabilities in Matlab.\n6.1 Matlab: Input Commands\nIn order to run either script M-\fles or function M-\fles, the user needs to pro-\nvide data, either numerical or text (\\strings\"). The \frst command we consider\nis simply called input .\nExample 24 Using the input command\nHere is a simple section of code to collect a person's \frst name and their age.\n>> FirstName = input('Enter your first name : ','s') ;\n>> Age = input('Enter your age : ') ;\nOnce executed, the user enters values for each, say\nEnter your first name : Bob\nEnter your age : 25\nIn this example, the 's' in the \frst input indicates that the program\nexpects text input and the second input (without the 's') indicates that\nthe program expects numeric input. When executed, the lines collect input\none at a time. Note the text Waiting for input on the bottom left of the\nMatlab window while the user enters the name, Bob, and age, 25. Due to the\nsemicolons, there is no output to the screen, but the values have been stored in\nthe variables FirstName andAge (see the Workspace window to con\frm).\nSo how do we display this information? There are several ways to output\nthis information. Here we consider the two commands disp (for \\display\") and\nfprintf (\\formated print to \fle\"). The help \fles are useful so look them up!",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 54,
+    "content": "Chapter 6 Matlab: Input/Output\nWe can present this information as follows.\nExample 25 Using the disp command\nUsing the data from the last example:\n>> disp('Your first name is ')\n>> disp(FirstName)\n>> disp('Your age is ')\n>> disp(Age)\nwhich has the output:\nYour first name is\nBob\nYour age is\nThis example is ok, but it would be nicer if the data was in one line. That's\nwhere the command fprintf comes in. Even though it is a formatted print\n\\to \fle\" you can have the output sent to the Command Window instead.\nExample 26 Using the command fprintf\n>> fprintf('%s is %.0f years old. nn ',FirstName,Age)\nproduces\nBob is 25 years old.\nCertainly, there is more involved in the function fprintf in order to pro-\nduce the output we want. Let's look at the individual pieces of this example.\n\u000fThe%signs are NOT for comments this time (note: they aren't green), they\nare now used as place holders for the data.\n\u000fThe%sindicates that a string is expected as input.\n\u000fThe%.0f indicates that we expect a numeric input, want zero decimal points\nand the value should be in Fixed-point format.\nFor more information on speci\fc formats and \\conversion characters\" (which\nis whatfandsare here), look at the fprintf command in the help \fles.\n\u000fThenn is an \\escape character\" that creates a New Line.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Input/Output"
+  },
+  {
+    "number": 55,
+    "content": "6.1 Matlab: Input Commands\n\u000fThe dataFirstName andAge are listed after this, separated by commas.\n\u000fWhen the command is run, Matlab places the \frst data value, FirstName\n(i.e.Bob), in the%sposition and the second data value, Age (i.e.25), in the\n%.0f position. Got it?\nJust for completeness, we can also force the disp command to act like\nfprintf as follows:\nExample 27 disp using concatenated strings\n>> disp([FirstName,' is ', num2str(Age),' years old.'])\nproduces\nBob is 25 years old.\nBasically, we are displaying a string array made up of several strings through\nconcatenation. We also see the command num2str which does exactly what it\nsays, it converts a number into a string. This is necessary since numeric data\nand strings don't play well together in Matlab. In order to create a string array,\nall of the parts must be strings. If we tried to run this without the num2str\ncommand, we would get\n>> disp([FirstName,' is ', Age,' years old.'])\nwith output\nBob is \u0003years old.\nwhere the square indicates that the ASCII code for the value 25 is unprint-\nable (look it up or don't worry about it - just remember the num2str ).\nLet's look at how to read and write larger data \fles next.\nExample 28\nCreate the following table of years and monthly world steel production (in\nthousand metric tons) in an Excel \fle and save the \fle as WorldSteelProduc-\ntion.xls (or .xlsx). Make sure to save this \fle in the directory listed at the top\nof the Matlab window, the Currect Directory.",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 56,
+    "content": "Chapter 6 Matlab: Input/Output\n2005 2006 2007 2008 2009 2010\n91377 95037 107789 112870 86476 113375\n84980 91183 101465 107465 86610 107119\n93198 102183 112988 119934 92144 122196\n93381 101604 110241 117023 89644 120497\n95290 105501 112933 121062 96177 124567\n92095 104636 112159 118851 100661 118346\n90205 104350 110377 116770 104701 114365\n91536 102630 109024 112726 108351 113141\n93144 103676 111956 107723 110773 112340\n98534 106913 114703 99202 114765 117377\n94340 104817 109936 86513 108596 114637\n95368 105306 111506 81704 107792 116157\nWe will now read in this data using xlsread , plot it, and access data from\nit using the mouse and the graphical input command ginput (\\gee-input\").\n>> Steel = xlsread('WorldSteelProduction.xls');\nNext, we plot the data\n>> plot(1:12,Steel(2:end,:))\n>> legend('2005','2006','2007','2008','2009','2010', ...\n'Location','best')\nThe initial problem is to \fnd the \frst time in 2009 that steel production is\nat 100,000 thousand metric tons. We use the ginput command for the user to\ncollect this data.\n>> disp('Select the 2009 time when production is 100,000.');\n>> [t,l] = ginput(1) % mouse click\nIf the user hovers the cursor over the resulting plot, we see cross-hairs appear:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Input/Output"
+  },
+  {
+    "number": 57,
+    "content": "6.1 Matlab: Input Commands\nA left-click creates the output to appear in the Command Window:\nt =\n5.8756\nl =\n9.9934e+004\nNote that the level is listed in engineering format. If we want to \fnish this\nexample with a formatted output, we could use the following:\n>> fprintf('Level %6.1f occurs %3.1f months into 2009. nn',l,t)\nLevel 99934.2 occurs 5.9 months into 2009.\nwhich is in mid-June 2009. Note that the accuracy of the level and time are\ndependent on the user's mouse click so the output may not look exactly the\nsame.\n(Data from http://www.worldsteel.org/ )",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 58,
+    "content": "Chapter 6 Matlab: Input/Output\nKey Idea 2 fprintf with matrices\nIf there are not enough place holders, fprintf will cy-\ncle through the values in the given data matrix, USING\nCOLUMN PRECEDENCE, until all of the values are\nexhausted.\nExample 29\nHere we use fprintf and Key Idea 2 to display a matrix of values. Find\nthe sine, cosine and tangent of theta from 0 to 2 \u0019by steps of \u0019=10.\n>> theta=[0:pi/10:2 *pi];\n>> values=[theta;sin(theta);cos(theta);tan(theta)];\nTo display these, we can use a simple fprintf .\n>> disp('Theta Sine Cosine Tangent ');\n>> fprintf('%5.2f %6.2f %7.2f %9.2f nn ',values)\ngives output:\nTheta Sine Cosine Tangent\n0.00 0.00 1.00 0.00\n0.31 0.31 0.95 0.32\n0.63 0.59 0.81 0.73\n0.94 0.81 0.59 1.38\n1.26 0.95 0.31 3.08\n1.57 1.00 0.00 16331239353195370.00\n1.88 0.95 -0.31 -3.08\n2.20 0.81 -0.59 -1.38\n2.51 0.59 -0.81 -0.73\n2.83 0.31 -0.95 -0.32\n3.14 0.00 -1.00 -0.00\n3.46 -0.31 -0.95 0.32\n3.77 -0.59 -0.81 0.73\n4.08 -0.81 -0.59 1.38\n4.40 -0.95 -0.31 3.08\n4.71 -1.00 -0.00 5443746451065123.00\n5.03 -0.95 0.31 -3.08\n5.34 -0.81 0.59 -1.38\n5.65 -0.59 0.81 -0.73\n5.97 -0.31 0.95 -0.32\n6.28 -0.00 1.00 -0.00",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Input/Output"
+  },
+  {
+    "number": 59,
+    "content": "6.1 Matlab: Input Commands\nIn this example, the reason for the large values in the last column are because\nthe tangent function tends to in\fnity as the angle tends to \u0019=2 (and 1.5708 is\nclose to\u0019=2). Actually, the value tan( \u0019=2) returns 1.6331e+016 . Why isn't\n\\in\fnity\" the returned value? Well, it has to do with how values are stored\nin Matlab (using double-precision). The value 1.6331e+016 is actually the\nreciprocal of the value eps = 10^(-52) . If you want to know more, head to\nthe help \fles (or Google, of course).",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 60,
+    "content": "Chapter 6 Matlab: Input/Output\nChapter 6 Exercises\nWhen you submit this assignment, there should be three separate \fles. Problems 1\nand 2 should be in their own function m-\fles (properly commented of course). Problems\n3-6 should be a separate script m-\fle that uses the code from the \frst 2 problems and\nExcel spreadsheets on Angel. As usual, make sure each of your \fle names start with your\nVMI id.\n1. For this problem, you will modify your projectile motion function from the last\nhomework. Now, as part of your new function, ProjMotion2 , plot theheight\nversustime , useginput for the user to identify the maximum height, and use\nfprintf to display a sentence describing the maximum height and corresponding\ntime.\n2. For this problem, modify your conversion function from the previous homework and\nrename it Conversion2 . Now, use fprintf in order to create a nice-looking\ntable showing conversions between Dollar, Euro, Yen, and British Pounds. Include\na header for each column.\n3. Run your ProjMotion2 function for time 0 to 30 seconds (in increments of\n0.5 seconds) and your function Conversion2 fordollars from 0 to 100 in\nincrements of 5.\n4. Data on the Federal GDP and De\fcit (as a percentage of GDP) is in a \fle called\nGDPAndDeficitByYear.xlsx (in the Appendix in Table 1 and saved on Angel).\nFirst save this \fle to a directory on your computer and then use the command\nxlsread to load this \fle. Assign the data in the \fle to a variable of your choice\nand create a plot of year (1st column) versus GDP (2nd column, in billions of\ndollars) including appropriate titles and labels on the axes. Use ginput for the\nuser to click on the \frst time the GDP exceeds $10 trillion. Use fprintf to\ndisplay the information in a useful way.\n5. Consider the data from the previous problem (loaded with xlsread from the \fle\ncalledGDPAndDeficitByYear.xlsx ). Now create a plot of year versus De\fcit\n(3rd column), which is listed as a percentage of the GDP for the corresponding\nyear. Including appropriate titles and labels on the axes. Use ginput for the user\nto click on allof the times the De\fcit percentage has hit 10 percent and then use\nfprintf to display the information in a useful way.\n6. Data on unemployment percentages (per month) during 2000-2010 is in a \fle called\nUnemploymentByYear.xlsx (in the Appendix in Table 2 and saved on Angel).\nFirst save this \fle to a directory on your computer and then use the command\nxlsread to load this \fle. Note that the \frst row of the \fle is text so you will only\nwant to load the information on rows 2 through 12. Assign the data in the \fle to\na variable of your choice. Since the data for December 2010 has not been entered,\ncorrect it (in Matlab) with the correct value (look it up online). Next, create a plot\nof month versus unemployment (including appropriate titles and labels on the axes).\nYour plot should have 11 curves, one for each year and in di\u000berent colors. Include\na legend in your plot for reference (labelled correctly).",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Input/Output"
+  },
+  {
+    "number": 61,
+    "content": "Chapter 7\nMatlab: Programming\nStructures\nIn this section, we discuss relational operators, logical operators and loop struc-\ntures in Matlab.\n7.1 Matlab: Relational Operators\nIf we want to compare two values, we have the following relation operations:\n< , <= , >, >=, ==, \u0018=\nIt is helpful to read any statement involving these symbols as a question as\nthe answer is either 0(false) or1(true).\nExample 30 Basic Relations\n>> 3 == 4 (\\is 3 equal to 4?\") gives 0(false)\n>> 3 <= 4 (\\is 3 less than or equal to 4?\") gives 1(true)\n7.2 Matlab: Logical Operators\nTo create compound statments of the relational operators, we can combine these\nusing the logical operators. The truth or falsity of these follows basic rules of\nlogic, so it helps to have some knowledge of truth tables. Again, read them as",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 62,
+    "content": "Chapter 7 Matlab: Programming Structures\nquestions!\n& (\\and\" returns true if both parts are true)\n\u0018 (\\not\" returns true if the initial value is false)\nj (`or\" returns true if either part is true)\nxor (\\exclusive or\" returns true if either part is true, but NOT both true)\nExample 31 Basic Logic\n>> (3 >= 2) & (3+4 == 6)\nans=\nHere, the question \\is 3 greater than or equal to 2 AND 3 plus 4 equal to\n6?\" is answered as false (or a zero) since even though 3 is greater than 2, it is\nnot true that 3 plus 4 is 6.\nNote that there are also the operators && and jjwhich also mean \\and\"\nand \\or\" but are called \\short-circuited\" operators (look it up). As you work\nwith these in the Editor, orange lines on the right side of the screen may appear\nsuggesting you use && in place of & (or vice-versa) and jjin place ofj(or vice\nversa). Just take those suggestions and you'll be \fne.\nThese operations extend to matrices with an entry-by-entry comparison of\nmatrices of the same size.\nExample 32\n>> a=[0,1;1,2], b=[0,0;1,1]\na =\n0 1\n1 2\nb =\n0 0\n1 1\nwith\n>> a&b, ajb, xor(a,b)\nreturns\nans =\n0 0\n1 1",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Programming Structures"
+  },
+  {
+    "number": 63,
+    "content": "7.3 Matlab: ifandswitch commands\nans =\n0 1\n1 1\nans =\n0 1\n0 0\nOne minor point to note is that while Matlab treats 0as false, any other\npositive whole number is considered as true. So, in this example, even though\nthe (2;2) entry of ais a 2, it is considered as \\true\" for logical comparison.\n7.3 Matlab: ifandswitch commands\nWe discuss the constructs ifnelseifnelse andswitchncasenotherwise\nin this section.\nSuppose we want to have part of our program run only under certain condi-\ntions. For this, we use an ifnelse structure. The basic format of this structure\nis:\nif (put condition(s) here)\n(put calculations here to be run if the conditions are met)\nelseif (other condition(s))\n(calculations that will run under the new conditions)\n... (more elseif statements, if desired)\nelse\n(calculations run if none of the previous conditions are met)\nend\nExample 33 Using if\nLet's write a script M-\fle that lets a user input a number and then displays\nif that number is less than 5, between 5 and 10 (inclusive), or greater than 10.\nnumber = input('Input a number ');\nif number < 5\ndisp('Your number is less than 5.')\nelseif number >=5 && number <= 10\ndisp('Your number is between 5 and 10.')\nelse\ndisp('Your number is greater than 10.')\nend\nTry running this program using various numbers for input.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 64,
+    "content": "Chapter 7 Matlab: Programming Structures\nTheswitchncase structure is similar to the ifstructure, but has a few\nadvantages. First of all it is easier to read and second, it is better if you are\ncomparing strings (of possibly di\u000berent lengths). The basic format is:\nswitch (expression to test)\ncase (case condition)\n(output in that case)\ncase (case condition)\n(output in that case)\n...(more cases)\notherwise\n(do this if no cases are met)\nend\nExample 34 Using switch\nLet's check to see if a cadet is in his nher \frst two years at VMI.\nYear = 'second class';\nswitch Year\ncasef'fourth class','third class' g\ndisp('You are in the first two years.')\ncasef'second class','first class' g\ndisp('You are in the last two years.')\notherwise\ndisp('You must be a 5th year.')\nend\nThe cases are grouped by curly brackets so that a case will be satis\fed if the\nvalue ofYear is any of the values in a speci\fc case. Once this code is executed,\ntheswitch command will look at the value of Year and the output should be\nYou are in the last two years.\n7.4 Matlab: forandwhile Loops\nWe discuss the for andwhile loops in this section.\nSuppose we want to have part of our program re-run a preset number of\ntimes. For this, we use a for loop. The basic format of this structure is:\nfor (put counter conditions here)\n(put calculations here)\nend",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Programming Structures"
+  },
+  {
+    "number": 65,
+    "content": "7.4 Matlab: for andwhile Loops\nExample 35 Comparing forandsum\nLet's compare two methods for adding up the \frst \fve integers. Using the\nsum command we can use\n>> sum(1:5)\nans =\nNow, using a for loop to create a cumulative sum:\ntotalsum=0; % initialize\nfor i=1:5\ntotalsum=totalsum+i;\nend\ndisp(totalsum)\nThe variable totalsum will have value 15.\nIn example 35, the for loop was the long way of doing the problem (and\ntherefore stresses the power of the sum function), but the following example\nshows a more in-depth for loop.\nExample 36 Using for\nLet's \fnd the \frst 10 Fibonacci numbers using the recursive de\fnition.\n%initialize the matrix\nA=zeros(1,10);\nfor i=3:10\nA(i)=A(i-1)+A(i-2);\nend\ndisp(A)\nThe output for this would be\n0 1 1 2 3 5 8 13 21 34\nNow, suppose want to have part of our program run until a certain condition",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 66,
+    "content": "Chapter 7 Matlab: Programming Structures\nis met, even though we may not know how many times the loop will need to\nrun until that happens. For this, we use a while loop.\nThe basic format of this structure is:\nwhile (put conditions for the loop to keep running)\n(put calculations here)\nend\nLet's rewrite the last example with a slight twist. Let's \fnd the Fibonacci\nnumbers until they exceed 1000.\nExample 37 Using while\n%initialize the matrix (we dont know how big it will be so\n% we will grow it in the while loop).\nj=2; %initialize a counter\nwhile A(j) < 1000\nj=j+1; %move the counter along\nA(j)=A(j-1)+A(j-2);\nend\ndisp(A)\nThe output for this would be\n0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597\nThe loop concludes when we pass 1000.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Programming Structures"
+  },
+  {
+    "number": 67,
+    "content": "7.4 Matlab: for andwhile Loops\nChapter 7 Exercises\nWhen you submit this assignment, there should be \fve separate \fles. Problems 1-3\nshould be in one script m-\fle. Problems 4a and 4b should be in their own function m-\fles\n(properly commented of course). Make sure each of your \fles starts with your VMI id.\n1. In some computer programs, a loop is necessary to add a list of numbers. Consider\nthe cubes of the \frst 100 integers, 13;23;33;\u0001\u0001\u0001;1003.\na. Create a matrix of the numbers 1 to 100 and use the sum command to \fnd\nthe sum of the cubes of the numbers.\nb. Use afor loop to \fnd the same sum by adding the cubes of the numbers one\nat a time (onto a cumulative sum).\nc. A formula that you may have seen is that the sum of the cubes of the numbers\nfrom 1 tonis given byn2(n+ 1)2\n4. Con\frm your sum in the previous parts\nusing this formula.\n2. Use the data in chapter 4 exercises and a loop structure to \fnd the length of the\nAnalemma.\n3. In this exercise, you will be comparing the capabilities of the if nelse and switchncase\nstructures by creating two programs. In each program, prompt the user to enter the\nlast name of one of the last 10 presidents of the United States. Your program should\ndisplay an informative sentence in response (including the presidency number and\nwhen he served), or display an error message if the entered name is invalid. In the\nrst program, use an if nelse structure and in the second program, use a switch ncase\nstructure. Note: you will need to know how to compare strings (look in the help\nles).\n4. Modify your RemoveRow Function from the previous homework in two ways (you\nshould have two functions, perhaps called RemoveRowIf andRemoveRowWhile )\na. In the \frst function, use an ifstatement to have an error message displayed if\nthe user enters an invalid row. Then prompt them to enter a new row number.\nIn your prompt, you must indicate the allowable range of rows. Here they only\nhave one chance to re-enter the row.\nb. In the second function, use a while loop so that if the user enters an invalid\nrow on their \frst try, they will be able to continue to enter rows until they\nenter a correct value. Again, in your prompt, you must indicate the allowable\nrange of rows.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Exercises"
+  },
+  {
+    "number": 68,
+    "content": "Chapter 8\nMatlab: Applications\nIn this chapter, we put several aspects of programming together. You will\nlearn about the numerical methods of Riemann sums, the Trapezoidal Rule\nand Simpson's rule. We'll also investigate aspects of the Traveling Salesman\nproblem.\n8.1 Matlab: Numerical Methods\nIn Calculus, you learn how to use Riemann sums, the Trapezoidal Rule and\nSimpson's rule to approximate de\fnite integrals, which represent area under a\ncurve for positive functions f(x).\nThe area between the function and the x-axis =Zb\naf(x)dx\nEach involves \fnding the sum of areas of approximating shapes. Given a\nfunctionf(x) de\fned on an interval [ a;b], and a value n, the process is as follows.\n1. First subdivide the interval [ a;b] intonequal subintervals.\n2. Assignx0=a;x 1as the right endpoint of the \frst subinterval, x2as the\nright endpoint of the second subinterval, \u0001\u0001\u0001,xnas the right endpoint of\nthenth interval (that is xn=b).\nFor example, if a= 0;b= 1;n= 4, thenx0= 0;x1=:25;x2=:5;x3=:75\nandx4= 1.\nIn this example, note that even though n= 4, there are \fve xvalues.\n3. Next, calculate the values f(x0);f(x1);f(x2);\u0001\u0001\u0001;f(xn) by substituting\nthexivalues into f(x).",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 69,
+    "content": "8.1 Matlab: Numerical Methods\nThe formulas for each of the methods are:\nRiemann Sum:\nZb\naf(x)dx\u0019\u0012b\u0000a\nn\u0013\n[f(x0) +f(x1) +f(x2) +\u0001\u0001\u0001+f(xn\u00002) +f(xn\u00001)]\nTrapezoidal Rule:\nZb\naf(x)dx\u0019\u0012b\u0000a\n2n\u0013\n[f(x0) + 2f(x1) + 2f(x2) +\u0001\u0001\u0001+ 2f(xn\u00002) + 2f(xn\u00001) +f(xn))]\nSimpson's Rule:\nZb\naf(x)dx\u0019\u0012b\u0000a\n3n\u0013\n[f(x0) + 4f(x1) + 2f(x2) +\u0001\u0001\u0001+ 2f(xn\u00002) + 4f(xn\u00001) +f(xn))]\nNOTE: The pattern of coe\u000ecients in the Trapezoidal rule is 1 ;2;2;2;\u0001\u0001\u0001;2;2;1\n(each of the middle terms is a 2). In Simpson's rule, the pattern is 1 ;4;2;4;2;4;\u0001\u0001\u0001;2;4;2;4;1\nwhere the middle terms start with a 4, alternate between 2 and 4, and end on\na 4 (important!!). This last fact forces nto be an even number for Simpson's\nrule to work.\nHomework\nWrite a Matlab function with the following details.\n\u000fName the function appropriately (mine could be siemerstj num methods)\n\u000fComment the function appropriately including a description of the usage.\n\u000fThe function should have three inputs a;b;n\n\u000fThe function should have three outputs Rsum, Tsum, Ssum\n\u000fOnce the function is run, a menu should appear with three choices of functions\nto choose from:\nx2;sinx;r\n2\u0019e\u0000x2=2\n\u000fOnce the user clicks on a function from the menu, the function should com-\npute the three approximations and output the values in a nice format (Hint:\nusefprintf ).\n\u000fIfnis not even, then only the Rsum and Tsum should be displayed with a\nmessage saying the Ssum could not be calculated.\nHere is a sample run. Suppose I typed this :\n>> [Rsum,Tsum,Ssum]=siemerstj nummethods(0,1,6)\nand then clicked on the x2button in the menu. Then the output should be:\nRsum=.25463, Tsum=.3380, Ssum=0.33333",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 70,
+    "content": "Chapter 8 Matlab: Applications\n8.2 Matlab Traveling Salesman\nA famous problem in mathematics is the Traveling Salesman Problem where\nthe minimum distance of traveling from a home city, through n cities and back\nto the home city. In this program, you will simulate part of this problem.\nHomework\nYou will write a Matlab function with the following details:\n\u000fName the function appropriately (like siemerstjTravelingSalesman)\n\u000fComment the function appropriately including a description of the usage.\n\u000fThe function has one input (a matrix of locations of the cities) and no out-\nputs .\n\u000fOnce the function is run, a \fgure will appear with the cities indicated with\none type of symbol and the home city (at the origin ) with another.\n\u000fThe user will select cities one at a time with the mouse.\n\u000fEach time a city is selected, a line is drawn from the previous city with a\nmessage of the city selected.\n\u000fRepeat until all cities are selected.\n\u000fOnce the last remaining city is selected, a line is drawn back to the home city\nand the total distance of the trip is displayed.\nCode execution:\nSuppose I enter siemerstjTravelingSalesman([1 1;2 2;3 10]) .\nThen the following picture chould appear. The \\home base\" plotted as a\ngreen asterisk at the origin and the three cities are plotted at the coordinates\n(1;1);(2;2);(3;10). Note that the screen is a little larger so that the cities do\nnot fall on the edge of the plot (see either xlimnylim oraxes ).",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Applications"
+  },
+  {
+    "number": 71,
+    "content": "8.2 Matlab Traveling Salesman\nWhen I click on the closest city (at (1 ;1)), I now have\nClick the next city...\nFinish with the last city...",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 72,
+    "content": "Chapter 8 Matlab: Applications\nA few issues arise as you work through the code for this project:\n1) Does the user have to click exactly on top of a city, or can you write the\ncode so that they can click close to the city (and how \\close\" is close enough?).\n2) How do you keep the user from selecting the same city twice?\n3) How do you make the text for one city \\disappear\" when the next city is\nclicked? (see set command for one possibility).",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Applications"
+  },
+  {
+    "number": 73,
+    "content": "Chapter 9\nMatlab: Curve Fitting\nIn this section, we discuss how to \ft various types of curves to data.\n9.1 Matlab: Curve Fitting\nThe main commands for this section are polyfit ,polyval andinterp1 .\nLet's begin with linear regression.\nExample 38 Linear Regression\nPlot a set of data:\n>> x=0:5;y=[12,10,9,6,2,0];\n>> plot(x,y,'o')",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 74,
+    "content": "Chapter 9 Matlab: Curve Fitting\nThe data certainly seems to have a (downward) linear trend. We can \fnd\nthe line of best \ft as follows:\n>>coeffs=polyfit(x,y,1);\n>>besty=coeffs(1) *x+coeffs(2);\nThe command polyfit returns the matrix [-2.4857 12.7143] of the\nslope andy-intercept of the line of best \ft. The yvalues of this line correspond-\ning tox(from 0 to 5) are stored in the variable besty . We plot them together\nusing:\n>>plot(x,y,'o',x,besty)\nWe often use regression lines to guess yvalues forxvalues that are not in-\ncluded in the data set. For this, we use interpolation.\nExample 39 Interpolation\nUsing the data from example 38, we would like to know the yvalue corre-\nsponding to the xvalue 3.5. For this, we use the command interp1 (that's\nthe number one on the end, not a lowercase for the letter L).\n>> interp1(x,y,3.5,'linear')\nans =\nWe plot these together with the interpolated point indicated with a red tri-\nangle.\nplot(x,y,'o',x,besty,3.5,4,'r>')",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Curve Fitting"
+  },
+  {
+    "number": 75,
+    "content": "9.1 Matlab: Curve Fitting\nNote that if you try to use the interp1 function for data that is outside\nthe data set, you will get an error since you are trying to \\extrapolate\" instead\nof interpolate.\n>>interp1(x,y,10.5,'linear')\ngives\nans =\nNaN\nThis indicates that the answer is NaN or \\Not a Number\" (look it up in the\nHelp \fles).\nHigher Order Polynomial Fitting\nLet's try \ftting a \ffth degree polynomial to the data in example 38.\nExample 40\n>> x=0:5;y=[12,10,9,6,2,0];\n>> coeffs5=polyfit(x,y,5)\nreturns\ncoeffs5 =\n-0.0167 0.3333 -2.0833 4.6667 -4.9000 12.0000",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 76,
+    "content": "Chapter 9 Matlab: Curve Fitting\nwhich are the coe\u000ecients for the approximating 5th order polynomial, namely\ny=\u00000:0167x5+ 0:3333x4\u00002:0833x3+ 4:6667x2\u00004:9x+ 12.\nWe could type out the full polynomial, but there is a shortcut. We can use\nthe function polyval along with linspace to give a smooth approximating\ncurve.\n>> x5=linspace(0,5);\n>> y5=polyval(coeffs5,x5);\nWe plot the curves\n>> plot(x,y,\u2019o\u2019,x,besty,x5,y5)\nInteractive Fitting Tools\nIf you aren't sure about the \ft you want, you can use the interactive \ftting\ntools. We start again by closing any \fgure windows, clearing out the variables\nand clearing the Command Window. A short cut to do this could be:\n>> close all,clear,clc\nRe-enter the data.\n>> x=0:5;\n>> y=[12,10,9,6,2,0];\n>> plot(x,y,'o')\nOn the \fgure screen, go to the menu item Tools >Basic Fitting. This will",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Curve Fitting"
+  },
+  {
+    "number": 77,
+    "content": "9.1 Matlab: Curve Fitting\nlaunch a new window:\nNow you simply have to select the polynomial(s) that you want to \ft (try\na few!). You can even see the corresponding equations (and more) using the\nbig arrow button\n. If we select the \\linear\" and \\5th degree polynomial\"\ncheck boxes, and the \\Show equations\" check box, we will see the equations on\nthe graph itself.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 78,
+    "content": "Chapter 9 Matlab: Curve Fitting\nChapter 9 Exercises\nIn all of the sections that require plots, make sure that your graphs are smooth, data\nis represented as points (with markers) and both titles and labels are added appropriately.\n1. The volume (in m3) and pressure (in kPa) of a gas at a constant temperature is\nrecorded in the table as\nVolume Pressure\n1 2494\n2 1247\n3 831\n4 623\n5 499\n6 416\na. Use the polyfit andpolyval commands to \fnd the \frst, second, third,\nand fourth-order approximating polynomials.\nb. Plot the data from the table along with the curves that you found in part a.\nMake sure the curves are smooth, the plot is well labeled and there is a legend\ndescribing the di\u000berent curves.\n2. Resistance (in ohms) and current (in amps) are related through the equation I=V/R.\nData was collected from a circuit with unknown constant voltage and is shown in\nthe table.\nResistance (R)Current (I)\n10 11:11\n15 8:04\n25 6:03\n40 2:77\n65 1:97\n100 1:51\na. Plot R (x-axis) versus I ( y-axis) as data points. What kind of relationship do\nyou see?\nb. Plot 1/R ( x-axis) versus I ( y-axis) as data points. Now, what kind of rela-\ntionship do you see?\nc. Usepolyfit to calculate the slope and intercept of the line in part b. What\ndoes the slope of the line represent?\nd. Useinterp1 to approximate the current when the resistance is 80 ohms.\ne. Create a new plot with the data points from part b, a line with slope and\nintercept from part c, and the interpolated point (with a di\u000berent symbol)\nfrom part d. Label and title appropriately.\nProblems continue on the next page...",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": true,
+    "chapter_title": "Matlab: Curve Fitting"
+  },
+  {
+    "number": 79,
+    "content": "9.1 Matlab: Curve Fitting\n3. Suppose that a population, P, grows over time, t, according to exponential growth\nwith the following data.\nTime (years )Population (thousands )\n1 1:61\n2 2:51\n3 2:17\n4 6:14\n5 6:81\n6 17:53\n7 16:36\n8 25:04\n9 39:61\n10 55:50\nWe have that the population is therefore growing according to the equation P=\nP0ekt. Taking a logarithm, we can convert this into ln(P) = ln(P0)+kt(i.e.ln(P)\nis linear int).\na. Plot the data with ton the horizontal axis and ln(P)on the vertical axis.\nb. Use the polyfit andpolyval functions to \fnd the slope and intercept and\nadd the regression line to the plot in part a.\nc. Find the values of P0andkand, in a second \fgure, plot the original data\nalong with the curve P=P0ekt.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 80,
+    "content": "Chapter 10\nMathcad: Introduction\nIn this chapter, we discuss the basics of Mathcad.\n10.1 Mathcad: Introduction\nLet's dive right in and take a look at Mathcad. The \frst thing you notice that\nthe screen looks like a blank sheet. In fact, the vertical lines de\fne the edges of\nhow the document would be printed.\nTo enter information in a certain place, you can (left) click there and start\ntyping (try it!).\nMathcad provides for a nice blend of text and mathematics, including equa-\ntions, data and graphs. There is also a good balance between using toolbar\nbuttons and the \rexibility of entering commands, for those who like \\command\nline\" type languages.\nIn general, Mathcad is inexpensive, easy to learn & use and provides for\nreadable documents. Mathcad handles units and unit conversions very well\nwith a large, built-in list of units. There are many reference tables available\nincluding: Basic Science constants, Calculus Formula, Geometric tables, Me-\nchanics, Electromagnetics, and Properties of Liquids, Solids, Gases & Metals.\nMathcad has both the ability to combine numerical and symbolic capabilities.\nAs for Mathcad's weaknesses, programming is awkward. Also, while it can\ncombine both the ability to do numerics and symbolics, there are packages that\ndo these better individually, like Matlab for numerical calculations and Mathe-\nmatica for symbolics.\nWhen you turn in your assignments, you must provide a header \fle. To\ncreate one, simply click near the top left corner of the page and start typing;\nyou will be put into text mode as you type the \frst word and a space.\nAn example for the \frst homework may look like:",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 81,
+    "content": "10.1 Mathcad: Introduction\nName: Troy Siemers\nAssignment: Mathcad Chapter 10 and 11\nCourse: MA110\nDate:<\fll in>\nDescription: In this \fle we investigate the overall layout of Mathcad and how\nthe toolbars are used.\nWe refer you to the help \fles for additional information. There are helpful\n\\Quick sheets\" that give tutorials on many subjects.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 82,
+    "content": "Chapter 11\nMathcad: Entering\nEquations\nIn this section, we learn about di\u000berent uses of the equal sign, entering and\nediting equations, using the blue guidelines, formatting output, highlighting,\nalignment of equations, and working with units.\n11.1 Mathcad: Equations\nThere are often many ways to access tools in Mathcad: through a menu at the\ntop of the screen, a toolbar, a right click with the mouse, or a shortcut keystroke.\nEntering Text\nTo enter simple text anywhere on the screen, click at the desired spot (a red\nplus sign will appear) and do one of the following:\n\u000fType \\ (the region will become a text region). Then type your text.\n\u000fUse the menu: Insert >Text Region\n\u000fStart typing text (the region will become a text region after the \frst word).\nDi\u000berent uses of the equals sign\nTo enter equations in Mathcad, it is a bit trickier. There are in fact FOUR\ndi\u000berent ways to use an equals sign (these will be explained soon):\n\u000fThe evaluation equals sign (=)\n\u000fThe assignment equals sign (:=)\n\u000fThe symbolic equals sign ( )\n\u000fThe global equals de\fnition ( \u0011)",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 83,
+    "content": "11.1 Mathcad: Equations\nEvaluation Equals Sign (=)\nMathcad can be used as a simple calulator. To compute 1 + 1 ;210;or 50:5,\nwe type these, as one might expect, in the normal way and then type =.\n\n2101.024 103\n50.52.236\nFor a few more advanced computations, we can try cos( \u0019);sin(90\u000e);p\n5;and\nln\u00121\n2\u0013\n:\n\ncos\n() 1\nsin90deg( )1\n5 2.236\nln1\n0.693\nCreating the symbols in these calculations can be done in many ways! The\ntrigonometric and natural logarithm are simply typed in as sin, cos and ln. The\nsymbol for pi can be created from the Greek toolbar, or with the shortcut key\nctrl+shift+p (or type p followed by ctrl+g). Note that the default is radian\nmode for the trig functions, but if you want degrees, type the word deg inside\nthe trig function (just as it appears). To get a fraction, type 1, backslash and 2\n(the format of the fraction and size of the parentheses are automatically done\nby Mathcad). To get the square root symbol, use the calculator toolbar (or\nshortcut keyn).\nWe especially encourage the reader to explore the toolbars, menus, keyboard\nshortcuts, mouse clicks, help \fles, etc. That's how we learned a lot of Math-\ncad's functionality. Also, if there is something that you can't \fgure out, try\nyour favorite internet search engine. We do.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 84,
+    "content": "Chapter 11 Mathcad: Entering Equations\nAssignment Equals Sign (:=)\nIt is often useful to assign values to variables that can be used later. This is\ndone with the assignment equals sign, created not by using the = key, but by\ntyping a colon (:).\nFor example, suppose we wanted to \fnd the area of a circle of radius 5 meters.\nWe could of course do the calculation \\pi r squared\" but we will instead store\nthe value 5 min the variable radius and then compute and store the area in\nthe variable Area . Make sure to type a colon instead of = in order to get the\nsymbol :=.\n\nradius 5m\nArea\nradius2\nNote that with the assignment equals, you don't see the actual value of\nArea . To see the actual value, you need to either put in an additional line\n\nradius 5m\nArea\nradius2\nradius 5m\nArea\nradius2\nArea 78.54 m2\n(where the second equation with the variable Area does use the = sign) or\ntype an additional equals sign (=) at the end of the line de\fning Area\n\nradius 5m\nArea\nradi us278.54 m2",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Entering Equations"
+  },
+  {
+    "number": 85,
+    "content": "11.1 Mathcad: Equations\nSymbolic Equals Sign ( )\nThe symbolic equals sign (an equals sign appearing in bold font) is used in\nsetting up an equation without actually providing any values for the variables.\nFor example, in computing the area of a circle, we may not necessarily know\nthe value of the radius, but want to use the equation \\A equals pi r squared.\"\nIf we try to enter this with the assignment equals (without providing the radius\nvalue), we get an error (the variable radius is in red).\n\nArea\nradius2\nradius\nTo \fx this, we use the symbolic equals sign (a bold equals sign) by typing\nCtrl + =.\n\nArea\nradius2\nOne reason for using the symbolic equals is that you might want to later\nsolve (symbolically) for the radius in terms of the area. We will show how to\ndo this and give more reasons why you might want to use the symbolic equals\nsign in later sections.\nGlobal Equals De\fnition ( \u0011)\nConsider the following example:\n\nArea\nradius2\nradius\nradius 5m\nWhy is the word radius in red? All of the parts of the computation are\npresent, but for Mathcad, this is not enough. The order of the computations is\nimportant (as we will discuss further). Mathcad computations have the order\n\\left to right, top to bottom\" meaning that any variable used in a calculation\nmust be de\fned previously (either higher up on the page, or to the left on the\npage). There is one exception to this rule - the global equals de\fnition. The\nglobal equals de\fnition is created using the tilde ( \u0018) symbol. A variable that",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 86,
+    "content": "Chapter 11 Mathcad: Entering Equations\nis de\fned with the global equals de\fnition can be used in any other equation,\nregardless of its location on the page.\n\nArea\nradius2\nradius 5m\nAlso, if a variable is de\fned globally, that does not mean that it will override\nanother de\fnition of the same variable, for example consider\n\nx3\n2x6\nx7\nx2\nx24\nHere we see that even though xis globally de\fned to be 7, the top line\ncomputation of 2 xis usingxequal to 3 and the bottom line computation of x2\nis usingxequal to 2.\nWe strongly suggest against using the global equals de\fnition. Finding errors\nin equations can be di\u000ecult enough without having to worry about possible\nmiscalculations due to a globally de\fned variable.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Entering Equations"
+  },
+  {
+    "number": 87,
+    "content": "11.2 Mathcad: Editing Equations\nKey Idea 3 Variable Names\nIn deciding on variable names, consider the following:\n\u000fVariable names cannot begin with a number.\n\u000fUse descriptive names such as \\Area\" instead of\nsimplyA\n\u000fTry not to use variable names for prede\fned Mathcad\nunits, like m(meter),c(speed of light), K(degrees\nKelvin), etc. If you try to do so, the variable will be\nmarked with a green squiggly line as a reminder.\n11.2 Mathcad: Editing Equations\nOnce an equation is entered, editing it can be tricky. We recommend \frst read-\ning the help \fle under\nContents>Getting Started >Entering and Evaluating Expressions >Edit-\ning an Expression.\nHere we give a few pointers, but also suggest plenty practice and trial-and-\nerror.\nBlue Guidelines\nAs you type, you should notice a pair of blue lines appear and change size as\nyou enter the expression, one as an underline and one as a vertical line. This pair\nof guidelines indicates the insertion point if you were to type something new.\nIn order to move the blue guidelines to the desired spot you can try the following\n\u000fUsing the spacebar\nEach time the spacebar is depressed, the blue guidelines increase in length\nand enclose more of the equation for editing. Try it.\n\u000fUsing the arrow keys\nYou can scroll through an equation using the left and right arrow keys. With\nthe up and down arrow keys, you can move between exponents and subscripts.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 88,
+    "content": "Chapter 11 Mathcad: Entering Equations\nGive it a shot.\n\u000fUsing the insert key\nUsing the insert key, you can move the vertical blue guideline to the opposite\nside of the horizontal blue guideline. Once, again, you'll \fgure it out by trying it.\nUsing the mouse\nYou can of course use the mouse to click within an equation or to move\nselected equation blocks.\nTo edit within an equation, click at the desired location in the equation. If\nyou want to select a variable name, try double clicking on the variable name, or\nhighlighting it with the usual click-and-drag.\nTo select multiple equations into a block that can be moved or aligned,\nclick and hold at a location outside the equation and drag the dotted box that\nappears to include the desired equations. Once the mouse button is released,\nthe selected equations can be moved by putting the mouse cursor over one of\nthe selected boxes (a small hand should appear), then click and move the entire\nblock to the desired location.\nTo align a selected block of equations, do one of the following:\n\u000fUse the menu: Format >Align Regions >(either Across or Down)\n\u000fClick on the align Across or align Down button (as pictured).\nOther Customization of Equation Blocks\nOne of Mathcad's strengths is the ability of the user to make the work sim-\nply look nice. Combining text and equations along with graphs is easy to do.\nIn addition, you can customize your equations in a number of ways\n\u000fHighlighting the equation\nThis is useful to make parts of the sheet stand out. If you right click on\nan equation, you can select Properties. From there, you can select \\Highlight\nRegion\" (and select a color) or \\Show Border\" (around the equation).",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Entering Equations"
+  },
+  {
+    "number": 89,
+    "content": "11.3 Mathcad: Units\n\u000fFormatting the result\nUnder the menu Format >Result, you can set the number of decimal places,\nchange the \\Number format\" (Decimal, Scienti\fc, Engineering, etc.), \\Display\nOptions\" (useful for tables and matrices) and customize how units are shown\nin \\Unit Display.\" You can also double click any evaluated equation to get this\ndialog box.\n11.3 Mathcad: Units\nA very powerful part of Mathcad comes from its ability to handle units and\nunit conversions. When entering an equation, you can access the complete set\nof units under the menu at Insert >Units\nor if you know the name of the unit, you can just type it in:\n\nVolume 34g al\nVolume 128.704 L\nDistance 10ft\nDistance 3.048 m",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 90,
+    "content": "Chapter 11 Mathcad: Entering Equations\nIn this example, we entered the \frst and third lines exactly as they look,\nusing the colon to make the assignment equals sign := and typing the letters\n\\gal\" and \\ft\". In the second and fourth equations, we used the evaluation\nequals sign = to calculate. Note that Mathcad automatically calculates using\nmetric units as a default.\nTo keep an expression with a speci\fc unit, consider the following example\nwhere we want the \fnal answer in feet. We want to calculate the distance\ntravelled by an object moving at 10 feet per second for 15 minutes. We enter\nthe corresponding variables using the assignment equals in de\fning Velocity ,\nTime andDistance . But, in the fourth line, when we use the evaluation equals,\nMathcad automatically converts Distance to meters. To adjust this, \frst, click\nat the end of the line where Distance is computed. A small black box appears\nthat we select...\n... type ft in the box:\n... and hit return:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Entering Equations"
+  },
+  {
+    "number": 91,
+    "content": "11.3 Mathcad: Units\nChapter 11 Exercises\n1. For each part, de\fne appropriate variables and complete the conversions.\na. Gravity on earth from 9:80665m=s2toft=s2.\nb. Speed of light from 299;792;458m=s tomph and also to miles per second.\nc. Length of the marathon from 26 miles, 385 yards into kilometers.\nd. KFC Original Recipe Double Down from 610 calories to Joules.\n2. The volume of a truncated pyramid with a square base is given by V=1\n3(a2+ab+\nb2)hwherehis the height, ais the length of one of the sides of the base and bis\nthe length of the sides of one of the top (also a square).\na. Find the volume if a= 5ft;b = 3ft;h = 10ftby \frst de\fning a;bandhas\nseparate variables and then de\fning Vin terms of them.\nb. In part a, the solution is probably in liters. Convert the answer to ft3.\n3. In this problem, you will use the quadratic equation.\na. Using the bold equals sign (a symbolic equals), write out the general form of\na quadratic equation ax2+bx+c0.\nb. Using the bold equals sign in each case, write out both possible solutions to\nthe quadratic equation. Recall: x\u0000b\u0006p\nb2\u00004ac\n2a.\nc. De\fnea= 1;b= 6 andc= 5 and actually compute both xvalues that are\nsolutions to ax2+bx+c= 0.\nd. What are the solutions to the quadratic equation when a= 1;b= 2 and\nc= 2. Explain what's going on.\n4. In this problem, you will see part of Cardano's formula for solving a cubic equation.\na. Using the bold equals sign (a symbolic equals), write out the general form of\na cubic equation ax3+bx2+cx+d0.\nb. The \\discriminant\" of the cubic equation in part a is de\fned as\n\u0001 18abcd\u00004b3d+b2c2\u00004ac3\u000027a2d2\nUsing symbolic equals & Greek toolbar write this equation in your worksheet.\nc. Existence of solutions to the cubic equation will depend on the value of \u0001in\npart b. In one particular case, it is important that \u0001be negative. In the case\nthata;b;c anddall have value 1, show that \u0001is negative. First de\fne a\nthroughdand then write \u0001in terms of them.\nd. When \u0001is negative (like in part c), one solution is (all one line):\nx=\u0000b\n3a\u00001\n3a3r\n2h\n2b3\u00009abc+ 27a2d+p\n(2b3\u00009abc+ 27a2d)2\u00004(b2\u00003ac)3i\n\u00001\n3a3r\n2h\n2b3\u00009abc+ 27a2d\u0000p\n(2b3\u00009abc+ 27a2d)2\u00004(b2\u00003ac)3i\nIn the case where a;b;c anddare all 1, compute this root. (Hint: Try using\nctrl + Enter in the middle)\nE.C. What are the other two roots? (Hint: Look at the Mathcad \\factor\" function).",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Exercises"
+  },
+  {
+    "number": 92,
+    "content": "Chapter 12\nMathcad: Given/Find and\nSolve\nHere we investigate using \\given/\fnd\" and \\solve\" blocks for solving equations\nor systems of equations.\n12.1 Mathcad: Given/Find Blocks\ngiven/\fnd block\nWe illustrate this through the following example.\nExample 41 Solve 2 =x4+ 3x2\u00001.\nIn the worksheet, the syntax is\ngiven\n2x4+ 3x2- 1 (Use ctrl + = for bold symbolic equals sign)\nguess\nx := 1\nx := \ufb01nd(x)\nx =\nThe last line will show x = 0.89 once the equals sign is entered. The line\nx := \ufb01nd(x) solves for xand then stores it back as the variable x. For full de-\ntails, the guess of x := 1 provides the \\seed\" for the Newton-Raphson algorithm\n(Google it). Try changing the seed value to see what happens. For example, if\nwe start with x :=\u00001we end up with a di\u000berent answer, namely x =\u00000.89.\nThe given/\fnd process can be extended to solving systems of equations as\nwell as in the next example:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 93,
+    "content": "12.1 Mathcad: Given/Find Blocks\nExample 42 Simultaneously solve a+b= 3;a\u0000b= 4fora;b.\nIn the worksheet, using ctrl + = for bold symbolic equals sign, the syntax is\ngiven\na+b 3\na-b 4\nguess\na := 1\nb := 1\n\ufb01nd(a,b)=\nOnce, you hit return on the last line, it will become\n\ufb01nd(a,b)=\u0012\n3:5\n\u00000:5\u0013\nSo, the solution is a= 3:5;b=\u00000:5.\nThe given/\fnd capabilities are not limited to linear equations as can be seen\nin the next example.\nExample 43 Simultaneously solve t4+r3= 1andr\u0000t2=\u00002\nIn the worksheet, using ctrl + = for bold symbolic equals sign, the syntax is\ngiven\nt4+ r31\nr\u0000t2\u00002\nguess\nr := 1\nt := 1\n\ufb01nd(r,t)=\nOnce, you hit return on the last line, it will become\n\ufb01nd(r,t)=\u0012\u00000:783\n1:103\u0013\nSo, one solution is r=\u00000:783;t= 1:103. Note that this is not the only solution.\nCan you change the seed (or \\guess\") values to get the rest of the solutions?",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 94,
+    "content": "Chapter 12 Mathcad: Given/Find and Solve\n12.2 Mathcad: Solve Blocks\nsolve block\nTo use the solve block, \frst open the symbolic toolbar. We show how to\nsolve the example 41 with this new technique.\nExample 44 Solve 2 =x4+ 3x2\u00001.\nIn the worksheet, using ctrl + = for the bold symbolic equals sign and click-\ning on the word \\solve\" in the symbolic toolbar, the syntax is\n2x4+ 3x2- 1 solve, x!\nOnce you hit return, it will look like:\n2x4+ 3x2- 1 solve, x!0\nBBBBBBBBBBBB@\u0000r\n\u00001\n2p\n21\u00003\n2s\n\u0000p\n2\u00003\n\u0000r\n\u00001\n2p\n21\u00003\n2sp\n2\u00003\nIf you type an equals sign on the end of the last line, it will become:\n2x4+ 3x2- 1 solve, x!0\nBBBBBBBBBBBB@\u0000r\n\u00001\n2p\n21\u00003\n2s\n\u0000p\n2\u00003\n\u0000r\n\u00001\n2p\n21\u00003\n2sp\n2\u00003\nBB@\u00001:947i\n1:947i\n\u00000:89\n0:891\nNote that two of these solutions are not real valued. Also, it is proper syntax\nto leave o\u000b the \\, x\" after the word solve as Mathcad will solve for the only\nvariable present by default. That is,\n2x4+ 3x2- 1 solve!\nwill still give the same solution.\nThe solve block can be extended to equations with multiple variables as seen\nin the next example.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Given/Find and Solve"
+  },
+  {
+    "number": 95,
+    "content": "12.2 Mathcad: Solve Blocks\nExample 45 Solve 1 =x2y\nx2+y2for each variable\nUsing the bold equals and the word \\solve\" from the symbolic toolbar, the\nsyntax is:\n1x2y\nx2+y2solve, x!\nOnce you hit return, it will look like:\n1x2y\nx2+y2solve, x!0\nBBB@\u0000ypy\u00001\nypy\u000011\nand\n1x2y\nx2+y2solve, y!\nOnce you hit return, it will look like:\n1x2y\nx2+y2solve, y!0\nB@x(x+p\nx2\u00004)\nx2\n2\u0000xp\nx2\u00004",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 96,
+    "content": "Chapter 12 Mathcad: Given/Find and Solve\nChapter 12 Exercises\n1. In this exercise, we apply both given/\fnd and solve techniques to a quadratic equa-\ntion.\na. Use the solve command to \fnd the solutions to x2+ 5x+ 6 = 0 .\nb. Create a given/\fnd setup for the equation x2+ 5x+ 6 = 0 similar to the\nexample at the beginning of this section. Find the value of xusing the di\u000berent\nthe seed values 10;\u00005and\u00002:5. What is special about the seed value \u00002:5?\n2. The volume of a truncated pyramid with a square base is given by V=1\n3(a2+ab+\nb2)hwherehis the height, ais the length of one of the sides of the base and bis\nthe length of the sides of one of the top (also a square).\na. Use the solve command to isolate the variable bin terms ofV;a andh.\nb. Ifb= 1ft;h = 10ftandV= 100ft3, use a given/\fnd block (and a guess for\nthe value of a) to \fnd the value of a. Make sure your answer is in feet.\n3. In the exercises for chapter 2 there is an exercise dealing with the theory of splines\nin which you are to \fnd values S1;S2;S3;S4andS5. Using the equations from that\nexercise, set up a given/\fnd block to solve for the Svalues if the initial guesses are\nS1=S2=\u0000100 andS3=S4=S5= 0.\n4. Using a given/\fnd block to \fnd the points of intersection between the circle of\nradius 2 centered at the origin and the line of slope 1 and y-intercept 1. You will\nhave to adjust your initial guesses to get all of the solutions.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Given/Find and Solve"
+  },
+  {
+    "number": 97,
+    "content": "Chapter 13\nMathcad: Functions\nIn this section, we learn about functions. Mathcad has a large library of built-\nin functions (logarithms, trigonometric functions, statistical functions, etc), but\nwe can create new functions as well.\n13.1 Mathcad: Built-in Functions\nTo access the complete list of built-in functions in Mathcad, use the menu with\nInsert>Function or type Ctrl + e.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 98,
+    "content": "Chapter 13 Mathcad: Functions\nSelecting a \\Function Category\" (left side of the dialog box) will restrict the\nlist under \\Function Name\" (right side of the dialog box) for easier searching.\nA description of the highlighted function's output will appear in the lower part\nof the dialog box.\nA few special functions that one might use often:\n\u000fSquare root\nThe square root function can be created either using the Calculator toolbar\nor by simply typing n. To create an nth root, also in the Calculator toolbar,\nthe shortcut key is Ctrl + n.\n\u000fAbsolute value\nBoth bars in the total absolute value symbol are created at the same time\nwhen selected from the Calculator toolbar (the jxjbutton), or by typing the\nvertical barj(located on your keyboard above the Enter key - it looks like two\nstacked bars, but will create one solid vertical bar).\nKey Idea 4 Absolute Value versus Matrix Determinant\nIf you already know about determinant of matrices:\nThe determinant and the absolute value look exactly\nthe same on the page (both are jxj) and both are cre-\nated using the same keyboard shortcut key (the vertical\nbarj)!\nIf you have an error using the vertical bars, it could be\nthat you are either trying to take the absolute value of\na matrix (not allowed), or the determinant of a num-\nber (not allowed either). You have to be very careful\nas to the context of your problem in using these two\nfunctions!\n13.2 Mathcad: User-De\fned Functions\nUser-De\fned Functions\nSometimes you will need to create your own function in Mathcad, perhaps\nfor repeated use throughout a worksheet. The syntax looks very similar to the\nway a function might appear in a math textbook. The function name is followed\nimmediately by the input variables (in parentheses and separated by commas),\na de\fnition equals sign (colon), and then the expression in terms of the input",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Functions"
+  },
+  {
+    "number": 99,
+    "content": "13.2 Mathcad: User-De\fned Functions\nvariables. When the function is executed, the input variables are replaced with\nconstants, including units as desired, and followed by the evaluation equals sign.\nConsider the following example.\nExample 46 Create a function for the volume of a cylinder\nThe function, called Volume , is de\fned in terms of the variables radius and\nheight (don't forget to use the assignment equals, created with a colon :).\nV olume(radius,height):= \u0019radius2height\nThe symbol for \u0019can be created on the Greek toolbar, or with the keyboard\nshortcut Ctrl + Shift + p. Now, when we want to compute with the function,\nwe substitute values for radius and height (including any unit) into the function\nV olume(2ft,3ft):= 1:068\u0002103L\nor\nV olume(500cm,2000cm):= 1:571\u0002106L\nNote that Mathcad converts to the metric unit L (liters) as default.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 100,
+    "content": "Chapter 13 Mathcad: Functions\nChapter 13 Exercises\n1. The volume of a truncated pyramid with a square base is given by\n3(a2+ab+b2)h\nwherehis the height, ais the length of one of the sides of the base and bis the\nlength of the sides of one of the top (also a square).\na. Create a function in Mathcad for the volume in terms of a;bandh.\nb. Use the functon in part a to compute the volume for the values a= 5ft;b =\n3ft;h = 10ft. The answer should be in corresponding cubic units.\nc. Use the functon in part a to compute the volume for the values a= 1m;b=\n0:5m;h = 2m. The answer should be in corresponding cubic units.\n2. A uniform beam is freely hinged at its ends x= 0 andx=L, so that the ends are\nat the same level. It carries a uniformly distributed load of Wper unit length and\nthere is a tension Talong thex-axis. The de\rection yof the beam a distance x\nfrom on end is given by\ny=W\u0001EI\nT2\u0014cosh [a(L=2\u0000x)]\ncosh(aL=2)\u00001\u0015\n+Wx(L\u0000x)\nwherea2=T=EI ,Eis Young's Modulus of the beam and Iis the moment of\ninertia of a cross-section of a beam.\na. Create a function yin terms of all of these variables.\nb. Use the function from part a to compute yif the beam is 10mlong, the tension\nis1000N, the load 100N=m andEIis104, andxis5m. Note that cosh may\nhave trouble with units, but make sure to give the units of your answer.\n3. Two blocks of masses m1andm2are connected by a string over a smooth pulley as\nshown. Assume that m2>m 1. If the coe\u000ecient of friction is \u0016andr=m1=m2,\nthen the masses will move at a constant speed ( m2slides down the slope) if the\nangle\u0012is given by cos(\u0012) =\u0000\u0016r+p\n1\u0000r2+\u00162\n1 +\u00162.\n\u0012m2\nm1\na. Create a function for \u0012in terms of the other variables.\nb. Use the function in part a. to \fnd \u0012ifm1= 5kg;m 2= 10kg;and\u0016= 0:6.\nc. Use a solve block to \fnd \u0016ifm1= 5kg;m 2= 10kg;and\u0012= 30\u000e.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Functions"
+  },
+  {
+    "number": 101,
+    "content": "Chapter 14\nMathcad: Matrices\nIn this section, we learn about matrices. We discuss how to input matrices,\nalter existing matrices, and use them in computations. We use such functions\nas inverse, determinant, and transpose. We show how to select speci\fc rows,\ncolumns or entries in a matrix and how to use matrices in solving systems of\nequations.\n14.1 Mathcad: Matrix De\fnition\nWe begin with showing how to input a matrix into a Mathcad worksheet.\nEntering matrices and basic operations\nFirst, open the matrix toolbar with File >Toolbars>Matrix:\nand select the\nbutton in the upper left corner to launch the \\Insert\nMatrix\" dialog box:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 102,
+    "content": "Chapter 14 Mathcad: Matrices\nInput the desired number of rows and columns and click on \\Insert\". This\ncreates a template of the correct size that you can use for your matrix. Note\nthat as you enter numbers in the black boxes, you can move to the next black\nbox with the Tab key, or between the entries with the arrow keys.\nLet's try an example.\nFind the sum and the product of the matrices\n41 2 4\n0\u00001 7\n1 1 13\n5and2\n42 0 0\n3\u00003 1\n7 8 93\nWe input the matrices and store them as variables aandb. Here we see\nthem partially \flled in:\nThe sum and product of the resulting matrices are done using the standard\nplus + and times \u0003(which appears as a dot):",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Matrices"
+  },
+  {
+    "number": 103,
+    "content": "14.2 Mathcad: Editing Matrices\n14.2 Mathcad: Editing Matrices\nThere are many di\u000berent ways to alter an existing matrix. In these examples,\nnote that we don't use the variable csince that is the built-in variable for the\nspeed of light (although we could rede\fne c, there is no need to do so and it is\ngenerally a good idea not to overwrite the built-in variables).\n\u000fAugmenting a matrix by another matrix (side-by-side)\nIf two matrices have the same number of rows, we can create a new matrix\nwith the command augment :",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 104,
+    "content": "Chapter 14 Mathcad: Matrices\n\u000fStacking two matrices\nIf two matrices have the same number of columns, we can create a new ma-\ntrix with the command stack :\n\u000fInserting a row or column\nTo insert new row(s) or column(s) to an existing matrix, select an entry of\nthe matrix. The inserted row(s) or column(s) will appear below or to the right\nof the selected entry. Then click the\nbutton. Change the entries for the\ndesired number of rows and columns and click \\Insert\". If you only want to\ninsert a single row, set the number of columns to zero. If you only want to\ninsert a single column, set the number of rows to zero.\nBefore inserting a column  and after\n\na1\na1\nNew rows are inserted below a highlighted row and columns are inserted to\nthe right of a highlighted row. If you want to insert a new \frst row or column,\nyou need to select the whole matrix before using the\nbutton and making\nthe insertion.\n\u000fDeleting a row or column\nThe process of deleting rows or columns is similar to making insertions. To\ndelete rows or columns from an existing matrix, select an entry of the matrix.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Matrices"
+  },
+  {
+    "number": 105,
+    "content": "14.3 Mathcad: Referencing Parts of Matrices\nThe deleted rows) or columns will contain that entry and delete rows below and\ncolumns to the right. Then click the\nbutton. Change the entries for the\ndesired number of rows and columns and click \\Delete\".\n14.3 Mathcad: Referencing Parts of Matrices\nSometimes you may need to use part of a matrix: an entry, a row, a column, or a\nsubmatrix inside another matrix. You must be very careful in referencing parts\nof a matrix, since the default for the starting index is zero!! This means that the\n\\\frst\" row of a matrix is referenced as if it was \\row zero\". The start index is\nstored in a variable called ORIGIN and can be changed for a worksheet in two\nways, either by using Tools >Worksheet Options (and changing ORIGIN ) or\nby typing ORIGIN:=1 at the top of the worksheet.\n\u000fReferencing one entry in a matrix\nTo select a single number out of an existing matrix, one can use the \\sub-\nscript\" operator from the matrix toolbar (the xnbutton), or with the [ key.\nHere we select the entry in the 2nd row and 2nd column by resetting the ORI-\nGIN to 1 and de\fning bfrom the matrix a.\nNote that if a matrix has only one column (a \\column vector\") or a single\nrow (a \\row vector\") then only one subscript is necessary.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 106,
+    "content": "Chapter 14 Mathcad: Matrices\n\u000fTo reference one column in a matrix\nTo select a single column out of an existing matrix, one can use the \\Col-\numn\" operator from the matrix toolbar (the M<>button), or with the keyboard\nshortcut Ctrl +6. Here we select the 2nd column by resetting the ORIGIN to\n1 and de\fning bfrom the matrix a.\n\u000fTo reference one row in a matrix\nIt is trickier to select a single row out of an existing matrix. One must use\na combination of the \\Transpose\" operator (that switches rows and columns)\ntogether with the \\Column\" operator. The transpose operation on the matrix\ntoolbar is the MTbutton and can also be created with the keyboard shortcut\nCtrl +1. Here we select the 2nd row by resetting the ORIGIN to 1 and de\fning\nbfrom the matrix a. Typing this is a bit tricky. The exact sequence of keys is\nb:a(Ctrl + 1) (Ctrl + 6) 2 (spacebar) (Ctrl + 1) =",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Matrices"
+  },
+  {
+    "number": 107,
+    "content": "14.4 Mathcad: Solving Systems of Linear Equations\n\u000fTo reference a submatrix\nSelecting a submatrix from an existing matrix is done only through the com-\nmand submatrix . Here we select the submatrix using the 2nd through 4th rows\nand 2nd through 3rd columns from the matrix a.\n14.4 Mathcad: Solving Systems of Linear Equa-\ntions\nSuppose we have the following system of linear equations.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 108,
+    "content": "Chapter 14 Mathcad: Matrices\n3w\u0000x+y+z= 3\n\u0000x\u0000y+ 3z= 1\n5w+ 3x\u0000y\u0000z=\u00001\n2w+ 2x\u0000y= 0\nThe goal is to solve them simultaneously for the variables w;x;y andz. As-\nsuming that there is exactly one answer (i.e. one quadruple for w;x;y;z ) then\nthere are many ways to do this. Here we use rref, lsolve and the matrix inverse\nas examples.\n\u000frref\nThe command rref is short for \\reduced row echelon form.\" Through a pro-\ncess called Gaussian elimination the matrix of coe\u000ecients (on w;x;y;z ) aug-\nmented by the matrix of constants (the numbers on the right of the equals\nsigns) is reduced to a matrix of zeros and ones (the \\identity matrix\") together\nwith the solution (in the last column). In the matrix a, we store the co\u000ecients\nforwin the \frst column, xin the second column, yin the third column, zin\nthe fourth column and the constants in the \ffth column. If a variable does not\noccur in an equation, a zero is in the corresponding entry of the matrix a.\nThe last column indicates that the only solution to the system of equations\nisw=\u00000:286;x= 2:143;y= 3:714;z= 2:286 to three place decimal accuracy.\nRecall, for more decimal places, select Format >Result or simply double click\nthe equation.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Matrices"
+  },
+  {
+    "number": 109,
+    "content": "14.4 Mathcad: Solving Systems of Linear Equations\n\u000flsolve\nTo use the command lsolve , we need two separate matrices, one with the\ncoe\u000ecients of w;x;y;z and one with the constants to the right side of the equals\nsign. We could input this from scratch or practice referencing them from the\nmatrix aabove. Here is the syntax for how to use the lsolve command.\nThe variable answer contains the only solution to the system of equations as\nw=\u00000:286;x= 2:143;y= 3:714;z= 2:286.\n\u000fUsing the matrix inverse\nThe setup for the using the inverse of a matrix is similar as for using lsolve .\nWe need the coe\u000ecient matrix of w;x;y;z and the constant matrix. The inverse\nof a matrix is found by typing the name of the matrix and then selecting the\nx-1button. When entering the equation for the variable answer , make sure\nthatbis multiplying correctly. Here is the sequence of commands:\nanswer :Ax\u00001(spacebar) (spacebar) b=",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 110,
+    "content": "Chapter 14 Mathcad: Matrices\nThe variable answer contains the only solution to the system of equations as\nw=\u00000:286;x= 2:143;y= 3:714;z= 2:286.\nYou might be wondering \\if there are several methods to \fnd the solution,\nthen which technique should you use?\" The answer is (of course) more complex\nthan we will go into here, but leave it to say that some techniques are faster or\nmore accurate than others. In fact if a system is either \\non-square\" (has a dif-\nferent number of equations and variables) or the coe\u000ecient matrix is \\singular\"\n(look it up) then the lsolve and inverse techniques don't work and in this case\nthe system of equations either has no solution (\\inconsistent\") or has in\fnitely\nmany solutions (\\underdetermined\"). Ok, enough theory.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Matrices"
+  },
+  {
+    "number": 111,
+    "content": "14.4 Mathcad: Solving Systems of Linear Equations\nChapter 14 Exercises\n1. Consider the following matrices.\n666641 1=2 1=3 1=4 1=5\n1=2 1=3 1=4 1=5 1=6\n1=3 1=4 1=5 1=6 1=7\n1=4 1=5 1=6 1=7 1=8\n1=5 1=6 1=7 1=8 1=93\n40 1 0\n0 0 1\n1 0 03\n6641\u00001\n0 2\n3 5\n10 43\na. Finddet(H5);det(M3).\nb. FindH2\nc. FindH\u00001\n3.\nd. Augment Awith itself to form a new matrix (called B) and then \fnd det(B);B2\nandB\u00001.\ne. FindM2\n3andM5\n3. What is the pattern you see? What is M20112011\n3 ?\n2. A square matrix Ais called nilpotent if some power of the matrix is equal to the\nzero matrix, i.e. An= 0 for some integer n. The smallest such nis called the\ndegree ofA. Consider the matrix\n6640 1 0 0\n0 0 1 0\n0 0 0 1\n0 0 0 03\na. Show that Ais nilpotent, and \fnd its degree.\nb. The eigenvalues of any nilpotent matrix are all zero. Con\frm this by \fnding\nthe eigenvalues of A.\nc. Find a matrix that is nilpotent with order 10.\nE.C. Give (or describe) a matrix that is nilpotent with order 2011.\n3. TheL2condition number of a matrix is given by the 2-norm of the matrix times\nthe 2-norm of the inverse of the matrix (written jjAjj2\u0001jjA\u00001jj2)\na. Find the condition number of H5from problem 1. Look in the help \fles for\nthe correct command.\nb. Find a value of xso that the following matrix ChasL2condition number as\nclose to 100 as possible. Guess and check.\n4x2 2\n2 2 2\n2 2x3",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Exercises"
+  },
+  {
+    "number": 112,
+    "content": "Chapter 14 Mathcad: Matrices\n4. In computing an approximating function for a set of data, a spline is often used. The\ntheory of splines is covered in numerical analysis, but for a speci\fc data set, the following\nsystem of equations must be solved.\n>>>><\n>>>>=\n>>>>;\nFind the values for S1throughS5by solving this system in three ways:\na. Using the command rref.\nb. Using the command lsolve .\nc. Using the matrix inverse.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Matrices"
+  },
+  {
+    "number": 113,
+    "content": "Chapter 15\nMathcad: Graphing\nHere we investigate the graphing capabilities of Mathcad.\n15.1 Mathcad: Graphing\nGraphing is a great way for interpreting technical and scienti\fc data. Two ar-\neas will be discussed: 1) graphical presentation of data, 2) graphical analysis.\nMathcad provides several graphing options.\nThe easiest way to begin a plot is to use the graphing toolbox.\nUse the menu options Insert/Graph/X-Y Plot\nShortcut [Shift + 2]\nThe toolbar looks like\nand clicking on the \frst button creates a blank plot",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 114,
+    "content": "Chapter 15 Mathcad: Graphing\nThere are six place holders in the empty graph. The centered place holders\nare used for x-coordinate and y-coordinate data and the other four are for the\nxandybounds.\nExample 47\nAn engineer is testing a new material to \fnd its modulus of elasticity, de\fned\nas the stress over the strain (or N/m). Plot the data given Fvs.\u000e.\nCCCCCCCCCCCCCCA\u0001kN\u000e:=0\n1:47\n2:05\n3:37\n3:75\n4:17\n5:25\n5:44\n6:62\n7:971\nCCCCCCCCCCCCCCA\u0001mm",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Graphing"
+  },
+  {
+    "number": 115,
+    "content": "15.1 Mathcad: Graphing\nIf you wish to make any plot bigger, click on the plot. Grab the bottom\nright hand handle with the mouse and drag it to make it larger.\nIf you want to reposition a plot, click on the plot, point to the outside edge\nof the area until you see the hand, hold the mouse button down and drag the\nplot to a new location.\nNote: Mathcad always plots in base units. So the plot in example 47 is in\nNewtons for the Fand in meters for the \u000e. Here we show the enlarged plot with\nthe units removed. As you see the plot now shows the values in the above tables\nwith a unit on the axis. The center place holders have the data value divided\nby the unit F=kN and\u000e=mm .\nHowever, in example 47 suppose we really want to see just the data points,\nnot the connecting lines. To do this, double click the graph to bring up the\nformatting dialog box.",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 116,
+    "content": "Chapter 15 Mathcad: Graphing\nGo to the TRACES tab to add a symbol and remove the line. As you can\nsee from the other tabs in this dialog box, you make many changes to the way\nthe graph is formatted. A possible, reformatted graph appears below.\nHow about plotting multiple curves on the same plot? We demonstrate this\nin the following example.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Graphing"
+  },
+  {
+    "number": 117,
+    "content": "15.1 Mathcad: Graphing\nExample 48\nBegin by entering the data for the variables Time, Distance1 and Distance2 .\nTime :=0\nCCCCCCCCADistance1 :=0\n4:9\n19:6\n44:1\n78:4\n122:5\n176:41\nCCCCCCCCADistance2 :=0\n19:8\n76:8\n153:3\n256:2\n394:5\n559:21\nOpen a new plot and put Time in thex-axis. For the y-axis, enter Distance1\nand then type a comma (important!!). This will move you to a new line where\nyou can type Distance2 . When you are done, click outside the graph to see the\nplot. To customize the plot, double click the plot and use the Formatting dialog\nbox. See if you can match the plot below:\nIf you want to see a plot of a prede\fned function, you can use a Quickplot .\nExample 49\nSimply open a new plot, enter the variable xon thex-axis and a function,\nsaysin(x) on they-axis. The default plot has xfrom -10 to 10.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 118,
+    "content": "Chapter 15 Mathcad: Graphing\nIn example 49 if you want to change the xvalues, \frst single click on the\nplot. The numbers -10 and 10 appear at the bottom. One at a time simply click\non them and type in the new values 0 and 2 \u0019(using the Greek toolbar).\nNow for a more advanced example...",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Graphing"
+  },
+  {
+    "number": 119,
+    "content": "15.1 Mathcad: Graphing\nExample 50\nHere is the vibration response of a damped signal of freedom system to a step\ninput.\nwith resulting plot:\nThe last example may be di\u000ecult to reproduce. Mastering how to input all\nof these parts into Mathcad takes time. Be patient.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 120,
+    "content": "Chapter 15 Mathcad: Graphing\nChapter 15 Exercises\n1. The double logistic curve is de\fned by\ny1(x) = sign(x\u00005)\u0001\n1\u0000exp\"\n\u0000\u0012x\u00005\n50\u00132#!\nand a scaled logistic curve is de\fned by\ny2(x) =5\n3 + 3 exp\u0000\n\u0000x\n10\u0001\u00005\na. Ploty1(x)andy2(x)on the same graph (adjusting xfrom\u0000100 to100).\nFormaty1(x)as a thick dotted line and y2(x)as a thick dashed curve. Add\nan appropriate title.\nb. Use the trace functionality (right click on the graph) to \fnd when each plot\nreaches ayvalue of1\n2. Write a sentence below the plot giving this information.\nE.C. Use solve or given/\fnd blocks to check your answers to part b.\n2. Enter the Analemma data from the exercise in chapter 4 into a table. Plot the\ntable using the matrix column button to plot one column on the x-axis and one on\nthey-axis. Make sure to adjust the data so the plot is a closed \fgure and add an\nappropriate title.\n3. In this exercise, you will plot some parametric equations for tfrom 0 to 6\u0019.\na. First set tby using the range variable (which is both on the matrix toolbar or\njust type the semicolon). Make sure to use a small step size to make a smooth\ncurve.\nPlot each of the following curves with descriptive titles.\nb. Cardioid: x(t) = 2 cost\u0000cos 2t;y(t) = 2 sint\u0000sin 2t.\nc. Astroid: x(t) = cos3t;y(t) = sin3t.\nd. Hypotrochoid:\nx(t) = 2 cost+ 5 cos\u00002\n3t\u0001\n;y(t) = 2 sint\u00005 sin\u00002\n3t\u0001\n.\ne. Epicycloid:\nx(t) = 6:5 cos(t)\u0000cos(6:5t)\ny(t) = 6:5 sin(t)\u0000sin(6:5t)\n4. Reproduce the plot in example 50.",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Graphing"
+  },
+  {
+    "number": 121,
+    "content": "Chapter 16\nMathcad: Curve Fitting\nNow that we know how to plot, let's look at how to \ft some curves to data and\nthen plot the results.\n16.1 Mathcad: Curve Fitting\nData sets are by de\fnition a discrete set of points. We can plot them, but we\noften want to view trends, interpolate new points and (carefully!) extrapolate\nfor prediction purposes. Linear regression is a powerful tool, although some-\ntimes the data would be better \ft by another curve. Here we show how to do\nlinear and quadratic regression.\nExample 51\nConsider the following data set from example 47 in the previous chapter.\nCCCCCCCCCCCCCCA\u0001kN\u000e:=0\n1:47\n2:05\n3:37\n3:75\n4:17\n5:25\n5:44\n6:62\n7:971\nCCCCCCCCCCCCCCA\u0001mm\nA plot of the data suggests a linear relationship:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 122,
+    "content": "Chapter 16 Mathcad: Curve Fitting\nLet's \fnd the least squares line. We consider two methods to do this.\nMethod 1\nNow put them together on the same plot:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Curve Fitting"
+  },
+  {
+    "number": 123,
+    "content": "16.1 Mathcad: Curve Fitting\nMethod 2\nThis method uses the command lin\ufb01t. It is a bit awkward here, but will be\nuseful when we do higher order regression. We do have to \frst remove the units\nfrom our variables (a limitation of lin\ufb01t)\nNow put them together on the same plot:\nExample 52 Consider the following data set:\nTime :=0\nCCCCCCCCADistance :=0\n19:8\n76:8\n153:3\n256:2\n394:5\n559:21\nPlotted:",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 124,
+    "content": "Chapter 16 Mathcad: Curve Fitting\nThe plot of the data suggests a quadratic \ft, i.e. a curve y=a+bx+cx2.\nHow do we \fnd this quadratic curve?\nHere's how we implement this in Mathcad:\nNow plot them together:\nWe can compute the R-squared value to see the correlation between Distance\nand Qpredicted .",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Curve Fitting"
+  },
+  {
+    "number": 125,
+    "content": "16.1 Mathcad: Curve Fitting\nRR=1 means a great \ft.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 126,
+    "content": "Chapter 16 Mathcad: Curve Fitting\nChapter 16 Exercises\n1. The volume (in m3) and pressure (in kPa) of a gas at a constant temperature is\nrecorded in the table as\nVolume Pressure\n1 2494\n2 1247\n3 831\n4 623\n5 499\n6 416\na. Find the least squares line using the intercept and slope functions and plot it\nalong with the data points. Add an appropriate title.\nb. Use the lin\ufb01t command to \fnd the second-order approximating polynomial.\nPlot it along with the data points and add an appropriate title.\nc. Use the lin\ufb01t command to \fnd the third-order approximating polynomial. Plot\nit along with the data points and add an appropriate title.\n2. Resistance (in ohms) and current (in amps) are related through the equation I=V/R.\nData was collected from a circuit with unknown constant voltage and is shown in\nthe table.\nResistance (R)Current (I)\n10 11:11\n15 8:04\n25 6:03\n40 2:77\n65 1:97\n100 1:51\na. Plot R (x-axis) versus I ( y-axis). What kind of relationship do you see?\nb. Plot 1/R ( x-axis) versus I ( y-axis). Now, what kind of relationship do you\nsee?\nc. Use intercept and slope (or use lin\ufb01t ) to calculate the slope and intercept of\nthe line in part b.\nd. Approximate the current when the resistance is 80 ohms. You can use the\ntrace capability here.\ne. Create a new plot with the data points from part b, a line with slope and\nintercept from part c, and the interpolated point (with a di\u000berent symbol)\nfrom part d. Label and title appropriately.\nProblems continue on the next page...",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Curve Fitting"
+  },
+  {
+    "number": 127,
+    "content": "16.1 Mathcad: Curve Fitting\n3. Suppose that a population, P, grows over time, t, according to exponential growth\nwith the following data.\nTime (years )Population (thousands )\n1 1:61\n2 2:51\n3 2:17\n4 6:14\n5 6:81\n6 17:53\n7 16:36\n8 25:04\n9 39:61\n10 55:50\nWe have that the population is therefore growing according to the equation P=\nP0ekt. Taking a logarithm, we can convert this into ln(P) = ln(P0)+kt(i.e.ln(P)\nis linear int).\na. Plot the data with ton the horizontal axis and ln(P)on the vertical axis.\nb. Find the slope and intercept for the data in part a and then create a new plot\nwith this regression line and the data in part a.",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 128,
+    "content": "Chapter 17\nMathcad: Calculus and\nSymbolics\nUp to this point, we have investigated the numeric capabilities of Mathcad. In\nthis section, we learn about the calculus and symbolic capabilities of Mathcad.\n17.1 Mathcad: Calculus\nUsing the calculus toolbar\nFirst, open both the calculus and the the symbolic toolbar with File >\nToolbars>Calculus, and File >Toolbars>Symbolic.\nMany of the key concepts from a two-semester sequence of Calculus courses\ncan be found on the calculus toolbar: limits, derivatives (including the gradient),\nintegrals (de\fnite and inde\fnite), summations and products. The symbol for\nin\fnity is also on this toolbar. The symbolic toolbar may look a bit more\ncomplicated (it is). We will cover many of the symbolic toolbar buttons in the",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 129,
+    "content": "17.2 Mathcad: Symbolics\nnext section, but in order to complete many of the symbolic calculations using\nthe calculus toolbar, we will need the \\Symbolic Evaluation\" (the \u0000!button)\nfrom the symbolic toolbar too. Of course, there is a shortcut for symbolic\nevaluation: Ctrl + . (hold the Ctrl key and press the period).\nWe start with some simple examples.\nExample 53 Compute the derivative and integral of x2.\nBy hand, we know the answers are 2 xandx3=3+C. Using Mathcad, we use\nthe symbolic di\u000berentiation\nand inde\fnite integral\nbuttons. In each\ncase, we end the calculation with the symbolic evaulation button !.\nNote that the + cpart of the inde\fnite integral is not shown.\n17.2 Mathcad: Symbolics\nHere we look at many of the other capabilities of the symbolic toolbar. The\n\\solve\" button was discussed in a previous chapter.\nExample 54 Expand (x+2)4, factorx3+3x2+3x+1, \fnd the Taylor\npolynomial of order 8 for cosx, \fnd the partial fraction expansion of\nx3\u0000x, and \fnd the Laplace transform of t2\u00001.\nIn each case, we enter the expression, select the button from the symbolic\ntoolbar, make any alterations (like in the Taylor polynomial question - adding\nthe comma and 8) and click outside the expression",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 130,
+    "content": "Chapter 17 Mathcad: Calculus and Symbolics\n\nx2\n( )4expand x48x3\n24x2\n32x\nx33x2\n3x\nfactor x1\n( )3\ncos x()seri es 8\n1x2\nx4\nx6\nx3x\nparfrac1\n2x1\n( )\nx\n2x1\n( )\nt21\nlapl aces22\ns3\nIn the next example, we point out the di\u000berence between symbolic evaluation\nand approximation.\nExample 55 The Error Function\nThe error function f(t) comes up in many applications. It is de\fned as\nIf we use the standard symbolic evaluation symbol \u0000!, then we will get the\nanswer in terms of the built in error function \\erf\"\nIf we instead use the evaluation equals sign (just =), we get the approxima-\ntion",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Calculus and Symbolics"
+  },
+  {
+    "number": 131,
+    "content": "17.2 Mathcad: Symbolics\nChapter 17 Exercises\nIn these exercises, you need to use the calculus and symbolic keyword toolbars.\n1. Compute the following limits.\na.lim\nx!0sinx\nx\nb.lim\nx!0+1\nx2\nc.lim\nx!1arctanx\n2. Find the following derivatives.\na. Iff(x) =1\n(x\u00001)(x\u00002), \fndf0(x)andf00(x).\nb. Iff(x) =3p\nx2\u00001, \fndf0(x).\nc. Iff(x;y) =ex2+y2, \fnd@f\n@x;@f\n@y, and@2f\n@x@y.\n3. Find the following integrals.\na. The area under the bell curve between -1 and 1 represents the percentage of\na population that is one standard deviation away from the mean (or 68.3%).\nShow this is true by approximating the integral\nr\n\u00001e\u0000x2=2dx:\nb. The area between the cardioid r= 1 + cos\u0012and the circle r= 1 is given by\nthe polar integralZ\u0019=2\n\u0000\u0019=2Z1+cos\u0012\n1rdrd\u0012:\nFind the exact value of this integral using the exact variables rand\u0012.\nc. The volume of the solid bounded by the sphere of radius 1 (centered at the\norigin) and the cone \u001e=\u0019=3is given by\n0\u001a2sin\u001ed\u001ad\u001ed\u0012:\nFind the exact value of this integral, using the exact variables \u001a;\u001e and\u0012.\n4. Find the partial fraction decomposition of each of the following.\na.x3+ 1\nx2\u00001\nb.1\n2x6\u0000x4\u0000x2",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Exercises"
+  },
+  {
+    "number": 132,
+    "content": "Chapter 17 Mathcad: Calculus and Symbolics\n5. Find the following sums and products.\na.10X\ni=1i2and10Y\ni=1i2.\nb.nX\ni=1i1;nX\ni=1i2;nX\ni=1i3andnX\ni=1i4\n(your answers should be in terms of n).\nc.100X\ni=01\ni!and1000X\nj=1(\u00001)j+1\nj.\nE.C. Do the numbers in part c look familiar? What are they?\n6. Find the following Taylor Polynomials (i.e. series expansions).\na. The 8th order polynomial for e2x.\nb. The 6th order polynomial for cos(x2).",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Calculus and Symbolics"
+  },
+  {
+    "number": 133,
+    "content": "Appendix\nThis section contains tables, plots, etc. that are referred to in various locations\nthroughout the text and the exercises.\nTable 1 GDPAndDe\fcitByYear.xlsx - used in Chapter 6 exercises\nColumns with year, GDP (in billions), De\fcit (% of GDP)\n1910 33.4 -0.11 1935 73.3 4.12 1960 526.4 -0.48 1985 4217.5 5.03\n1911 34.3 -0.12 1936 83.8 4.76 1961 544.8 0.65 1986 4460.1 4.96\n1912 37.4 0.01 1937 91.9 2.84 1962 585.7 1.22 1987 4736.4 3.16\n1913 39.1 0.02 1938 86.1 1.42 1963 617.8 0.77 1988 5100.4 3.04\n1914 36.5 0.2 1939 92.2 2.32 1964 663.6 0.89 1989 5482.1 2.78\n1915 38.7 0.56 1940 101.4 3.02 1965 719.1 0.2 1990 5800.5 3.81\n1916 49.6 0.31 1941 126.7 3.73 1966 787.7 0.47 1991 5992.1 4.49\n1917 59.7 1.82 1942 161.9 12.04 1967 832.4 1.04 1992 6342.3 4.58\n1918 75.8 11.88 1943 198.6 28.05 1968 909.8 2.77 1993 6667.4 3.83\n1919 78.3 16.86 1944 219.8 22.35 1969 984.4 -0.33 1994 7085.2 2.87\n1920 88.4 -0.68 1945 223 24.07 1970 1038.3 0.27 1995 7414.7 2.21\n1921 73.6 -0.91 1946 222.2 9.06 1971 1126.8 2.04 1996 7838.5 1.37\n1922 73.4 -0.68 1947 244.1 -1.32 1972 1237.9 1.89 1997 8332.4 0.26\n1923 85.4 -0.66 1948 269.1 -4.33 1973 1382.3 1.08 1998 8793.5 -0.79\n1924 86.9 -0.73 1949 267.2 -1.48 1974 1499.5 0.41 1999 9353.5 -1.34\n1925 90.6 -0.47 1950 293.7 0.43 1975 1637.7 3.25 2000 9951.5 -2.37\n1926 96.9 -0.67 1951 339.3 -2.3 1976 1824.6 4.04 2001 10286.2 -1.25\n1927 95.5 -0.98 1952 358.3 -0.06 1977 2030.1 2.64 2002 10642.3 1.48\n1928 97.4 -0.68 1953 379.3 1.52 1978 2293.8 2.58 2003 11142.1 3.39\n1929 103.6 -0.46 1954 380.4 0.49 1979 2562.2 1.59 2004 11867.8 3.48\n1930 91.2 -0.96 1955 414.7 0.37 1980 2788.1 2.65 2005 12638.4 2.52\n1931 76.5 0.17 1956 437.4 -1.21 1981 3126.8 2.53 2006 13398.9 1.85\n1932 58.7 2.78 1957 461.1 -1.15 1982 3253.2 3.93 2007 14077.6 1.14\n1933 56.4 3.27 1958 467.2 0.01 1983 3534.6 5.88 2008 14441.4 3.18\n1934 66 3.11 1959 506.6 1.59 1984 3930.9 4.72 2009 14258.2 9.91\n2010 14623.9 10.64",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 134,
+    "content": "Chapter 17 Mathcad: Calculus and Symbolics\nTable 2 UnemploymentByYear.xlsx - used in Chapter 6 exercises\nValues are given in percentages.\nYear Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n2000 4 4.1 4 3.8 4 4 4 4.1 3.9 3.9 3.9 3.9\n2001 4.2 4.2 4.3 4.4 4.3 4.5 4.6 4.9 5 5.3 5.5 5.7\n2002 5.7 5.7 5.7 5.9 5.8 5.8 5.8 5.7 5.7 5.7 5.9 6\n2003 5.8 5.9 5.9 6 6.1 6.3 6.2 6.1 6.1 6 5.8 5.7\n2004 5.7 5.6 5.8 5.6 5.6 5.6 5.5 5.4 5.4 5.5 5.4 5.4\n2005 5.3 5.4 5.2 5.2 5.1 5 5 4.9 5 5 5 4.9\n2006 4.7 4.8 4.7 4.7 4.6 4.6 4.7 4.7 4.5 4.4 4.5 4.4\n2007 4.6 4.5 4.4 4.5 4.4 4.6 4.6 4.6 4.7 4.7 4.7 5\n2008 5 4.8 5.1 5 5.4 5.5 5.8 6.1 6.2 6.6 6.9 7.4\n2009 7.7 8.2 8.6 8.9 9.4 9.5 9.4 9.7 9.8 10.1 10 10\n2010 9.7 9.7 9.7 9.9 9.7 9.5 9.5 9.6 9.6 9.6 9.8",
+    "has_figure": false,
+    "has_table": true,
+    "is_chapter_start": true,
+    "chapter_title": "Mathcad: Calculus and Symbolics"
+  },
+  {
+    "number": 135,
+    "content": "Index\nMathcad\n:=;Assignment Equals, 74\n=, Evaluation Equals, 72\n\u0011, Global Equals, 75\n=, Symbolic Equals, 75\nReference matrix entries, 95\nAligning Regions, 78\nFormatting Results, 79\nFunction Listing, 87\nHighlighting Regions, 78\nInsertnDelete Matrix Row or Col-\numn, 94\nMatrices, 91\nPlot Customization, 105\nQuickplot, 107\nReference matrix column, 96\nReference matrix row, 96\nSymbolic Evaluation, 119\nToolbars\nCalculus, 118\nGraphing, 103\nMatrix, 91\nSymbolic, 118\nUnits, 79\nUser-de\fned Functions, 88\nMathcad Functions\ncorr, 115\nintercept , 112\nlin\ufb01t, 113\nslope , 112\naugment , 93\nexpand , 119\nfactor , 119\ngivenn\ufb01ndblock, 82\nlaplace , 119\nlsolve , 99\nparfrac , 119rref, 98\nseries , 119\nsolve block, 84\nstack, 94\nsubmatrix , 97\nabsolute value, 88\nsquare root, 88\nMatlab\nBlock Commenting, 5\nBlock Matrices, 15\nBuilt-in Help, 3\ncolon (:), 10\nCommand History, 2\nCommand Window, 2\nDirectory, 3\ndot operations ( :\u0003;:=;:^), 14\nEditor, 4\nLeft Division, 20\nLogical Operators, 51\nMatrix De\fnition, 9\nRelational Operators, 51\nRunning Code, 6\nsemicolon (;), 3, 10\nMatlab Functions\nclc, 3\nclear , 3\nclose , 3\ncross , 18\nctrl + c , 3\ndet, 18\ndisp , 44\ndot, 18\nexp, 24\neye, 19\nfind , 26\nfliplr , 26\nflipud , 26",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  },
+  {
+    "number": 136,
+    "content": "Index\nfor, 54\nfprintf , 44\nfunction , 37\nhold , 32\nifnelseif , 53\ninput , 43\ninterp1 , 64\ninv, 18\nlength , 16\nlinspace , 11\nlog,log10 , 24\nmax, 17\nmean , 25\nmedian , 25\nmeshgrid , 27\nmin, 17\nnargin , 40\nnargout , 40\nnum2str , 45\nones , 11\nplot , 30\npolyfit , 63\nprod , 18\nrref , 19\nsin, sind , 24\nsize , 15\nsortrows , 26\nsort , 26\nsqrt , 24\nstd, 25\nsubplot , 33\nsum, 18\nswitchncase , 53\ntext , 31\ntitle , 31\ntype , 40\nwhile , 54\nxlim , 31\nylim , 31\nzeros , 11\nginput , 46\nlegend , 46\npolyval , 66\nxlsread , 46",
+    "has_figure": false,
+    "has_table": false,
+    "is_chapter_start": false,
+    "chapter_title": null
+  }
+]

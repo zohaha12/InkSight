@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Reader - InkSight</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Additional reader-specific styles */
+        .reader-container {
+            padding-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .reader-wrapper {
+            display: flex;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            flex: 1;
+        }
+        .reader-sidebar {
+            width: 280px;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            height: calc(100vh - 100px);
+            position: sticky;
+            top: 90px;
+            overflow-y: auto;
+        }
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--stone-light);
+        }
+        .sidebar-header h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+        .chapter-list {
+            padding: 1rem;
+        }
+        .chapter-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.25rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .chapter-item:hover {
+            background: var(--ruby-pale);
+        }
+        .chapter-item.active {
+            background: var(--ruby-pale);
+            border-left: 3px solid var(--ruby);
+        }
+        .chapter-title {
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+        .chapter-pages {
+            font-size: 0.7rem;
+            color: var(--stone);
+        }
+        .reader-main {
+            flex: 1;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .reader-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--stone-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .book-info h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+        .reader-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .bookmark-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--stone);
+            transition: var(--transition);
+            padding: 0.4rem;
+        }
+        .bookmark-btn:hover {
+            color: var(--ruby);
+        }
+        .bookmark-btn.active {
+            color: var(--ruby);
+        }
+        .reader-content {
+            flex: 1;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        .reader-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--stone-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .page-nav {
+            display: flex;
+            gap: 1rem;
+        }
+        .page-nav-btn {
+            padding: 0.5rem 1rem;
+            background: var(--bg);
+            border: 1px solid var(--stone-light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .page-nav-btn:hover:not(:disabled) {
+            background: var(--ruby);
+            border-color: var(--ruby);
+            color: white;
+        }
+        .page-nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .page-jump {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .page-jump input {
+            width: 70px;
+            padding: 0.4rem;
+            border: 1px solid var(--stone-light);
+            border-radius: var(--radius-sm);
+            text-align: center;
+        }
+        .progress-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 0.75rem 1rem;
+            margin: 0 1.5rem 1rem 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .progress-bar-container {
+            background: var(--stone-light);
+            border-radius: 20px;
+            height: 6px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+        .progress-bar {
+            background: var(--ruby);
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+        .flashcard {
+            background: var(--bg);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .flashcard-question {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--ruby);
+            line-height: 1.5;
+        }
+        .flashcard-option {
+            padding: 0.75rem 1rem;
+            background: var(--white);
+            border: 1px solid var(--stone-light);
+            border-radius: var(--radius);
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .flashcard-option:hover {
+            border-color: var(--ruby);
+            background: var(--ruby-pale);
+        }
+        .flashcard-option.correct {
+            background: #e8f5e8;
+            border-color: var(--success);
+        }
+        .flashcard-option.incorrect {
+            background: #ffebee;
+            border-color: var(--error);
+        }
+        .flashcard-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .reader-panel {
+            width: 350px;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            position: fixed;
+            right: 1.5rem;
+            top: 90px;
+            bottom: 1.5rem;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+        .reader-panel.open {
+            transform: translateX(0);
+        }
+        .panel-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--stone-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .panel-close {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--stone);
+        }
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+        .summary-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            max-width: 90%;
+            max-height: 80vh;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+        }
+        .summary-modal.open {
+            display: flex;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 199;
+            display: none;
+        }
+        .modal-overlay.open {
+            display: block;
+        }
+        .insight-card {
+            background: var(--ruby-pale);
+            border-radius: var(--radius);
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .bookmarks-panel {
+            position: fixed;
+            left: 0;
+            top: 80px;
+            width: 320px;
+            background: var(--white);
+            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+            box-shadow: var(--shadow-lg);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 95;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 80px);
+        }
+        .bookmarks-panel.open {
+            transform: translateX(0);
+        }
+        .bookmark-item {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--stone-light);
+            cursor: pointer;
+        }
+        .bookmark-item:hover {
+            background: var(--ruby-pale);
+        }
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 56px;
+            height: 56px;
+            background: var(--ruby);
+            color: var(--creme);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            z-index: 90;
+        }
+        .fab:hover {
+            transform: scale(1.1);
+        }
+        .fab-menu {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 0.5rem;
+            min-width: 180px;
+            display: none;
+        }
+        .fab-menu.open {
+            display: block;
+        }
+        .fab-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1rem;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: var(--radius);
+        }
+        .fab-menu a:hover {
+            background: var(--ruby-pale);
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--stone-light);
+            border-top-color: var(--ruby);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--stone);
+        }
+        
+        /* Toast Notification */
+        .toast-notification {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(62,31,32,0.95);
+            color: var(--creme);
+            padding: 0.6rem 1.2rem;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            z-index: 9999;
+            animation: fadeInUp 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .toast-notification.success { background: #2e7d32; color: white; }
+        .toast-notification.error { background: #c62828; color: white; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        /* Logout Modal */
+        .logout-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .logout-modal-overlay.active { display: flex; }
+        .logout-modal-container {
+            background: var(--white);
+            border-radius: 16px;
+            width: 400px;
+            max-width: 90%;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            animation: modalFadeIn 0.2s ease;
+        }
+        @keyframes modalFadeIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .logout-modal-container h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--ruby);
+            margin-bottom: 1rem;
+        }
+        .logout-modal-container p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+        .logout-modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        .logout-modal-buttons button {
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .logout-modal-buttons .btn-confirm {
+            background: var(--ruby);
+            color: var(--creme);
+            border: none;
+        }
+        .logout-modal-buttons .btn-confirm:hover { background: var(--ruby-light); }
+        .logout-modal-buttons .btn-cancel {
+            background: transparent;
+            border: 1px solid var(--stone);
+            color: var(--text);
+        }
+        .logout-modal-buttons .btn-cancel:hover { background: var(--stone-light); }
+
+        @media (max-width: 1024px) {
+            .reader-sidebar {
+                display: none;
+            }
+            .reader-panel {
+                width: 90%;
+                right: 5%;
+                left: 5%;
+            }
+        }
+        @media (max-width: 768px) {
+            .reader-wrapper {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            .reader-content {
+                padding: 1.5rem;
+            }
+            .reader-footer {
+                flex-direction: column;
+            }
+            .page-nav {
+                width: 100%;
+                justify-content: center;
+            }
+            button, .btn, .chapter-item, .flashcard-option {
+                min-height: 44px;
+            }
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="dashboard.html" class="logo">
+                <img src="images/Logo.png" alt="InkSight" class="logo-image">
+                <div class="logo-text">
+                    <span class="logo-ink">Ink</span>
+                    <span class="logo-sight">Sight</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="dashboard.html?section=library">Library</a></li>
+                <li><a href="#" id="storygraphLink" onclick="openStoryGraph()">Concept Map</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" id="globalSearch" placeholder="Search books...">
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="showLogoutModal()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="logout-modal-overlay" id="logoutModal">
+        <div class="logout-modal-container">
+            <h3>Sign Out</h3>
+            <p>Are you sure you want to sign out of InkSight?</p>
+            <div class="logout-modal-buttons">
+                <button class="btn-cancel" onclick="closeLogoutModal()">Cancel</button>
+                <button class="btn-confirm" onclick="confirmLogout()">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reader Container -->
+    <div class="reader-container">
+        <div class="reader-wrapper">
+            <!-- Sidebar with Chapters -->
+            <aside class="reader-sidebar">
+                <div class="sidebar-header">
+                    <h3>Chapters</h3>
+                    <p>Navigate through the book</p>
+                </div>
+                <div class="chapter-list" id="chapterList">
+                    <div class="loading">Loading chapters...</div>
+                </div>
+            </aside>
+
+            <!-- Main Reading Area -->
+            <main class="reader-main">
+                <div class="reader-header">
+                    <div class="book-info">
+                        <h2 id="bookTitle">Loading...</h2>
+                        <span class="chapter-name" id="chapterName">-</span>
+                    </div>
+                    <div class="reader-controls">
+                        <button class="bookmark-btn" id="bookmarkBtn">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="summaryBtn" onclick="generateSummary()">
+                            <i class="fas fa-brain"></i> Summarize
+                        </button>
+                        <button class="btn btn-primary btn-sm" id="flashcardBtn" onclick="openFlashcardPanel()">
+                            <i class="fas fa-clone"></i> Flashcards
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="storygraphBtn" onclick="openStoryGraph()">
+                            <i class="fas fa-project-diagram"></i> Concept Map
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Section -->
+                <div class="progress-section" id="progressSection" style="display: none;">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="readingProgress"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span id="progressText">0% complete</span>
+                        <span id="pageCount">Page 0 of 0</span>
+                    </div>
+                </div>
+
+                <div class="reader-content" id="pageContent">
+                    <p>Loading page content...</p>
+                </div>
+
+                <div class="reader-footer">
+                    <div class="page-nav">
+                        <button class="page-nav-btn" id="prevBtn" onclick="prevPage()" disabled>
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <button class="page-nav-btn" id="nextBtn" onclick="nextPage()">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="page-jump">
+                        <input type="number" id="jumpToPage" min="1" placeholder="Page">
+                        <button class="btn btn-secondary btn-sm" onclick="jumpToPage()">Go</button>
+                    </div>
+                    <div style="font-size:0.7rem;color:var(--stone);display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+                        <span title="Previous page">← → navigate</span>
+                        <span title="Summary">S summary</span>
+                        <span title="Flashcards">F flashcards</span>
+                        <span title="Close">Esc close</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Flashcard Panel  -->
+    <div class="reader-panel" id="flashcardPanel">
+        <div class="panel-header">
+            <h3><i class="fas fa-clone"></i> Flashcards</h3>
+            <button class="panel-close" onclick="closeFlashcardPanel()">✕</button>
+        </div>
+        <div class="panel-content" id="flashcardContent">
+            <div style="text-align: center; padding: 2rem; color: var(--stone);">
+                <i class="fas fa-clone" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i>
+                <p>Click "Generate Flashcards" to start learning</p>
+                <button class="btn btn-primary btn-sm" onclick="generateFlashcards()" style="margin-top: 1rem;">
+                    Generate Flashcards
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeSummary()"></div>
+    <div class="summary-modal" id="summaryModal">
+        <div class="modal-header">
+            <h3><i class="fas fa-brain"></i> AI Summary</h3>
+            <button class="panel-close" onclick="closeSummary()">✕</button>
+        </div>
+        <div class="modal-body" id="summaryContent">
+            <div class="loading">Generating summary...</div>
+        </div>
+    </div>
+
+    <!-- Study Session Modal -->
+    <div class="study-session-modal" id="studySessionModal">
+        <div class="modal-header">
+            <h3><i class="fas fa-graduation-cap"></i> Study Session</h3>
+            <button class="panel-close" onclick="typeof ui !== 'undefined' && ui.endStudySession()">✕</button>
+        </div>
+        <div class="modal-body" id="sessionContent"></div>
+    </div>
+
+    <!-- Bookmarks Panel -->
+    <div class="bookmarks-panel" id="bookmarksPanel">
+        <div class="panel-header">
+            <h3><i class="fas fa-bookmark"></i> Bookmarks</h3>
+            <button class="panel-close" onclick="typeof ui !== 'undefined' && ui.toggleBookmarksPanel()">✕</button>
+        </div>
+        <div class="panel-content" id="bookmarksList">
+            <div class="loading">Loading bookmarks...</div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="fab" id="fab">
+        <i class="fas fa-bolt"></i>
+        <div class="fab-menu" id="fabMenu">
+            <a href="#" onclick="typeof ui !== 'undefined' && ui.toggleBookmarksPanel()">
+                <i class="fas fa-bookmark"></i> Bookmarks
+            </a>
+            <a href="#" onclick="generateSummary()">
+                <i class="fas fa-brain"></i> Summarize
+            </a>
+            <a href="#" onclick="openFlashcardPanel()">
+                <i class="fas fa-clone"></i> Flashcards
+            </a>
+            <a href="#" onclick="openStoryGraph()">
+                <i class="fas fa-project-diagram"></i> Concept Map
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/ui-enhancements.js"></script>
+    <script>
+        // ============ GLOBAL VARIABLES ============
+        const API_BASE_URL = 'http://localhost:8000';
+        let currentUser = null;
+        let currentBook = null;
+        let currentPage = 1;
+        let books = [];
+        let flashcards = [];
+        let currentFlashcardIndex = 0;
+
+        // Session score tracking
+        let sessionCorrect = 0;
+        let sessionIncorrect = 0;
+
+        // ── Toast notifications
+        function showToast(message, duration) {
+            duration = duration || 2500;
+            let container = document.getElementById('toastContainer');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toastContainer';
+                container.style.cssText = [
+                    'position:fixed', 'bottom:1.5rem', 'left:50%',
+                    'transform:translateX(-50%)', 'z-index:9999',
+                    'display:flex', 'flex-direction:column',
+                    'align-items:center', 'gap:0.5rem',
+                    'pointer-events:none'
+                ].join(';');
+                document.body.appendChild(container);
+            }
+            const toast = document.createElement('div');
+            toast.style.cssText = [
+                'background:rgba(62,31,32,0.92)', 'color:#D2CDC3',
+                'padding:0.6rem 1.2rem', 'border-radius:24px',
+                'font-size:0.85rem', 'font-weight:500',
+                'box-shadow:0 4px 16px rgba(0,0,0,0.18)',
+                'opacity:0', 'transition:opacity 0.25s ease',
+                'white-space:nowrap'
+            ].join(';');
+            toast.textContent = message;
+            container.appendChild(toast);
+            requestAnimationFrame(() => { toast.style.opacity = '1'; });
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+
+        // Logout modal functions
+        function showLogoutModal() {
+            const modal = document.getElementById('logoutModal');
+            if (modal) modal.classList.add('active');
+        }
+
+        function closeLogoutModal() {
+            const modal = document.getElementById('logoutModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        function confirmLogout() {
+            localStorage.removeItem('inksight_session');
+            closeLogoutModal();
+            showToast('You have been signed out', 2000);
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 500);
+        }
+
+        // ── Session summary shown after last flashcard ──
+        function showSessionSummary() {
+            const total = sessionCorrect + sessionIncorrect;
+            const pct = total > 0 ? Math.round((sessionCorrect / total) * 100) : 0;
+            const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '👍' : '📚';
+            const colour = pct >= 80 ? '#166534' : pct >= 60 ? '#854d0e' : '#991b1b';
+            const bgCol = pct >= 80 ? '#dcfce7' : pct >= 60 ? '#fef9c3' : '#fee2e2';
+            const content = document.getElementById('flashcardContent');
+            if (!content) return;
+            content.innerHTML = `
+                <div style="text-align:center;padding:1.5rem 1rem;">
+                    <div style="font-size:2.5rem;margin-bottom:0.75rem;">${emoji}</div>
+                    <h3 style="color:var(--ruby);margin-bottom:0.5rem;">Session Complete!</h3>
+                    <div style="background:${bgCol};color:${colour};border-radius:12px;padding:1rem;margin:1rem 0;">
+                        <div style="font-size:2rem;font-weight:700;">${pct}%</div>
+                        <div style="font-size:0.85rem;">${sessionCorrect} / ${total} correct</div>
+                    </div>
+                    <p style="font-size:0.8rem;color:var(--stone);margin-bottom:1rem;">
+                        ${pct >= 80 ? 'Excellent work! Keep it up.' : pct >= 60 ? 'Good effort — review the ones you missed.' : 'Keep practising — re-read the page and try again.'}
+                    </p>
+                    <button class="btn btn-primary btn-sm" style="width:100%;" onclick="restartSession()">
+                        <i class="fas fa-redo"></i> Try Again
+                    </button>
+                    <button class="btn btn-secondary btn-sm" style="width:100%;margin-top:0.5rem;" onclick="generateFlashcards()">
+                        <i class="fas fa-sync-alt"></i> New Set
+                    </button>
+                </div>
+            `;
+        }
+
+        function restartSession() {
+            sessionCorrect = 0;
+            sessionIncorrect = 0;
+            currentFlashcardIndex = 0;
+            flashcards.forEach(c => { delete c._answered; delete c._shuffledOptions; });
+            renderCurrentFlashcard();
+        }
+
+        // ============ AUTH & INIT ============
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadUserData();
+            loadBookFromUrl();
+        });
+
+        function checkAuth() {
+            const session = localStorage.getItem('inksight_session');
+            if (!session) {
+                window.location.href = 'index.html';
+                return;
+            }
+            currentUser = JSON.parse(session);
+        }
+
+        function loadUserData() {
+            // Update UI with user info if needed
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            if (navLinks) {
+                navLinks.classList.toggle('active');
+            }
+        }
+
+        // ============ BOOK LOADING ============
+        async function loadBookFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookId = urlParams.get('book') || 'thinkjava2';
+            const page = parseInt(urlParams.get('page')) || 1;
+            
+            try {
+                // Get full book details including chapters from /books/{bookId}
+                const bookResponse = await axios.get(`${API_BASE_URL}/books/${bookId}`);
+                currentBook = bookResponse.data;
+                
+                if (currentBook) {
+                    document.getElementById('bookTitle').textContent = currentBook.title;
+                    loadTOC();
+                    await loadPage(page);
+                    
+                    if (typeof ui !== 'undefined' && ui) try { ui.unlockFirstRead(); } catch(e) {}
+                }
+            } catch (error) {
+                console.error('Error loading book:', error);
+                document.getElementById('pageContent').innerHTML = '<p>Failed to load book. Please try again.</p>';
+            }
+        }
+
+        function loadTOC() {
+            const tocList = document.getElementById('chapterList');
+            if (!currentBook.chapters || currentBook.chapters.length === 0) {
+                tocList.innerHTML = '<div class="loading">No chapters found</div>';
+                return;
+            }
+            
+            tocList.innerHTML = currentBook.chapters.map(ch => `
+                <div class="chapter-item" onclick="goToPage(${ch.start_page})">
+                    <span class="chapter-title">${escapeHtml(ch.title)}</span>
+                    <span class="chapter-pages">p.${ch.start_page}</span>
+                </div>
+            `).join('');
+        }
+
+        async function loadPage(pageNum) {
+            try {
+                const response = await axios.get(`${API_BASE_URL}/books/${currentBook.id}/pages/${pageNum}`);
+                const page = response.data;
+                
+                document.getElementById('pageContent').innerHTML = formatContent(page.content);
+                document.getElementById('chapterName').textContent = page.chapter_title || 'Reading';
+                document.getElementById('jumpToPage').value = pageNum;
+                document.getElementById('jumpToPage').max = currentBook.total_pages;
+                
+                document.getElementById('prevBtn').disabled = !page.prev_page;
+                document.getElementById('nextBtn').disabled = !page.next_page;
+                
+                currentPage = pageNum;
+                
+                // Update progress
+                if (typeof ui !== 'undefined' && ui) {
+                    try { ui.updateReadingProgress(currentBook.id, pageNum, currentBook.total_pages); } catch(e) {}
+                    document.getElementById('progressSection').style.display = 'block';
+                }
+                
+                // Update URL without reload
+                const url = new URL(window.location);
+                url.searchParams.set('page', pageNum);
+                window.history.replaceState({}, '', url);
+                
+                // Update active chapter in TOC
+                document.querySelectorAll('.chapter-item').forEach((item, i) => {
+                    const ch = currentBook.chapters[i];
+                    if (ch) {
+                        item.classList.toggle('active', ch.start_page <= pageNum && ch.end_page >= pageNum);
+                    }
+                });
+                
+            } catch (error) {
+                document.getElementById('pageContent').innerHTML = '<p>Failed to load page. Please try again.</p>';
+            }
+        }
+
+        function formatContent(content) {
+            if (!content || content.length < 10) {
+                return '<p style="color: var(--stone); font-style: italic;">[This page contains figures or diagrams]</p>';
+            }
+            
+            const paragraphs = content.split(/\n\s*\n/).filter(p => p.trim());
+            return paragraphs.map(p => {
+                p = p.trim();
+                if (p.length < 100 && (p.toUpperCase() === p || p.match(/^(Chapter|Section|\d+\.)/))) {
+                    return `<h2 style="color: var(--ruby); margin: 1rem 0 0.5rem;">${escapeHtml(p)}</h2>`;
+                }
+                return `<p>${escapeHtml(p)}</p>`;
+            }).join('');
+        }
+
+        // ============ PAGE NAVIGATION ============
+        function prevPage() {
+            if (currentPage > 1) loadPage(currentPage - 1);
+        }
+
+        function nextPage() {
+            if (currentPage < currentBook.total_pages) loadPage(currentPage + 1);
+        }
+
+        function goToPage(pageNum) {
+            loadPage(pageNum);
+        }
+
+        function jumpToPage() {
+            const page = parseInt(document.getElementById('jumpToPage').value);
+            if (page >= 1 && page <= currentBook.total_pages) {
+                loadPage(page);
+            }
+        }
+
+        // ============ FLASHCARD PANEL ============
+        function openFlashcardPanel() {
+            const panel = document.getElementById('flashcardPanel');
+            if (panel) panel.classList.add('open');
+            if (flashcards && flashcards.length > 0) {
+                renderCurrentFlashcard();
+            }
+        }
+
+        function closeFlashcardPanel() {
+            const panel = document.getElementById('flashcardPanel');
+            if (panel) {
+                panel.classList.remove('open');
+            }
+        }
+
+        async function generateFlashcards() {
+            const content = document.getElementById('flashcardContent');
+            content.innerHTML = '<div class="loading"><div class="spinner"></div><p>Generating flashcards...</p></div>';
+            
+            try {
+                const response = await axios.get(`${API_BASE_URL}/flashcards/page/${currentBook.id}/${currentPage}?num_flashcards=5`);
+                flashcards = response.data.flashcards || [];
+                
+                sessionCorrect = 0;
+                sessionIncorrect = 0;
+                currentFlashcardIndex = 0;
+
+                if (flashcards.length === 0) {
+                    content.innerHTML = `
+                        <div style="text-align: center; padding: 2rem;">
+                            <i class="fas fa-clone" style="font-size: 2rem; color: var(--stone); margin-bottom: 1rem; display: block;"></i>
+                            <p>No flashcards generated for this page.</p>
+                            <p style="font-size: 0.8rem; margin-top: 0.5rem;">Try a different page with more content.</p>
+                        </div>
+                    `;
+                } else {
+                    renderCurrentFlashcard();
+                }
+            } catch (error) {
+                content.innerHTML = `
+                    <div style="text-align: center; padding: 2rem;">
+                        <i class="fas fa-exclamation-circle" style="font-size: 2rem; color: var(--error); margin-bottom: 1rem; display: block;"></i>
+                        <p>Failed to generate flashcards.</p>
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">${error.response?.data?.detail || error.message}</p>
+                        <button class="btn btn-primary btn-sm" onclick="generateFlashcards()" style="margin-top: 1rem;">Retry</button>
+                    </div>
+                `;
+            }
+        }
+
+        function renderCurrentFlashcard() {
+            const content = document.getElementById('flashcardContent');
+            if (!flashcards.length) return;
+
+            const card = flashcards[currentFlashcardIndex];
+
+            if (!card._shuffledOptions) {
+                const opts = [card.correct_answer, ...card.distractors];
+                for (let i = opts.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [opts[i], opts[j]] = [opts[j], opts[i]];
+                }
+                card._shuffledOptions = opts;
+            }
+            const shuffled = card._shuffledOptions;
+
+            const diffColour = card.difficulty === 'easy'
+                ? '#dcfce7' : card.difficulty === 'hard' ? '#fee2e2' : '#fef9c3';
+            const diffText = card.difficulty === 'easy'
+                ? '#166534' : card.difficulty === 'hard' ? '#991b1b' : '#854d0e';
+
+            const scoreHtml = (sessionCorrect + sessionIncorrect > 0)
+                ? `<span style="font-size:0.7rem;color:var(--stone);margin-left:0.5rem;">
+                       ✓ ${sessionCorrect} / ${sessionCorrect + sessionIncorrect} correct
+                   </span>`
+                : '';
+
+            const optionHtml = shuffled.map((opt, idx) => `
+                <div class="flashcard-option"
+                     data-idx="${idx}"
+                     onclick="selectFlashcardOption(this)">
+                    ${escapeHtml(opt)}
+                </div>
+            `).join('');
+
+            content.innerHTML = `
+                <div style="margin-bottom:0.75rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                    <span style="background:var(--ruby-pale);padding:0.2rem 0.6rem;border-radius:20px;font-size:0.7rem;">
+                        ${currentFlashcardIndex + 1} / ${flashcards.length}
+                    </span>
+                    <span style="background:${diffColour};color:${diffText};padding:0.2rem 0.6rem;border-radius:20px;font-size:0.7rem;font-weight:600;">
+                        ${(card.difficulty || 'medium').toUpperCase()}
+                    </span>
+                    ${scoreHtml}
+                </div>
+
+                <div class="flashcard">
+                    <div class="flashcard-question">${escapeHtml(card.question)}</div>
+                    <div class="flashcard-options" id="fcOptions">${optionHtml}</div>
+                </div>
+
+                ${card.context ? `
+                <div style="margin:0.75rem 0;padding:0.6rem 0.75rem;background:var(--ruby-pale);border-radius:8px;font-size:0.75rem;color:var(--broome);font-style:italic;line-height:1.5;">
+                    ${escapeHtml(card.context.substring(0, 180))}${card.context.length > 180 ? '…' : ''}
+                </div>` : ''}
+
+                <div class="flashcard-nav">
+                    <button class="btn btn-secondary btn-sm" onclick="prevFlashcard()" ${currentFlashcardIndex === 0 ? 'disabled' : ''}>
+                        <i class="fas fa-chevron-left"></i> Prev
+                    </button>
+                    <button class="btn btn-secondary btn-sm" onclick="nextFlashcard()" ${currentFlashcardIndex === flashcards.length - 1 ? 'disabled' : ''}>
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <button class="btn btn-primary btn-sm" style="width:100%;margin-top:1rem;" onclick="generateFlashcards()">
+                    <i class="fas fa-sync-alt"></i> New Set
+                </button>
+            `;
+        }
+
+        function selectFlashcardOption(element) {
+            const card = flashcards[currentFlashcardIndex];
+            const idx = parseInt(element.dataset.idx);
+            const selected = card._shuffledOptions[idx];
+            const correct = card.correct_answer;
+            const isCorrect = selected === correct;
+
+            if (!card._answered) {
+                card._answered = true;
+                if (isCorrect) { sessionCorrect++; } else { sessionIncorrect++; }
+            }
+
+            const options = document.querySelectorAll('#fcOptions .flashcard-option');
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+                const optText = card._shuffledOptions[parseInt(opt.dataset.idx)];
+                if (optText === correct) {
+                    opt.classList.add('correct');
+                } else if (opt === element && !isCorrect) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            if (isCorrect) {
+                showToast(' Correct! Well done!', 2000);
+            } else {
+                showToast(' Incorrect — correct answer highlighted above', 3000);
+            }
+
+            if (currentFlashcardIndex < flashcards.length - 1) {
+                setTimeout(() => nextFlashcard(), 1400);
+            } else {
+                setTimeout(() => showSessionSummary(), 1600);
+            }
+        }
+
+        function prevFlashcard() {
+            if (currentFlashcardIndex > 0) {
+                currentFlashcardIndex--;
+                renderCurrentFlashcard();
+            }
+        }
+
+        function nextFlashcard() {
+            if (currentFlashcardIndex < flashcards.length - 1) {
+                currentFlashcardIndex++;
+                renderCurrentFlashcard();
+            }
+        }
+
+        // ============ SUMMARY ============
+        async function generateSummary() {
+            const modal = document.getElementById('summaryModal');
+            const overlay = document.getElementById('modalOverlay');
+            const content = document.getElementById('summaryContent');
+            
+            content.innerHTML = '<div class="loading"><div class="spinner"></div><p>Generating summary...</p></div>';
+            modal.classList.add('open');
+            overlay.classList.add('open');
+            
+            try {
+                const response = await axios.get(`${API_BASE_URL}/summarize/page/${currentBook.id}/${currentPage}?format_output=true`);
+                const data = response.data;
+                
+                if (data.formatted) {
+                    content.innerHTML = `<div style="white-space: pre-line;">${escapeHtml(data.formatted)}</div>`;
+                } else {
+                    content.innerHTML = `
+                        <div class="insight-card">
+                            <strong>Summary:</strong>
+                            <p>${escapeHtml(data.summary)}</p>
+                        </div>
+                        ${data.key_concepts && data.key_concepts.length ? `
+                            <div class="insight-card">
+                                <strong>Key Concepts:</strong>
+                                <ul style="margin-top: 0.5rem; list-style: none;">
+                                    ${data.key_concepts.map(c => `<li>• <strong>${escapeHtml(c.concept)}</strong>: ${escapeHtml(c.explanation)}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+                        ${data.learning_objectives && data.learning_objectives.length ? `
+                            <div class="insight-card">
+                                <strong>Learning Objectives:</strong>
+                                <ul style="margin-top: 0.5rem;">
+                                    ${data.learning_objectives.map(obj => `<li>${escapeHtml(obj)}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+                    `;
+                }
+            } catch (error) {
+                content.innerHTML = `
+                    <div style="text-align: center;">
+                        <i class="fas fa-exclamation-circle" style="font-size: 2rem; color: var(--error); margin-bottom: 1rem;"></i>
+                        <p>Failed to generate summary.</p>
+                        <button class="btn btn-primary btn-sm" onclick="generateSummary()">Retry</button>
+                    </div>
+                `;
+            }
+        }
+
+        function closeSummary() {
+            const modal = document.getElementById('summaryModal');
+            const overlay = document.getElementById('modalOverlay');
+            if (modal) modal.classList.remove('open');
+            if (overlay) overlay.classList.remove('open');
+        }
+
+        // ============ STORYGRAPH ============
+        function openStoryGraph() {
+            window.open(`storygraph.html?book=${currentBook.id}&page=${currentPage}`, '_blank');
+        }
+
+        // ============ UTILITIES ============
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+            if (e.key === 'Escape') {
+                closeFlashcardPanel();
+                closeSummary();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                if (e.key === 'ArrowLeft') prevPage();
+                if (e.key === 'ArrowRight') nextPage();
+            } else if (e.key.toLowerCase() === 's') {
+                generateSummary();
+            } else if (e.key.toLowerCase() === 'f') {
+                const panel = document.getElementById('flashcardPanel');
+                if (panel && panel.classList.contains('open')) {
+                    closeFlashcardPanel();
+                } else {
+                    openFlashcardPanel();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

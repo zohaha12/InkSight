@@ -1,0 +1,1887 @@
+
+
+---PAGE_1---
+
+1. Preface
+2. Author Acknowledgements
+3. Orientation and Syllabus
+4. Sharing/Rating Connexions Materials
+5. 1. Introduction to Programming
+1. Systems Development Life Cycle
+2. Bloodshed Dev-C++ 5 Compiler/IDE
+3. Modularization and C++ Program Layout
+4. Practice 1: Introduction to Programming
+6. 2. Program Planning & Design
+1. Program Design
+2. Pseudocode
+3. Test Data
+4. Practice 2: Program Planning & Design
+7. 3. Data & Operators
+1. Data T ypes in C++
+2. Identifier Names
+3. Constants and V ariables
+4. Data Manipulation
+5. Assignment Operator
+6. Arithmetic Operators
+7. Data T ype Conversions
+8. Practice 3: Data & Operators
+8. 4. Often Used Data T ypes
+1. Integer Data T ype
+2. Floating-Point Data T ype
+3. String Data T ype
+4. Arithmetic Assignment Operators
+5. Lvalue and Rvalue
+6. Integer Division and Modulus
+7. Practice 4: Often Used Data T ypes
+
+
+---PAGE_2---
+
+9. 5. Integrated Development Environment
+1. Integrated Development Environment
+2. Standard Input and Output
+3. Compiler Directives
+4. Practice 5: Integrated Development Environment
+10. 6. Program Control Functions
+1. Pseudocode Examples for Functions
+2. Hierarchy or Structure Chart
+3. Program Control Functions
+4. Void Data T ype
+5. Documentation and Making Source Code Readable
+6. Practice 6: Program Control Functions
+11. 7. Specific T ask Functions
+1. Specific T ask Functions
+2. Global vs Local Data Storage
+3. Using a Header File for User Defined Specific T ask
+Functions
+4. Practice 7: Specific T ask Functions
+12. 8. Standard Libraries
+1. Standard Libraries
+2. Practice 8: Standard Libraries
+13. 9. Character Data, Sizeof, T ypedef, Sequence
+1. Character Data T ype
+2. Sizeof Operator
+3. Typedef - An Alias
+4. Sequence Operator
+5. Practice 9: Character Data, Sizeof, T ypedef, Sequence
+14. 10. Introduction to Structured Programming
+1. Structured Programming
+2. Pseudocode Examples for Control Structures
+3. Flowcharting
+4. Practice 10: Introduction to Structured Programming
+
+
+---PAGE_3---
+
+15. 11. Two W ay Selection
+1. If Then Else
+2. Boolean Data T ype
+3. Relational Operators
+4. Compound Statement
+5. Practice 1 1: Two W ay Selection
+16. 12. Multiway Selection
+1. Nested If Then Else
+2. Logical Operators
+3. Case Control Structure
+4. Branching Control Structures
+5. Practice 12: Multiway Selection
+17. 13. T est After Loops
+1. Do While Loop
+2. Flag Concept
+3. Assignment vs Equality within C++
+4. Repeat Until Loop
+5. Practice 13: T est After Loops
+18. 14. T est Before Loops
+1. Increment and Decrement Operators
+2. While Loop
+3. Practice 14: T est Before Loops
+19. 15. Counting Loops
+1. For Loop
+2. Circular Nature of the Integer Data T ype Family
+3. Formatting Output
+4. Nested For Loops
+5. Practice 15: Counting Loops
+20. 16. String Class, Unary Positive and Negative
+1. String Class within C++
+2. Unary Positive and Negative Operators
+3. Practice 16: String Class, Unary Positive and Negative
+
+
+---PAGE_4---
+
+21. 17. Conditional Operator and Recursion
+1. Conditional Operator
+2. Recursion vs Iteration
+3. Practice 17: Conditional Operator and Recursion
+22. 18. Introduction to Arrays
+1. Array Data T ype
+2. Array Index Operator
+3. Displaying Array Members
+4. Practice 18: Introduction to Arrays
+23. 19. File I/O and Array Functions
+1. File Input and Output
+2. Arrays and Functions
+3. Loading an Array from a File
+4. Math Statistics with Arrays
+5. Practice 19: File I/O and Array Functions
+24. 20. More Array Functions
+1. Finding a Specific Member of an Array
+2. Sorting an Array
+3. Practice 20: More Array Functions
+25. 21. More on T ypedef
+1. Versatile Code with T ypedef
+2. Practice 21: More on T ypedef
+26. 22. Pointers
+1. Address Operator
+2. Parameter Passing by Reference
+3. Pointer Data T ype
+4. Indirection Operator
+5. Practice 22: Pointers
+27. 23. More Arrays & Compiler Directives
+1. Multidimensional Arrays
+2. Conditional Compilation
+3. Practice 23: More Arrays & Compiler Directives
+
+
+---PAGE_5---
+
+28. 24. OOP & HPC
+1. Object Oriented Programming
+2. Understanding High Performance Computing
+3. Practice 24: OOP & HPC
+29. Review Materials
+1. Review: Foundation T opics Group: 1-5
+2. Review: Modular Programming Group: 6-9
+3. Review: Structured Programming Group: 10-16
+4. Review: Intermediate T opics Group: 17-21
+5. Review: Advanced T opics Group: 22-24
+30. Appendix
+1. Abbreviated Precedence Chart for C++ Operators
+2. C++ Reserved Keywords
+3. ASCII Character Set
+4. Show Hide File Extensions
+5. Academic or Scholastic Dishonesty
+6. Successful Learning Skills
+7. Study Habits that Build the Brain
+
+
+---PAGE_6---
+
+Preface
+This module introduces the Connexions online textbook/collection
+"Programming Fundamentals - A Modular Structured Approach using C++"
+by Kenneth Leroy Busbee.
+About this T extbook/Collection
+Programming Fundamentals – A Modular Structur ed Appr oach using
+C++
+Programming Fundamentals - A Modular Structured Approach using C++
+is written by Kenneth Leroy Busbee, a faculty member at Houston
+Community College in Houston, T exas. The materials used in this
+textbook/collection were developed by the author and others as independent
+modules for publication within the Connexions environment. Programming
+fundamentals are often divided into three college courses:
+Modular/Structured, Object Oriented and Data Structures. This
+textbook/collection covers the first of those three courses.
+On January 10, 2013 V ersion 1.22 was created with the modules that make
+up the collection "fixed" to the their current versions. This will allow
+Version 1.22 to remain static with the modules as of that date.
+The collection is going to be revised with a dif ferent or ganization of
+chapters along with updated modules to handle C++, Java and C#
+programming languages. The next version of the collection will have
+significant changes.
+Connexions Learning Modules
+The learning modules of this textbook/collection were written as
+standalone  modules. Students using a collection of modules as a textbook
+will usually view it contents by reading the modules sequentially as
+presented by the author of the collection.
+
+
+---PAGE_7---
+
+However , the majority of readers of these modules will find them as a result
+of an Internet search. The Connexions Project allows the author of a module
+to create web links to other Connexions modules and Internet locations.
+These links are shown when viewing materials on-line and are categorized
+into three types: Example, Prerequisite and Supplemental. The importance
+of each link is numbered from 1 to 3 by the author . When viewing the
+module each links shows a three part box with yellow or white rectangles.
+All three yellow means it is a strongly r elated link . As the yellow
+decreases the importance decreases.
+Students using this collection for a college course should note that all of the
+Prerequisite links  within the modules will be modules that student should
+have already read and most of the Supplemental links  will be modules that
+the student will read shortly . Thus, students should use Prerequisite links for
+review as needed and not be overly concerned about viewing all of the
+Supplemental links at the first reading of this textbook/collection.
+Conceptual Appr oach
+The learning modules of this textbook/collection were, for the most part,
+written without consideration of a specific programming language. In many
+cases the C++ language is discussed as part of the explanation of the
+concept. Often the examples used for C++ are exactly the same for the Java
+programming language. However , some modules were written specifically
+for the C++ programming language. This could not be avoided as the C++
+language is used in conjunction with this textbook/collection by the author
+in teaching college courses.
+Bloodshed Dev-C++ 5 Compiler/IDE
+This open source compiler/IDE (Integrated Development Environment) was
+used to develop the demonstration source code files provided within the
+modules of this textbook/collection. The compiler/IDE is presented to the
+student in the second module of Chapter 1, with instructions for
+
+
+---PAGE_8---
+
+downloading, installing and using the compiler/IDE. A more complete
+explanation of the IDE along with demonstration source code listings with
+errors is presented in first module of Chapter 5. All of the source code files
+provided in this textbook/collection contain only ANSI standard C++ code
+and should work on any standard C++ compiler like Microsoft V isual
+Studio (which includes C++), Microsoft V isual C++ Express or Borland
+C++ Builder .
+Instructor Materials
+Encrypted instructor materials are available in a module that is not part of
+this collection. It’ s title: Instructor Materials for: Programming
+Fundamentals - A Modular Structured Approach using C++ is available at:
+http://cnx.or g/content/m34529/latest/  and the encryption code is only
+available to educational institutional faculty that are considering adoption of
+this collection as a textbook.
+About Connexions
+Connexions Modular Content
+The Connexions Project http://cnx.or g is part of the Open Educational
+Resour ces (OER)  movement dedicated to providing high quality learning
+materials free online, free in printable PDF format, and at low cost in bound
+volumes through print-on-demand publishing. This textbook is one of many
+collections available to Connexions users. Each collection  is composed of a
+number of re-usable learning modules written in the Connexions XML
+markup language. Each module may also be re-used (or 're-purposed') as
+part of other collections and may be used outside of Connexions.
+Re-use and Customization
+
+
+---PAGE_9---
+
+The Creative Commons (CC) Attribution license  applies to all Connexions
+modules. Under this license, any Connexions module  may be used or
+modified for any purpose as long as proper attribution to the original
+author(s) is maintained. Connexions' authoring tools make re-use (or re-
+purposing) easy . Therefore, instructors anywhere are permitted to create
+customized versions of this textbook by editing modules, deleting unneeded
+modules, and adding their own supplementary modules. Connexions'
+authoring tools keep track of these changes and maintain the CC license's
+required attribution to the original authors. This process creates a new
+collection that can be viewed online, downloaded as a single PDF file, or
+ordered in any quantity by instructors and students as a low-cost printed
+textbook.
+Read the book online, print the PDF , or buy a copy of the book.
+To browse this textbook online, visit the collection home page. Y ou will
+then have three options.
+1. You may view the collection modules on-line by clicking on the "Start
+>>" link, which takes you to the first module in the collection. Y ou can
+then navigate to the next module using "NEXT >>" and through the
+subsequent modules by using the "<< PREVIOUS | NEXT >>" button
+that is towards the upper right to move forward and backward in the
+collection. Y ou can jump to any module in the collection by clicking
+on that module's title in the "T ABLE OF CONTENTS" box on the left
+side of the window . If these contents are hidden, make them visible by
+clicking on the small triangle to the right of the "T ABLE OF
+CONTENTS". Chapters also have a small triangle to show or hide
+contents.
+2. You may obtain a PDF of the entire textbook to print or view of fline
+by clicking on the "Download PDF" link in the "Content Actions" box.
+3. You may order a bound copy of the collection (for a reasonable
+printing and shipping fee) by clicking on the "Order printed copy"
+button.
+
+
+---PAGE_10---
+
+Connexions PDF Conversion Pr oblems
+Buying a copy of the textbook/collection is basically sending the PDF file
+to a printing service that has a contract with the Connexions project. There
+are several known printing problems and the Connexions Project is aware
+of them and seeking a solution. In the mean time, be aware that quirks exist
+for printed PDF materials. A description of the known problems are:
+1. When it converts an "Example" the PDF displays the first line of an
+example properly but indents the remaining lines of the example. This
+problem occurs for the printing of a book (because it prints a PDF) and
+downloading either a module or a textbook/collection as a PDF .
+2. Chapter numbering has been added to the on-line T able of Contents.
+This will make it easier for students to quickly get to the chapter
+reading materials. However this creates a "double" chapter numbering
+within the textbook/collection’ s PDF and custom printing formats.
+3. Within C++ there are three operators that do not convert properly to
+PDF format.
+decrement -- which is two minus signs
+insertion << which is two less than signs
+extraction >> which is two greater than signs
+Rating Connexion Modules
+A rating feature was added during 2009 for Connexions modules. It will not
+be useful until more people rate modules within the Connexions repository .
+If a module is rated by several people, it can be used as a measur e of
+
+
+---PAGE_11---
+
+quality . Thus, your participation in rating modules is welcomed and helps
+others determine the quality of the educational materials being viewed.
+In order to rate modules you must have a Connexions account. Three (3)
+modules have been added to the preface series of modules for this
+collection. They explain why and how to create a Connexions account and
+how to rate a Connexions module.
+
+
+---PAGE_12---
+
+Author Acknowledgements
+This module contains the author acknowledgements for the "Programming
+Fundamentals - A Modular Structured Approach using C++"
+textbook/collection.
+I wish to acknowledge the many people who have helped me and have
+encouraged me in this project.
+1. Mr. Abass Alamnehe, who is a fellow faculty member at Houston
+Community College. He has encouraged the use of Connexions as an
+"open source" publishing concept. His comments on several modules
+have led directly to the improvement of the materials in this
+textbook/collection.
+2. The hundreds (most likely a thousand plus) students that I have taken
+programming courses that I have taught since 1984. The languages
+include: COBOL, main frame IBM assembly , Intel assembly , Pascal,
+"C" and "C++". They have often suggested that I write my own book
+because they thought that I was explaining the subject matter better
+than the author of the textbook that we were using. Little did my
+students understand that directly or indirectly they aided in the
+improvement of the materials from which I taught as well as
+improving me as a teacher .
+3. To my future students and all those that will use this
+textbook/collection. They will provide suggestions for improvement as
+well as being the thousand eyes identifying the hard to find typos, etc.
+4. My wife, Carol, who supports me in all that I do. She has tolerated the
+many hours that I have spent in concentration on developing the
+modules that comprise this work. W ithout her support, this work
+would not have happened.
+
+
+---PAGE_13---
+
+Orientation and Syllabus
+An orientaiton to the textbook/collection "Programming Fundamentals - A
+Modular Structured Approach using C++" when used as a course.
+Orientation
+Textbook/Collection Layout
+The approach of this course will be to take the student through a
+progression of materials that will allow the student to develop the skills of
+programming. The basic unit of study is a Connexions module. Several
+modules are collected into a chapter . The chapters are divided into five
+groups.
+Group T itle Chapters Modules
+Pre-Chapter Items N/A 4
+Foundation T opics 1-5 27
+Modular Programming 6-9 17
+Structured Programming 10-16 30
+Intermediate T opics 17-21 17
+Advanced T opics 22-24 11
+Review Materials N/A 5
+Appendix N/A 7
+
+
+---PAGE_14---
+
+Total Modules N/A 118
+Some professors using this textbook/collection might decide to eliminate
+certain modules or chapters. Some may eliminate the entire Advanced
+Topics group. Other professors may choose to add additional study
+materials. The advantage of this textbook/collection is that it may be
+adapted by professors to suit the needs of their students.
+Chapter Layout
+Each chapter will usually flow from:
+1. One or more Connexions modules built for independent delivery .
+2. A Connexions Practice module built specifically for this
+textbook/collection.
+As you proceed with the Connexions modules that comprise a chapter , you
+should:
+Complete any tasks/demos that require downloading items.
+Do any exercises.
+Create 3x5 study cards for all definitions. When this material is used as
+a textbook for a course the definitions are to be memorized. Confirm
+this with your professor .
+As you start the Practice module you will usually encounter:
+Learning Objectives
+Memory Building Activities aka MBAs Link – These could consist of
+any of the following types of interactive computer activities: flash
+card, crossword puzzle, seek a word, drag n drop, labeling, ordering or
+sorting. When the materials are used as a textbook for a course, it is
+imperative that students do a variety of repetitive activities in order to
+memorize basic course material. Besides, have fun learning.
+Exercises – In addition to any exercises within the study modules that
+you completed before the practice module, there will be at least one
+
+
+---PAGE_15---
+
+exercise for students to complete.
+Miscellaneous Items – These will exist for some of the chapters.
+Lab Assignment – Usually , completed on one's own ef forts. Review
+the instructions/restrictions from your professor/teacher if using this
+for a high school or college credit course.
+Problems – The intent of this activity is for students to formulate their
+own answers. Thus, solutions to the problems will not be provided.
+When the materials are used as a textbook for a course, the
+professor/teacher may assign students to a "Study Group" or let
+students form study groups to discuss their solutions with each other . If
+you are using this for a high school or college credit course, verify that
+you may work as team at solving the problems. This type of approved
+activity is called "authorized collusion" and is not a violation of
+"Academic or Scholastic Dishonesty" rules.
+A professor using this textbook/collection/course will most likely have
+additional lab assignments, quizzes and exams that would be used in
+calculating your grade.
+Connexions Module Reading List
+The modules in this textbook/collection have had content reviewed and are
+believed to be suf ficient, thus no additional textbook is r equir ed.
+However , some students desire additional references or reading. The author
+has used several textbooks over the years for teaching "COSC1436 –
+Programming Fundamentals I" course at Houston Community College and
+at the Community College of Qatar . A reading reference list has been
+prepared and includes references for the following textbooks:
+1. Starting Out with C++ Early Objects, by: T ony Gaddis et. al., 7
+Edition, International Edition, ISBN: 978-0-13-137714-1
+2. Starting Out with C++ Early Objects, by: T ony Gaddis et. al., 6
+Edition, ISBN: 0-321-51238-3
+3. Starting Out with C++ Early Objects, by: T ony Gaddis et. al., 5
+Edition, ISBN: 0-321-38348-6th
+th
+th
+
+
+---PAGE_16---
+
+4. Computer Science – A structured Approach using C++, by: Behrouz
+A. Forouzan et. al., 2  Edition, ISBN: 0-534-37480-8
+These textbooks are typically available in the used textbook market at a
+reasonable price. Y ou may use any one of the three books. If you acquire
+one of the above optional  traditional textbooks, you may want to download
+and store the following file to your storage device (disk drive or flash drive)
+in an appropriate folder .
+Download from Connexions:
+Connexions_Module_Reading_List_col10621.pdf
+Syllabus
+The syllabus for a course that is for credit will be provided by your specific
+course professor . If you are using this textbook/collection for non-credit as
+self-study , we have some suggestions:
+1. Plan regular study periods
+2. Review the three (3) Pre-Chapter Items modules
+3. Review the last four (4) modules in the Appendix
+4. Proceed with Chapter 1 going through all 24 chapters
+5. Do all of the demo programs as you encounter them
+6. Memorize all of the terms and definitions
+7. Do all lab assignments
+8. Prepare answers to all of the problems in the Practice modules
+9. At the end of every section, do the Review module
+These is no magic way to learn about computer programming other than to
+immerse yourself into regular study and study includes mor e than casual
+reading . To help you keep track of your study , we have included a check
+off list for the textbook/collection.nd
+
+
+---PAGE_17---
+
+Check Description # Modules
+Pre-Chapter Items 4
+Last four Appendix Items 4
+Chapters 1 to 5 27
+Review Materials for 1 to 5 1
+Chapters 6 to 9 17
+Review Materials for 6 to 9 1
+Chapters 10 to 16 30
+Review Materials for 10 to 16 1
+Chapters 17 to 21 17
+Review Materials for 17 to 21 1
+Chapters 22 to 24 11
+Review Materials for 22 to 24 1
+First three Appendix Items 3
+N/A Total Modules 118
+
+
+---PAGE_18---
+
+Sharing/Rating Connexions Materials
+How to share Connexions modules and collections.
+Historical Rating System
+At one time within Connexions there was a five (5) star rating system
+provided within each Connexions module. This feature was not often used
+and was discontinued.
+Sharing Connexions Materials
+The five (5) star rating feature was replaced with several ways for users of
+Connexions materials to share with others. A vailable at the top and bottom
+of each module or collection are:
+Google’ s “+1”
+Facebook’ s “Like”
+twitter ’s “Tweet”
+
+
+---PAGE_19---
+
+Sharing Connexions Materials
+
+
+
+---PAGE_20---
+
+Systems Development Life Cycle
+An overview of the Systems Development Life Cycle.
+Discussion
+The Systems Development Life Cycle  is the big picture of creating an
+information system that handles a major task (referred to as an application).
+The applications  usually consist of many programs. An example would be
+the Department of Defense supply system, the customer system used at
+your local bank, the repair parts inventory system used by car dealerships.
+There are thousands of applications that use an information system created
+just to help solve a business problem.
+Another example of an information system would be the "101 Computer
+Games" software you might buy at any of several retail stores. This is an
+entertainment application, that is we are applying the computer to do a task
+(entertain you). The software actually consists of many dif ferent programs
+(checkers, chess, tic tac toe, etc.) that were most likely written by several
+different programmers.
+Computer professionals that are in char ge of creating applications often
+have the job title of System Analyst . The major steps in creating an
+application include the following and start at Planning  step.
+
+
+---PAGE_21---
+
+During the Design  phase the System Analyst will document the inputs,
+processing and outputs of each program within the application. During the
+Implementation  phase programmers would be assigned to write the
+specific programs using a programming language decided by the System
+Analyst. Once the system of programs is tested the new application is
+installed for people to use. As time goes by , things change and a specific
+part or program might need repair . During the Maintenance  phase, it goes
+through a mini planning, analysis, design and implementation. The
+programs that need modification are identified and programmers change or
+repair those programs. After several years of use, the system usually
+becomes obsolete. At this point a major revision of the application is done.
+Thus the cycle repeats itself.Systems Development Life Cycle
+
+
+
+---PAGE_22---
+
+Definitions
+system analyst
+Computer professional in char ge of creating applications.
+applications
+An information system or collection of programs that handles a major
+task.
+life cycle
+Systems Development Life Cycle: Planning - Analysis - Design -
+Implementation - Maintenance
+implementation
+The phase of a Systems Development Life Cycle where the
+programmers would be assigned to write specific programs.
+
+
+---PAGE_23---
+
+Bloodshed Dev-C++ 5 Compiler/IDE
+An introduction to the Bloodshed Dev-C++ 5 compiler/IDE (Integrated
+Development Environment) listing the advantages of using an open source
+compiler that works on a flash drive. The software along with installation
+instructions and a test program are included.
+Introduction
+Microsoft and Borland are the two reputable names within the
+programming world for compilers. They sell compiler software for many
+programming languages. For the C++ programming language, the
+Microsoft V isual Studio which includes C++ and Borland C++ Builder are
+excellent compilers. Often with textbooks or free via the internet; you can
+get Microsoft’ s Visual C++ Express or Borland’ s Personal Edition version
+of a compiler . However , installing either of these compliers can be complex.
+Microsoft’ s Visual Studio compiler often creates a variety of installation
+problems (such as making sure the operating system and .net components
+are current) thus making it dif ficult for students to install at home. These
+compliers require you to build a project to encompass every program. Using
+a commercially sold compiler that professional programmers would
+consider using for project development is fine for professionals but often
+confusing to beginners. Eventually , if you are going to become a
+professional programmer , you will need to become familiar with the
+commercially sold compilers.
+We suggest that beginning students consider one of the easier to install
+compiler software packages for use in a programming fundamentals course.
+The best option we have found is an open sour ce compiler/IDE (Integrated
+Development Environment) named: Bloodshed Dev-C++ 5 compiler/IDE .
+open source
+Group development of source code for software that is made available
+to the public at no cost.
+Bloodshed Dev-C++ 5 compiler/IDE
+
+
+---PAGE_24---
+
+Advantages: Can be installed on W indows 95/98/NT/2000/XP operating
+systems. I have it installed on W indows V ista operating system, thus it can
+work with slower processors and almost any W indows operating system. It
+only requires about 80 MB of storage space (usually enough for the
+compiler with all of its files and storage room for several of your
+programs). It is very easy to install and easy to use.  Does not require the
+use of a "project"; thus individual source code files can be easily compiled.
+Disadvantages: W ould not normally be used by professional programmers,
+but is suf ficient for a beginning computer programming course and is a full-
+featured compiler/IDE.
+Unique Advantage:  Can be installed and run on a flash drive, thus giving
+the student the ability to work on their lab assignments on any computer
+that has a USB port. This can give the student portability , being able to do
+lab assignments at home, work, library , open lab, classroom, friend’ s house,
+etc.
+portability
+The ability to transport software on a flash drive and thus use it on
+various machines.
+Preparation befor e Installation
+Creating the Needed Folders and Sub-Folders
+You need to get the softwar e and a C++ source code  program that has been
+tested and is error free. Y ou will need about 80MB of storage space. W e
+suggest that you create two folders  on your hard drive or flash drive
+depending on which installation you choose. If on a flash drive create them
+at the root level of the drive. If on your home machine, you can use the
+folder area set up by the operating system for you as a user . Name them:
+Cpp_Software_Download
+Cpp_Source_Code_Files
+Within the Cpp_Source_Code_Files folder , create a sub-folder named:
+
+
+---PAGE_25---
+
+Compiler_T est
+To help you keep files or ganized, you will want to create other sub-folders
+for storing source code files. W e suggest you create at least two other sub-
+folder to be used with Connexions' related modules. W ithin the
+Cpp_Source_Code_Files, create sub-folders named:
+Demo_Programs
+Monitor_Header
+folder
+A named area for storage of documents or other files on a disk drive or
+flash drive.
+source code
+Any collection of statements or declarations written in some human-
+readable computer programming language.
+Getting the Softwar e
+The full version of the software is named: Dev-C++ 5.0 beta 9.2 (4.9.9.2)
+(9.0 MB) with Mingw/GCC 3.4.2 Y ou can either download it from
+Bloodshed or download the version as of 12/8/2008 that is stored on the
+Connexions web site. Store it in the Cpp_Software_Download folder you
+created. The software is approximately 9.1 MB and will take several
+minutes to download if you are using a dial-up modem connection.
+Note: The software has not significantly changed since 2007 and the
+Connexions version will be suf ficient for most users. The Bloodshed link
+requires some additional navigation to get to the software download. Thus,
+because it is significantly easier , we recommend that you download the
+software from the Connections web site.
+
+
+---PAGE_26---
+
+Link to Bloodshed: http://www .bloodshed.net/dev/devcpp.html
+Download from Connexions: devcpp-4.9.9.2_setup.exe
+Getting a C++ Sour ce Code File
+Listed below is a C++ source code file titled: Compiler_T est.cpp It has been
+prepared for Connexions web delivery . Download and store it in the
+Compiler_T est sub-folder you created. Y ou may need to right click on the
+link and select "Save T arget As" in order to download the file.
+Download from Connexions: Compiler_T est.cpp
+Installation Instructions for Bloodshed Dev-C++ 5
+compiler/IDE
+The V ersion 5 which is well tested (don’ t let the beta release scare you) and
+should work on a variety of machines and various Microsoft Operating
+systems including W indows 98, W indows 2000, W indows XP and
+Windows V ista. Below are installation instructions for installing it on a
+machine or installing it on a flash drive. W e don’ t suggest trying to switch
+between the machine drive and flash drive. If it is installed on the machine
+drive and you try installing it on a flash drive, it creates problems and will
+not work perperly . Either install it on the flash drive to gain your portability
+or install it on your machine.
+ Computer Installation Instructions
+1. Navigate to the Cpp_Software_Download folder and run the devcpp-
+4.9.9.2_setup.exe  software by double cliking on the filename.
+2. Use common sense and answer the installation prompts. NOTE THE
+FOLLOWING TWO ITEMS:
+3. When it gets to the "Choose Install Location" use the default software
+location of: C:\Dev-Cpp\  (or select the location you want to store the
+
+
+---PAGE_27---
+
+installed program but use the default unless you are familiar with
+installing software).
+4. When it asks: "Do you want to install Dev C++ for all users on this
+computer?" answer "Y es".
+5. After it installs, it will ask some "first time configuration" questions.
+Again, use common sense and answer the questions. NOTE THE
+FOLLOWING ITEM:
+6. Answer "No" to the retrieve information from header files.
+7. It will start your compiler/IDE with a "T ip of the day". W e suggest you
+check the box in the lower left and select "Close".
+8. Close your compiler/IDE by using the normal red "X" box. W e want to
+show you how to start your compiller normally .
+9. You start your compiler software similar to starting any software
+loaded on your machine ("Start" then "All Programs" then "Bloodshed
+Dev-C++" then "Dev-C++").
+10. On the menus at the top – Select "File" then "Open project or file" then
+navigate to where your source code file (Compiler_T est.cpp) is stored
+on your hard drive. See the suggested folder name above. Select the
+source code file and open it.
+11. You should see the source code listing. Press F9 key or select the
+"Execute" then "Compile & Run" from the menus at the top. A black
+screen box should appear and you answer questions appropriately to
+run the program. When you are done running your program the black
+screen box goes away .
+Flash Drive Installation Instructions
+1. Navigate to the Cpp_Software_Download folder and run the devcpp-
+4.9.9.2_setup.exe  software by double cliking on the filename.
+2. Use common sense and answer the installation prompts. NOTE THE
+FOLLOWING TWO ITEMS:
+3. When it gets to the "Choose Install Location" you can see that the
+default software location of: C:\Dev-Cpp\  however , it needs to be
+changed. Change the "Destination Directory" by selecting changing
+the default software location from: C:\Dev-Cpp\  to DriveLetter:\Dev-
+
+
+---PAGE_28---
+
+Cpp\  (where the DriveLetter is the drive that represents your flash
+drive).
+4. When it asks: "Do you want to install Dev C++ for all users on this
+computer?" answer "No".
+5. After it installs, it will ask some "first time configuration" questions.
+Again, use common sense and answer the questions. NOTE THE
+FOLLOWING ITEM:
+6. Answer "No" to the retrieve information from header files.
+7. It will start your compiler/IDE with a "T ip of the day". W e suggest you
+check the box in the lower left and select "Close".
+8. Close your compiler/IDE by using the normal red "X" box. W e want to
+show you how to start your compiller normally .
+9. To start your compiler software you navigate to the "Dev-Cpp" folder
+on your flash drive and select the "devcpp.exe" application. NOTE:
+When using the flash drive you should not try starting the compiler by
+double clicking on a C++ source code file. This method works on a
+machine installation but does not work on a flash drive installation.
+10. On the menus at the top – Select "File" then "Open project or file" then
+navigate to where your source code file (Compiler_T est.cpp) is stored
+on your flash drive. See the suggested folder name above. Select the
+source code file and open it.
+11. You should see the source code listing. Press F9 key or select the
+"Execute" then "Compile & Run" from the menus at the top. A black
+screen box should appear and you answer questions appropriately to
+run the program. When you are done running your program the black
+screen box goes away .
+
+
+---PAGE_29---
+
+Modularization and C++ Program Layout
+An introduction of the concepts of modular programming with a simple
+example of program control and specific task functions using a C++ source
+code listing. The general layout of a C++ program is described.
+Concept of Modularization
+One of the most important concepts of programming is the ability to group
+some lines of code into a unit that can be included in our program. The
+original wording for this was a sub-program. Other names include: macro,
+sub-routine, procedure, module and function. W e are going to use the term
+function  for that is what they are called in the two predominant
+programming languages of today: C++ and Java. Functions are important
+because they allow us to take lar ge complicated programs and to divide
+them into smaller manageable pieces. Because the function is a smaller
+piece of the overall program, we can concentrate on what we want it to do
+and test it to make sure it works properly . Generally functions fall into two
+categories:
+1. Program Contr ol - Functions used to simply sub divide and control
+the program. These functions are unique to the program being written.
+Other programs may use similar functions maybe even functions with
+the same name, but the content of the functions are almost always very
+different.
+2. Specific T ask - Functions designed to be used with several programs.
+These functions perform a specific task and thus are useable in many
+different programs because the other programs also need to do the
+specific task. Specific task functions are sometimes referred to as
+building blocks. Because they are already coded and tested, we can use
+them with confidence to more ef ficiently write a lar ge program.
+The main program must establish the existence of functions used in that
+program. Depending on the programming language, there is a formal way
+to:
+1. define a function (it's definition  or the code it will execute)
+2. call a function
+
+
+---PAGE_30---
+
+3. declare a function (a prototype  is a declaration to a complier)
+Program Control functions normally do not communicate information to
+each other but use a common area for variable storage. Specific T ask
+functions are constructed so that data can be communicated between the
+calling program piece (which is usually another function) and the function
+being called. This ability to communicate data is what allows us to build a
+specific task function that may be used in many programs. The rules for
+how the data is communicated in and out of a function vary greatly by
+programming language, but the concept is the same. The data items passed
+(or communicated) are called parameters. Thus the wording: parameter
+passing . The four data communication options include:
+1. no communication in with no communication out
+2. some communication in with no communication out
+3. some communication in with some communication out
+4. no communication in with some communication out
+Introduction of Functions within C++
+We are going to consider a simple program that might be used for testing a
+compiler to make sure that it is installed correctly .
+Example:
+Compiler_T est.cpp sour ce code
+//************************************************
+****** 
+// Filename: Compiler_Test.cpp  
+// Purpose:  Average the ages of two people  
+// Author:   Ken Busbee; © Kenneth Leroy Busbee  
+// Date:     Jan 5, 2009  
+// Comment:  Main idea is to be able to  
+//           debug and run a program on your  
+
+
+---PAGE_31---
+
+compiler.  
+//************************************************
+****** 
+// Headers and Other Technical Items  
+#include <iostream>   
+using namespace std;  
+// Function Prototypes  
+void pause(void);  
+// Variables  
+int     age1;  
+int     age2;  
+double  answer;  
+//************************************************
+****** 
+// main 
+//************************************************
+****** 
+int main(void)  
+ { 
+ // Input  
+ cout << "\nEnter the age of the first person ---
+>: "; 
+ cin >> age1;  
+ cout << "\nEnter the age of the second person --
+>: "; 
+ cin >> age2;  
+ // Process  
+ answer = (age1 + age2) / 2.0;  
+
+
+---PAGE_32---
+
+ // Output  
+ cout << "\nThe average of their ages is --------
+>: "; 
+ cout << answer;  
+ pause();  
+ return 0;  
+ } 
+//************************************************
+****** 
+// pause  
+//************************************************
+****** 
+void pause(void)  
+ { 
+ cout << "\n\n";  
+ system("PAUSE");  
+ cout << "\n\n";  
+ return;  
+ } 
+//************************************************
+****** 
+// End of Program  
+//************************************************
+******
+This program has two functions, one from each of our categories. The
+technical layout of functions are the same, it is our distinction that creates
+the two categories based on how a function is being implemented.
+
+
+---PAGE_33---
+
+Program Contr ol Function
+The main program piece in C++ program is a special function with the
+identifier name  of main. The special or uniqueness of main as a function is
+that this is where the program starts executing code and this is where it
+usually stops executing code. It is usually the first function defined in a
+program and appears after the area used for includes, other technical items,
+declaration of prototypes, the listing of global constants and variables and
+any other items generally needed by the program. The code to define the
+function main is provided; however , it is not prototyped or usually called
+like other functions within a program. In this simple example, there are no
+other program control functions.
+Specific T ask Function
+We often have the need to perform a specific task that might be used in
+many programs. In the Compile_T est.cpp source code above we have such
+a task that is used to stop the execution of the code until the user hits the
+enter key . The functions name is: pause. This function is not
+communicating any information between the calling function and itself,
+thus the use of the data type void.
+Example:
+general layout of a function
+<return value data type> function identifier  
+name(<data type> <identifier name for input  
+value>) 
+ { 
+ lines of code;  
+ return <value>;  
+ }
+
+
+---PAGE_34---
+
+There is no semi-colon after the first line. Semi-colons are used at the end
+of a statement in C++, but not on the first line when defining a function.
+Functions have a set of braces  {} used for identifying a group or block of
+statements or lines of code. There are normally several lines of code within
+a function. Lines of code containing the instructions end in a semi-colon.
+Can you identify the definition of the pause function in the above program
+example? The pause function definition is after the function main. Though
+not technically required, most programs list all functions (program control
+or specific task) after the function main.
+Let's identify the location where the function pause is called. The calling
+function is the function main and it towards the end of the function. The
+line looks like:
+pause();
+When you call a function you use its identifier name and a set of
+parentheses. Y ou place any data items you are passing inside the
+parentheses, and in our example there are none. A semi-colon ends the
+statement or line of code. After our program is compiled and running, the
+lines of code in the function main are executed and when it gets to the
+calling of the pause function, the control of the program moves to the pause
+function and starts executing the lines of code in the pause function. When
+it’s done with the lines of code, it will return to the place in the program that
+called it (in our example the function main) and continue with the code in
+that function.
+Once we know how to define a function and how to call a function, we
+usually will need to know how to declare a function to the compiler (called
+a prototype). Because of normal computer programming industry standards,
+programmers usually list the function main first with other functions
+defined after it. Then somewhere in the function main, we will call a
+function. When we convert our source code program to an executable
+version for running on our computer , the first step of the process is
+compiling. The compiler program demands to know what the
+
+
+---PAGE_35---
+
+communication will be between two functions when a function is called. It
+will know the communication (what going in and out as parameters) if the
+function being called has been defined. But, we have not defined that
+function yet; it is defined after the function main. T o solve this problem, we
+show the compiler a prototype of what the function will look like (at least
+the communication features of the function) when we define it.
+void pause(void);
+This line of code looks exactly like the first line in our function definition
+with one important addition of a semi-colon. Prototypes (or declarations to
+the compiler of the communications of a function not yet defined) are
+placed near the top of the program before the function main. Summary
+concept: If you call a function befor e it is defined you must pr ototype it
+befor e it is called.  Looking at our list of the three things you do in
+conjunction with a function in the order that they normally appear in a
+program, there is a formal way to:
+1. declare a function (a prototype is a communications declaration to a
+complier)
+2. call a function
+3. define a function
+C++ Pr ogram Layout
+From the above example, you can see that 2/3 of the program is the two
+functions. Most C++ programs have several items before the function main.
+As in the example, they often are:
+1. Documentation – Most programs have a comment area at the start of
+the program with a variety of comments pertinent to the program. Any
+line starting with two slashes // is a comment and the compiler
+software disregards everything from the // to the end of the line.
+2. #include<iostream> – This line of code inserts a file into the source
+code. The file contains necessary code to be able to do simple input
+and output.
+
+
+---PAGE_36---
+
+3. using namespace std – The C++ compiler has an area where it keeps
+the identifier names used in a program or ganized and it is called a
+namespace. There is a namespace created in conjunction with the
+iostream file called: std. This line informs the compiler to use the
+namespace std where the identifier names in the iostream are
+established.
+4. Function prototypes have already been explained.
+5. We need some variables (storage areas) for this program to work. They
+are defined next.
+Definitions
+modularization
+The ability to group some lines of code into a unit that can be included
+in our program.
+function
+What modules are called in the two predominant programming
+languages of today: C++ and Java.
+program control
+Functions used to simply sub divide and control the program.
+specific task
+Functions designed to be used with several programs.
+parameter passing
+How the data is communicated in to and out of a function.
+identifier name
+The name given by the programmer to identify a function or other
+program items such as variables.
+function prototype
+A function's communications declaration to a complier .
+function call
+A function's using or invoking of another function.
+
+
+---PAGE_37---
+
+function definition
+The code that defines what a function does.
+braces
+Used to identify a block of code in C++.
+
+
+---PAGE_38---
+
+Practice 1: Introduction to Programming
+Questions, exercises, problems, etc. that support this chapter in the
+"Programming Fundamentals - A Modular Structured Approach using C++"
+collection/textbook.
+Learning Objectives
+With 100% accuracy during a: memory building activity , exercises, lab
+assignment, problems, or timed quiz/exam; the student is expected to:
+1. Define the terms on the definitions as listed in the modules associated
+with this chapter .
+2. Install the Bloodshed Dev-C++ 5 compiler
+3. Make minor modifications to an existing program
+Memory Building Activities
+Link to: [missing_resource: index.html]
+Exer cises
+Exer cise:
+Problem:
+Answer the following statements as either true or false:
+1. Beginning programmers participate in all phases of the Systems
+Development Life Cycle.
+2. The Bloodshed Dev-C++ 5 compiler/IDE is the preferred
+compiler for this textbook/collection, however any C++ compiler
+will work.
+3. Most compilers can be installed on a flash drive.
+4. In addition to function as the name of a sub-program, the
+computer industry also uses macro, procedure and module.
+5. Generally functions fall into two categories: Program Control and
+Specific T ask.
+
+
+---PAGE_39---
+
+Solution:
+Answers:
+1. false
+2. true
+3. false
+4. true
+5. true
+Miscellaneous Items
+None at this time.
+Lab Assignment
+Creating a Folder or Sub-Folder for Chapter 01 Files
+Within the Chapter 1 Connexions modules you were given directions on
+how to install the Bloodshed Dev-C++ 5 compiler/IDE  and to test your
+installation with the Compiler_T est.cpp source code file. If you have not
+done this, return to the Connexions materials and complete this task.
+In the compiler installation directions you were asked to make a folder
+named: Cpp_Source_Code_Files. All of your lab assignments in this course
+assume you have that folder on the same drive as your compiler (either
+drive C: your hard disk drive, or on a flash drive). If you don’ t have that
+folder , go create it now .
+Depending on your compiler/IDE, you should decide where to download
+and store source code files for processing. Prudence dictates that you create
+these folders as needed prior to downloading source code files. A suggested
+sub-folder for the Bloodshed Dev-C++ 5 compiler/IDE  might be named:
+Chapter_01 within the folder named: Cpp_Source_Code_Files
+
+
+---PAGE_40---
+
+If you have not done so, please create the folder(s) and/or sub-folder(s) as
+appropriate.
+Download the Lab File(s)
+Download and store the following file(s) to your storage device in the
+appropriate folder(s). Y ou may need to right click on the link and select
+"Save T arget As" in order to download the file.
+Download from Connexions: Compiler_T est.cpp
+Detailed Lab Instructions
+Read and follow the directions below carefully , and perform the steps in the
+order listed.
+Navigate to your sub-folder: Chapter_01 and rename the
+Compiler_T est.cpp source code file to: Lab_01.cpp
+If you are having problems seeing the file extensions, visit the “Show
+Hide File Extensions” instructions within the Appendix.
+Start your compiler and open the source code file. Carefully make the
+following modifications:
+Change the comments at the top, specifically:
+The filename should be: Lab_01.cpp
+Purpose should be: A verage the weight of three people
+Remove the next 2 lines of comment talking about the main idea
+Author: put your name and erase my name and copyright
+Date: Put today's date
+Remove the next 3 lines of comment dealing with licensing (don't
+erase the asterisk line)
+
+
+---PAGE_41---
+
+Note: During the rest of the course you will often use a source code file
+provided by the instructor as your starting point for a new lab assignment.
+Sometimes you will use a source code file that you have created as your
+starting point for a new lab assignment. Either way , you should modify the
+comments area as appropriate to include at a minimum the four lines of
+information (filename, purpose, author and date) as established in this lab
+assignment.
+We are now going to make simple modifications to this pr ogram so
+that it is able to average the weight of thr ee people. Do the
+following:
+Within the variables area, change the variable names for age1 and age2
+to weight1 and weight2. Add another variable of integer data type with
+the identifier name of weight3.
+The input area has two prompts and requests for data from the user .
+They are paired up – a prompt and getting data from the keyboard. W e
+need to modify the prompt to ask for weight instead of age. W e need to
+change the variable name from age1 to weight1. Do this for the second
+pair that prompts and gets the second data item. Create a third pair that
+prompts and gets the third data item.
+The process area has only one line of code and we need to make
+changes that add the weight3 and divides by 3.0 instead of 2.0. The
+code should look like this:
+answer = (weight1 + weight2 + weight3) / 3.0;
+The output area needs the text modified from ages to weights.
+Build (compile and run) your program. Y ou have successfully written
+this program if when it run and you put in the three weights; it tells
+you the correct average.
+After you have successfully written this program, if you are taking this
+course for college credit, follow the instructions from your
+professor/instructor for submitting it for grading.
+
+
+---PAGE_42---
+
+Problems
+Problem 01a – Instructions
+List the steps of the Systems Development Life Cycle and indicate which
+step you are likely to work in as a new computer professional.
+
+
+---PAGE_43---
+
+Program Design
+An introduction to the computer program design process.
+Topic Intr oduction
+Program Design consists of the steps a programmer should do before they
+start coding the program in a specific language. These steps when properly
+documented will make the completed program easier for other programmers
+to maintain in the future. There are three broad areas of activity:
+Understanding the Program
+Using Design T ools to Create a Model
+Develop T est Data
+Understanding the Pr ogram
+If you are working on a project as a one of many programmers, the system
+analyst may have created a variety of documentation items that will help
+you understand what the program is to do. These could include screen
+layouts, narrative descriptions, documentation showing the processing
+steps, etc. If you are not on a project and you are creating a simple program
+you might be given only a simple description of the purpose of the program.
+Understanding the purpose of a program usually involves understanding
+it's:
+Inputs
+Processing
+Outputs
+This IPO approach works very well for beginning programmers.
+Sometimes, it might help to visualize the programming running on the
+computer . You can imagine what the monitor will look like, what the user
+must enter on the keyboard and what processing or manipulations will be
+done.
+Using Design T ools to Cr eate a Model
+
+
+---PAGE_44---
+
+At first you will not need a hierarchy chart because your first programs will
+not be complex. But as they grow and become more complex, you will
+divide your program into several modules (or functions).
+The first modeling tool you will usually learn is pseudocode . You will
+document the logic or algorithm of each function in your program. At first,
+you will have only one function, and thus your pseudocode will follow
+closely the IPO approach above.
+There are several methods or tools for planning the logic of a program.
+They include: flowcharting, hierarchy or structure charts, pseudocode,
+HIPO, Nassi-Schneiderman charts, W arnier -Orr diagrams, etc.
+Programmers are expected to be able to understand and do flowcharting and
+pseudocode. These methods of developing the model of a program are
+usually taught in most computer courses. Several standards exist for
+flowcharting and pseudocode and most are very similar to each other .
+However , most companies have their own documentation standards and
+styles. Programmers are expected to be able to quickly adapt to any
+flowcharting or pseudocode standards for the company at which they work.
+The others methods that are less universal require some training which is
+generally provided by the employer that chooses to use them.
+Later in your programming career , you will learn about using applications
+software that helps create an information system and/or programs. This type
+of software is called Computer -aided Software Engineering.
+Understanding the logic and planning the algorithm on paper before you
+start to code is very important concept. Many students develop poor habits
+and skipping this step is one of them.
+Develop T est Data
+Test data  consists of the user providing some input values and predicting
+the outputs. This can be quite easy for a simple program and the test data
+can be used to check the model to see if it produces the correct results.
+Definitions
+
+
+---PAGE_45---
+
+IPO
+Inputs - Processing - Outputs
+pseudocode
+English-like statements used to convey the steps of an algorithm or
+function.
+test data
+Providing input values and predicting the outputs.
+
+
+---PAGE_46---
+
+Pseudocode
+An introduction to pseudocode with a simple example.
+Overview
+Pseudocode is one method of designing or planning a program. Pseudo
+means false, thus pseudocode means false code. A better translation would
+be the word fake or imitation. Pseudocode is fake (not the real thing). It
+looks like (imitates) real code but it is NOT real code. It uses English
+statements to describe what a program is to accomplish. It is fake because
+no complier exists that will translate the pseudocode to any machine
+language. Pseudocode is used for documenting the program or module
+design (also known as the algorithm).
+The following outline of a simple program illustrates pseudocode. W e want
+to be able to enter the ages of two people and have the computer calculate
+their average age and display the answer .
+Example:
+Outline using Pseudocode
+Input 
+ display a message asking the user to enter the  
+first age  
+ get the first age from the keyboard  
+ display a message asking the user to enter the  
+second age  
+ get the second age from the keyboard  
+Processing  
+ calculate the answer by adding the two ages  
+together and dividing by two  
+Output 
+ display the answer on the screen  
+ pause so the user can see the answer
+
+
+---PAGE_47---
+
+After developing the program design, we use the pseudocode to write code
+in a language (like Pascal, COBOL, FOR TRAN, "C", " C++", etc.) where
+you must follow the rules of the language (syntax) in order to code the logic
+or algorithm presented in the pseudocode. Pseudocode usually does not
+include other items produced during programming design such as identifier
+lists for variables or test data.
+There are other methods for planning and documenting the logic for a
+program. One method is HIPO . It stands for Hierarchy plus Input Process
+Output and was developed by IBM in the 1960s. It involved using a
+hierarchy (or structure) chart to show the relationship of the sub-routines (or
+functions) in a program. Each sub-routine had an IPO piece. Since the
+above problem/task was simple, we did not need to use multiple sub-
+routines, thus we did not produce a hierarchy chart. W e did incorporate the
+IPO part of the concept for the pseudocode outline.
+Definitions
+pseudo
+Means false and includes the concepts of fake or imitation.
+
+
+---PAGE_48---
+
+Test Data
+An explanation of test data with an example developed from a simple
+program documented with pseudocode.
+Overview
+Test data consists of the user providing some input values and predicting the
+outputs. This can be quite easy for a simple program and the test data can
+be used twice.
+1. to check the model to see if it produces the correct results ( model
+checking )
+2. to check the coded program to see if it produces the correct results
+(code checking )
+Test data is developed by using the algorithm of the program. This
+algorithm is usually documented during the program design with either
+flowcharting or pseudocode. Here is the pseudocode in outline form
+describing the inputs, processing and outputs for a program used for
+painting rectangular buildings.
+Example:
+Pseudocode using an IPO Outline for Painting a Rectangular Building
+Input 
+ display a message asking user for the length of  
+the building  
+ get the length from the keyboard  
+ display a message asking user for the width of  
+the building  
+ get the width from the keyboard  
+ display a message asking user for the height of  
+the building  
+ get the height from the keyboard  
+
+
+---PAGE_49---
+
+ display a message asking user for the price per  
+gallon of paint  
+ get the price per gallon of paint from the  
+keyboard  
+ display a message asking user for the sq ft  
+coverage of a gallon of paint  
+ get the sq ft coverage of a gallon of paint from  
+the keyboard  
+Processing  
+ calculate the total area of the building by:  
+   multiplying the length by height by 2  
+   then multiply the width by height by 2  
+   then add the two results together  
+ calculate the number of gallons of paint needed  
+by: 
+   dividing the total area by the coverage per  
+gallon 
+   then round up to the next whole gallon  
+ calculate the total cost of the paint by:  
+   multiplying the total gallons needed by the  
+price of one gallon of paint  
+Output 
+ display the number of gallons needed on the  
+monitor 
+ display the total cost of the paint on the  
+monitor 
+ pause so the user can see the answer
+Creating T est Data and Model Checking
+Test data is used to verify that the inputs, processing and outputs are
+working correctly . As test data is initially developed it can verify that the
+documented algorithm (pseudocode in the example we are doing) is correct.
+
+
+---PAGE_50---
+
+It helps us understand and even visualize the inputs, processing and outputs
+of the program.
+Inputs: My building is 100 feet long by 40 feet wide and 10 feet in height
+and I selected paint costing $28.49 per gallon that will cover 250 square
+feet per gallon. W e should verify that the pseudocode is prompting the user
+for this data.
+Processing: Using my solar powered hand held calculator , I can calculate
+(or predict) the total area would be: (100 x 10 x 2 plus 40 x 10 x 2) or 2,800
+sq ft. The total gallons of paint would be: (2800 / 250) or 1 1.2 gallons. But
+rounded up, I would need twelve (12) gallons of paint. The total cost would
+be: (28.49 times 12) or $341.88. W e should verify that the pseudocode is
+performing the correct calculations.
+Output: Only the significant information (number of gallons to buy and the
+total cost) are displayed for the user to see. W e should verify that the
+appropriate information is being displayed.
+Testing the Coded Pr ogram – Code Checking
+The test data can be developed and used to test the algorithm that is
+documented (in our case our pseudocode) during the program design phase.
+Once the program is code with compiler and linker errors resolved, the
+programmer gets to play user and should test the program using the test data
+developed. When you run your program, how will you know that it is
+working properly? Did you properly plan your logic to accomplish your
+purpose? Even if your plan was correct, did it get converted correctly
+(coded) into the chosen programming language (in our case C++)? The
+answer (or solution) to all of these questions is our test data.
+By developing test data we are predicting what the results should be, thus
+we can verify that our program is working properly . When we run the
+program we would enter the input values used in our test data. Hopefully
+the program will output the predicted values. If not then our problem could
+be any of the following:
+
+
+---PAGE_51---
+
+1. The plan (IPO outline or other item) could be wrong
+2. The conversion of the plan to code might be wrong
+3. The test data results were calculated wrong
+Resolving problems of this nature can be the most dif ficult problems a
+programmer encounters. Y ou must review each of the above to determine
+where the error is lies. Fix the error and re-test your program.
+Definitions
+model checking
+Using test data to check the design model (usually done in
+pseudocode).
+code checking
+Using test data to check the coded program in a specific language (like
+C++).
+
+
+---PAGE_52---
+
+Practice 2: Program Planning & Design
+Questions, exercises, problems, etc. that support this chapter in the
+"Programming Fundamentals - A Modular Structured Approach using C++"
+collection/textbook.
+Learning Objectives
+With 100% accuracy during a: memory building activity , exercises, lab
+assignment, problems, or timed quiz/exam; the student is expected to:
+1. Define the terms on the definitions as listed in the modules associated
+with this chapter .
+2. Create a pseudocode document for a programming problem
+3. Create a test data document for a programming problem
+Memory Building Activities
+Link to: [missing_resource: index.html]
+Exer cises
+Exer cise:
+Problem:
+Answer the following statements as either true or false:
+1. Coding the program in a language like C++ is the first task of
+planning. You plan as you code.
+2. Pseudocode is the only commonly used planning tool.
+3. Test data is developed for testing the program once it is code into
+a language like C++.
+4. The word pseudo means false and includes the concepts of fake or
+imitation.
+5. Many programmers pick up the bad habit of not completing the
+planning step before starting to code the program.
+
+
+---PAGE_53---
+
+Solution:
+Answers:
+1. false
+2. false
+3. false
+4. true
+5. true
+Miscellaneous Items
+None at this time.
+Lab Assignment
+Creating a Folder or Sub-Folder for Chapter 02 Files
+Depending on your compiler/IDE, you should decide where to download
+and store source code files for processing. Prudence dictates that you create
+these folders as needed prior to downloading source code files. A suggested
+sub-folder for the Bloodshed Dev-C++ 5 compiler/IDE  might be named:
+Chapter_02 within the folder named: Cpp_Source_Code_Files
+If you have not done so, please create the folder(s) and/or sub-folder(s) as
+appropriate.
+Download the Lab File(s)
+Download and store the following file(s) to your storage device in the
+appropriate folder(s). Y ou may need to right click on the link and select
+"Save T arget As" in order to download the file.
+
+
+---PAGE_54---
+
+Download from Connexions: Solution_Lab_01_Pseudocode.txt
+Download from Connexions: Solution_Lab_01_T est_Data.txt
+Detailed Lab Instructions
+Read and follow the directions below carefully , and perform the steps in the
+order listed.
+Navigate to your sub-folder: Chapter_02 and print the:
+Solution_Lab_01_Pseudocode.txt and the:
+Solution_Lab_01_T est_Data.txt files. Review the printouts in
+conjunction with your Lab 01 source code file. Note: In Lab 01 we
+gave you step by step directions for modifying the Compiler_T est.cpp
+source code file into the Lab_01.cpp source code file. I could have
+given you the pseudocode and test data files, but you had not received
+any instructions about them. Now , after having studied the Chapter 2
+materials, these files should make sense.
+Make copies of the: Solution_Lab_01_Pseudocode.txt and
+Solution_Lab_01_T est_Data.txt and rename them:
+Lab_02_Pseudocode.txt  and Lab_02_T est_Data.txt
+Here is the problem. Y our local bank has many customers who save
+their change and periodically bring it in for deposit. The customers
+have sorted the coins (pennies, nickels, dimes and quarters – for get
+half dollars and dollar coins) and know how many (an integer data
+type) of each value they have but have evolved (or their environment
+has made them lazy). They have lost their ability to do simple
+arithmetic.  They can’ t seem to determine the total value of all of the
+coins without a calculator (or computer).  W rite a program to interact
+with the customers and to determine and report the total value of their
+coins.
+No! No! No! W e are not going to write a program (create source code)
+using the C++ programming language. W e are going to design a plan
+for a program using pseudocode as our model. Additionally , we need
+to develop some test data for use in testing our model.
+
+
+---PAGE_55---
+
+Start your text editor (Microsoft Notepad. Set the font on Notepad to:
+Courier 12 font because Courier uses the same amount of space
+horizontally for each letter . It will make the information in the files
+show as it should be seen. Open your Lab 02 pseudocode text file.
+Change all items as needed to be able to solve the above problem.
+NOTE: Y ou may use any application software that will let you open,
+modify and save ASCII text files. Y ou may even use the Bloodshed
+Dev-C++ 5 compiler/IDE software to view , modify and save ASCII
+text files; after all, our source code files are ASCII text files with a
+special extension of .cpp
+Open your Lab 02 test data text file. Modify the text file as
+appropriate. Use your test data and step through your pseudocode.
+Does everything seem to work? Have you missed something?
+When you are satisfied that you have your program plan and test data
+completed, close your text files. That’ s right, I said, "Save and close
+your text files." Files should be properly closed before being used by
+other software and this includes the Operating System software that
+moves, copies and renames files.
+After you have successfully written this program, if you are taking this
+course for college credit, follow the instructions from your
+professor/instructor for submitting it for grading.
+Problems
+Problem 02a – Instructions
+Create simple IPO pseudocode to solve the following:
+Problem: I have a friend who is visiting from Europe and he does not
+understand exactly how much gas he is buying for his car . We need to write
+a program that allows him to enter the gallons of gas and convert it to liters
+(metric system). NOTE: One US gallon equals 3.7854 liters.
+Problem 02b – Instructions
+
+
+---PAGE_56---
+
+Create test data for the following:
+Problem: A major restaurant sends a chef to purchase fruits and vegetables
+every day . Upon returning to the store the chef must enter two pieces of
+data for each item he purchased. The quantity (Example: 2 cases) and the
+price he paid (Example: $4.67). The program has a list of 20 items and after
+the chef enters the information, the program provides a total for the
+purchases for that day . You need to prepare test data for five (5) items:
+apples, oranges, bananas, lettuce and tomatoes.
+
+
+---PAGE_57---
+
+Data T ypes in C++
+An introduction to data types within the C++ programming language.
+General Discussion
+Our interactions (inputs and outputs) of a program are treated in many
+languages as a stream of bytes. These bytes represent data that can be
+interpreted as representing values that we understand. Additionally , within a
+program we process this data in various ways such as adding them up or
+sorting them. This data comes in dif ferent forms. Examples include:
+yourname which is a string of characters; your age which is usually an
+integer; or the amount of money in your pocket which is usually a value
+measured in dollars and cents (something with a fractional part). A major
+part of understanding how to design and code programs in centered in
+understanding the types of data that we want to manipulate and how to
+manipulate that data.
+"A type defines a set of values and a set of operations that can be applied
+on those values. The set of values for each type is known as the domain for
+that type." [footnote]  The four major families of data include:
+Behrouz A. Forouzan and Richard F . Gilber g, Computer Science A
+Structured Approach using C++ Second Edition  (United States of America:
+Thompson – Brooks/Cole, 2004) 33.
+Nothing
+Integer
+Floating-point
+Complex
+The C++ programming language identifies five data types as standard data
+types:
+Void
+Boolean
+Character
+Integer
+Floating-point
+
+
+---PAGE_58---
+
+The standard data types and the complex data types within C++ have a
+series of attributes, which include:
+C++ Reserved or Key W ord
+Domain – the allowed values
+Signage – do they allow negative numbers or only positive numbers
+Meaning – i.e. What do they represent
+Rules of Definition – What special characters indicate the data type
+Size – in terms of the number of bytes of storage used in the memory
+Operations Allowed – i.e. Which operators can I use on the data type
+Placing some of the above into a summary table, we get:
+FamilyData
+TypeReserved
+WordRepresentsStandard
+Type
+NothingNull or
+nothingvoid No data Yes
+Integer Boolean boolLogical
+true and
+falseYes
+Integer Character charSingle
+charactersYes
+Integer Integer intWhole
+numbersYes
+Floating
+PointFloating
+PointfloatFractional
+numbersYes
+Complex String string A sequence No
+
+
+---PAGE_59---
+
+(sting them
+along) of
+characters
+Complex Array N/AA
+collection
+of elements
+of the same
+data typeNo
+Complex Pointer N/AA value
+that points
+to a
+location
+(an
+address)
+within the
+data areaNo
+The five standard data types usually exist in most programming languages
+and act or behave similarly from language to language. Most courses of
+study for a programming course or language will explain the standard data
+types first. After they are learned, the complex data types are introduced.
+The Boolean, character and integer data types are identified as belonging to
+the Integer Family . These data types are all represented by integer numbers
+and thus act or behave similarly .
+Definitions
+data type
+Defines a set of values and a set of operations that can be applied on
+those values.
+data type families
+1) Nothing 2) Integer 3) Floating-Point 4) Complex
+
+
+---PAGE_60---
+
+domain
+The set of allowed values for a data type.
+integer
+A data type representing whole numbers.
+floating point
+A data type representing numbers with fractional parts.
+
+
+---PAGE_61---
+
+Identifier Names
+An explanation of identifier names including some common rules for the
+C++ programming language.
+Overview
+Within programming a variety of items are given descriptive names to make
+the code more meaningful to us as humans. These names are called
+"Identifier Names". Constants, variables, type definitions, functions, etc.
+when declared or defined are identified by a name. These names follow a
+set of rules that are imposed by:
+1. the language's technical limitations
+2. good programming practices
+3. common industry standards for the language 
+Technical to Language
+Use only allowable characters (for C++ the first character alphabetic or
+underscore, can continue with alphanumeric or underscore)
+Can't use reserved words
+Length limit
+These attributes vary from one programming language to another . The
+allowable characters and reserved words will be dif ferent. The length limit
+refers to how many characters are allowed in an identifier name and often is
+compiler dependent and may vary from compiler to compiler for the same
+language. However , all programming languages have these three technical
+rules.
+Good Pr ogramming T echniques
+Meaningful
+Be case consistent
+
+
+---PAGE_62---
+
+Meaningful identifier names make your code easier for another to
+understand. After all what does "p" mean? Is it pi, price, pennies, etc. Thus
+do not use cryptic (look it up in the dictionary) identifier names.
+Some programming languages treat upper and lower case letters used in
+identifier names as the same. Thus: pig and Pig are treated as the same
+identifier name. Unknown to you the programmer , the compiler usually
+forces all identifier names to upper case. Thus: pig and Pig both get
+changed to PIG. However not all programming languages act this way .
+Some will treat upper and lower case letters as being dif ferent things. Thus:
+pig and Pig are two dif ferent identifier names. If you declare it as pig and
+then reference it in your code later as Pig – you get a compiler error . To
+avoid the problem altogether , we teach students to be case consistent . Use
+an identifier name only once and spell it (upper and lower case) the same
+way within your program.
+Industry Rules
+Do not start with underscore (used for technical programming)
+variables in all lower case
+CONST ANTS IN ALL UPPER CASE
+These rules are decided by the industry (those who are using the
+programming language). The above rules were commonly used within the
+"C" programming language and have to lar ge degree carried over to C++.
+Definitions
+reserved word
+Words that cannot be used by the programmer as identifier names
+because they already have a specific meaning within the programming
+language.
+
+
+---PAGE_63---
+
+Constants and V ariables
+An introductory explanation of constants and variables with examples and
+how to define them within the C++ programming language.
+Understanding Constants
+Various textbooks describe constants using dif ferent terminology . Added to
+the complexity are the explanations from various industry professionals will
+vary greatly . Let's see if we can clear it up.
+A constant is a data item whose value cannot change during the program's
+execution. Thus, as its name implies – their value is constant.
+A variable  is a data item whose value can change during the program's
+execution. Thus, as its name implies – their value can vary .
+Constants are used in three ways within C++. They are:
+1. literal constant
+2. defined constant
+3. memory constant
+A literal constant  is a value  you type into your program wherever it is
+needed. Examples include the constants used for initializing a variable and
+constants used in lines of code:
+Example:
+Literal Constants
+int   age   = 21;  
+char  grade = 'A';  
+float money = 12.34;  
+bool  rich  = false;  
+
+
+---PAGE_64---
+
+cout << "\nStudents love computers";  
+age = 57;
+Additionally , we have learned how to recognize the data types of literal
+constants. Single quotes for char , double quotes for string, number without
+a decimal point for integer , number with a decimal point belongs to the
+floating-point family , and Boolean can use the reserved words of true or
+false.
+In addition to literal constants, most text books refer to either symbolic
+constants or named constants but these two refer to the same concept. A
+symbolic constant is represented by a name similar to how we name
+variables. Let's say it backwards; the identifier name is the symbol that
+represents the data item. W ithin C++ identifier names have some rules. One
+of the rules says those names should be meaningful. Another rule about
+using ALL CAPS FOR CONST ANTS is an industry rule. There are two
+ways to create symbolic or named constants:
+#define PI 3.14159
+Called a defined constant  because it uses a textual substitution method
+controlled by the compiler pre-processor command word "define".
+const double PI = 3.14159;
+The second one is called sometimes called constant variable  but that name
+is contradictory all by itself. How can it be constant and vary at the same
+time? The better name for the second one is a memory constant  because
+they have a "specific storage location in memory".
+Defining Constants and V ariables
+In the above examples we see how to define both variables and constants
+along with giving them an initial value. Memory constants must be assigned
+
+
+---PAGE_65---
+
+a value when they are defined. But variables do not have to be assigned
+initial values.
+int height;
+float value_coins;
+Variables once defined may be assigned a value within the instructions of
+the program.
+height = 72;
+value_coins = 2 * 0.25 + 3 * 0.05;
+Definitions
+constant
+A data item whose value cannot change during the program's
+execution.
+variable
+A data item whose value can change during the program's execution.
+
+
+---PAGE_66---
+
+Data Manipulation
+An introduction to expressions with definitions, an example and an
+explanation of precedence.
+Introduction
+Single values by themselves are important; however we need a method of
+manipulating values (processing data). Scientists wanted an accurate
+machine for manipulating values. They wanted a machine to process
+numbers or calculate answers (that is compute the answer). Prior to 1950,
+dictionaries listed the definition of computers as " humans that do
+computations". Thus, all of the terminology for describing data
+manipulation is math oriented. Additionally , the two fundamental data type
+families (the integer family and floating-point family) consist entirely of
+number values.
+Definitions
+expression
+A valid sequence of operand(s) and operator(s) that reduces (or
+evaluates) to a single value.
+operator
+A language-specific syntactical token (usually a symbol) that causes an
+action to be taken on one or more operands.
+operand
+A value that receives the operator's action.
+precedence
+Determines the order in which the operators are allowed to manipulate
+the operands.
+associativity
+Determines the order in which the operators of the same precedence
+are allowed to manipulate the operands.
+
+
+---PAGE_67---
+
+evaluation
+The process of applying the operators to the operands and resulting in
+a single value.
+parentheses
+Change the order of evaluation in an expression. Y ou do what's in the
+parentheses first.
+An Expr ession Example with Evaluation
+Let's look at an example: 2 + 3 * 4 + 5 is our expression but what does it
+equal?
+1. the symbols of + meaning addition and * meaning multiplication are
+our operators
+2. the values 2, 3, 4 and 5 are our operands
+3. precedence says that multiplication is higher than addition
+4. thus, we evaluate the 3 * 4 to get 12
+5. now we have: 2 + 12 + 5
+6. the associativity rules say that addition goes left to right, thus we
+evaluate the 2 +12 to get 14
+7. now we have: 14 + 5
+8. finally , we evaluate the 14 + 5 to get 19; which is the value of the
+expression
+Parentheses would change the outcome. (2 + 3) * (4 + 5) evaluates to 45.
+Parentheses would change the outcome. (2 + 3) * 4 + 5 evaluates to 25.
+Precedence of Operators Chart
+Each computer language has some rules that define precedence and
+associativity . They often follow rules we may have already learned.
+Multiplication and division come before addition and subtraction is a rule
+we learned in grade school. This rule still works. The precedence rules vary
+from one programming language to another . You should refer to the
+reference sheet that summarizes the rules for the language that you are
+
+
+---PAGE_68---
+
+using. It is often called a Precedence of Operators Chart. Y ou should review
+this chart as needed when evaluating expressions.
+A valid expression consists of operand(s) and operator(s) that are put
+together properly . Why the (s)? Some operators are:
+1. Unary – that is only have one operand
+2. Binary – that is have two operands, one on each side of the operator
+3. Trinary – which has two operator symbols that separate three operands
+Most operators are binary , that is they require two operands. W ithin C++
+there is only one trinary operator , the conditional. All of the unary operators
+are on the left side of the operand, except postfix increment and postfix
+decrement. Some precedence charts indicate of whi

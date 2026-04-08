@@ -1,0 +1,1635 @@
+
+
+---PAGE_1---
+
+Think Java
+How to Think Like a Computer Scientist
+2nd Edition, Version 7.1.0
+
+
+---PAGE_3---
+
+Think Java
+How to Think Like a Computer Scientist
+2nd Edition, Version 7.1.0
+Allen B. Downey and Chris Mayfield
+Green Tea Press
+Needham, Massachusetts
+
+
+---PAGE_4---
+
+Copyright©2020 Allen B. Downey and Chris Mayfield.
+Green Tea Press
+9 Washburn Ave
+Needham, MA 02492
+Permission is granted to copy, distribute, and/or modify this work under the
+terms of the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International License, which is available athttps://creativecommons.org/
+licenses/by-nc-sa/4.0/.
+The original form of this book is LATEX source code. Compiling this code has
+the effect of generating a device-independent representation of the book, which
+can be converted to other formats and printed.
+The LATEX source for this book is available fromhttps://thinkjava.org/
+andhttps://github.com/ChrisMayfield/ThinkJava2.
+
+
+---PAGE_5---
+
+Contents
+
+
+---PAGE_6---
+
+vi CONTENTS
+
+
+---PAGE_7---
+
+Preface
+Think Javais an introduction to computer science and programming intended
+for readers with little or no experience. We start with the most basic concepts
+and are careful to define all terms when they are first used. The book presents
+each new idea in a logical progression. Larger topics, like control flow state-
+ments and object-oriented programming, are divided into smaller examples
+and introduced over the course of several chapters.
+This book is intentionally concise. Each chapter is 12–14 pages and covers the
+materialforoneweekofacollegecourse. Itisnotmeanttobeacomprehensive
+presentationofJava, butrather, aninitialexposuretoprogrammingconstructs
+and techniques. We begin with small problems and basic algorithms and work
+up to object-oriented design. In the vocabulary of computer science pedagogy,
+this book uses the “objects late” approach.
+The Philosophy Behind the Book
+Here are the guiding principles that make the book the way it is:
+One concept at a time:We break down topics that give beginners trouble
+into a series of small steps, so that they can exercise each new concept
+in isolation before continuing.
+Balance of Java and concepts:The book is not primarily about Java; it
+uses code examples to demonstrate computer science. Most chapters
+start with language features and end with concepts.
+
+
+---PAGE_8---
+
+viii PREFACE
+Conciseness:An important goal of the book is to be small enough so that
+students can read and understand the entire text in a one-semester col-
+lege or AP course.
+Emphasis on vocabulary:We try to introduce the minimum number of
+terms and define them carefully when they are first used. We also orga-
+nize them in glossaries at the end of each chapter.
+Program development:There are many strategies for writing programs,
+including bottom-up, top-down, and others. We demonstrate multiple
+program development techniques, allowing readers to choose methods
+that work best for them.
+Multiple learning curves:To write a program, you have to understand the
+algorithm, knowtheprogramminglanguage, andbeabletodebugerrors.
+We discuss these and other aspects throughout the book and summarize
+our advice in Appendix??.
+Object-Oriented Programming
+Some Java books introduce classes and objects immediately; others begin with
+procedural programming and transition to object-oriented more gradually.
+Many of Java’s object-oriented features are motivated by problems with previ-
+ous languages, and their implementations are influenced by this history. Some
+of these features are hard to explain when people aren’t familiar with the
+problems they solve.
+We get to object-oriented programming as quickly as possible (beginning with
+Chapter??). But we introduce concepts one at a time, as clearly as possible,
+in a way that allows readers to practice each idea in isolation before moving
+on. So it takes some time to get there.
+Youcan’twriteJavaprograms(evenHelloWorld)withoutencounteringobject-
+oriented features. In some cases we explain a feature briefly when it first
+appears, and then explain it more deeply later on.
+If you read the entire book, you will see nearly every topic required for Java SE
+Programmer I certification. Supplemental lessons are available in the official
+Java tutorials on Oracle’s website (https://thinkjava.org/tutorial).
+
+
+---PAGE_9---
+
+PREFACE ix
+This book is also well suited to prepare high school students for the AP Com-
+puter Science A exam, which includes object-oriented design and implemen-
+tation. (AP is a registered trademark of The College Board.) A mapping
+ofThink Javasection numbers to the AP course is available on our website:
+https://thinkjava.org/.
+Changes to the Second Edition
+This new edition was written over several years, with feedback from dozens
+of instructors and hundreds of students. A complete history of all changes is
+available on GitHub. Here are some of the highlights:
+Chapters 1–4:We reordered the material in Chapter 1 to present a more in-
+teresting balance of theory and practice. Chapters 2–3 are much cleaner
+now too. Methods are now presented in a single chapter, along with
+additional in-depth examples.
+Chapters 5–8:We rearranged these chapters a lot, added many examples
+and new figures, and removed unnecessary details. Strings are covered
+earlier (before arrays) so that readers can apply them to loop problems.
+The material on recursion is now a chapter, and we added new sections
+to explain binary numbers andCodingBat.
+Chapters 9–12:Our main goal for these chapters was to provide better ex-
+planations and more diagrams. Chapters 9–10 focus more on immutable
+versus mutable objects, and we added new sections on BigInteger and
+StringBuilder. The other content is largely the same, but it should be
+easier to understand now.
+Chapters 13–17:We balanced the amount of content in Chapters 13–14 by
+moving ArrayLists earlier, and we implement the “War” card game as
+another example. Chapters 15–17 are brand new in this edition; they
+cover more advanced topics including 2D arrays, graphics, exceptions,
+abstract classes, interfaces, and events.
+Appendixes:We added Appendix??to explain documentation comments
+and Javadoc in more detail. The other three appendixes that were
+present in the first edition have been revised for clarity and layout.
+
+
+---PAGE_10---
+
+x PREFACE
+About the Appendixes
+The chapters of this book are meant to be read in order, because each one
+builds on the previous one. We also include several appendixes with material
+that can be read at any time:
+Appendix A, “Tools”
+This appendix explains how to download and install Java so you can
+compileprogramsonyourcomputer. Italsoprovidesabriefintroduction
+to DrJava—an integrated development environment designed primarily
+forstudents—andotherdevelopmenttools, includingCheckstyleforcode
+quality and JUnit for testing.
+Appendix B, “Javadoc”
+It’s important to document your classes and methods so that other pro-
+grammers (including yourself in the future) will know how to use them.
+This appendix explains how to read documentation, how to write docu-
+mentation, and how to use the Javadoc tool.
+Appendix C, “Graphics”
+Java provides libraries for working with graphics and animation, and
+these topics can be engaging for students. The libraries require object-
+oriented features that students will not completely understand until after
+Chapter??, but they can be used much earlier.
+Appendix D, “Debugging”
+We provide debugging suggestions throughout the book, but this ap-
+pendix provides many more suggestions on how to debug your programs.
+We recommend that you review this appendix frequently as you work
+through the book.
+Using the Code Examples
+Most of the code examples in this book are available from a Git repository
+athttps://github.com/ChrisMayfield/ThinkJavaCode2. Git is a “version
+control system” that allows you to keep track of the files that make up a
+project. A collection of files under Git’s control is called a “repository”.
+
+
+---PAGE_11---
+
+PREFACE xi
+GitHub is a hosting service that provides storage for Git repositories and a
+convenient web interface. It provides several ways to work with the code:
+•You can create a copy of the repository on GitHub by clicking theFork
+button. If you don’t already have a GitHub account, you’ll need to
+create one. After forking, you’ll have your own repository on GitHub
+that you can use to keep track of code you write. Then you can “clone”
+the repository, which downloads a copy of the files to your computer.
+•Alternatively, you could clone the original repository without forking. If
+you choose this option, you don’t need a GitHub account, but you won’t
+be able to save your changes on GitHub.
+•If you don’t want to use Git at all, you can download the code in a
+ZIP archive using theClonebutton on the GitHub page, or this link:
+https://thinkjava.org/code2zip.
+AfteryouclonetherepositoryorunziptheZIPfile, youshouldhaveadirectory
+namedThinkJavaCode2with a subdirectory for each chapter in the book.
+The examples in this book were developed and tested using OpenJDK 11. If
+you are using a more recent version, everything should still work. If you are
+using an older version, some of the examples might not.
+Acknowledgments
+Many people have sent corrections and suggestions over the years, and we
+appreciate their valuable feedback! This list begins with Version 4.0 of the
+open source edition, so it omits those who contributed to earlier versions:
+•Ellen Hildreth used this book to teach Data Structures at Wellesley
+College and submitted a whole stack of corrections and suggestions.
+•Tania Passfield pointed out that some glossaries had leftover terms that
+no longer appeared in the text.
+•Elizabeth Wiethoff noticed that the series expansion ofexp(−x2)was
+wrong. She has also worked on a Ruby version of the book.
+
+
+---PAGE_12---
+
+xii PREFACE
+•Matt Crawford sent in a whole patch file full of corrections.
+•Chi-Yu Li pointed out a typo and an error in one of the code examples.
+•Doan Thanh Nam corrected an example.
+•Muhammad Saied translated the book into Arabic and found several
+errors in the process.
+•Marius Margowski found an inconsistency in a code example.
+•Leslie Klein discovered another error in the series expansion ofexp(−x2),
+identified typos in card array figures, and helped clarify several exercises.
+•Micah Lindstrom reported half a dozen typos and sent corrections.
+•James Riely ported the textbook source from LaTeX to Sphinx.
+http://fpl.cs.depaul.edu/jriely/thinkapjava/
+•Peter Knaggs ported the book to C#.
+https://www.rigwit.co.uk/think/sharp/
+•Heidi Gentry-Kolen recorded several video lectures that follow the book.
+https://www.youtube.com/user/digipipeline
+•Waldo Ribeiro submitted a pull request that corrected a dozen typos.
+•Michael Stewart made several suggestions for improving the first half of
+the book.
+•StevenRichardsonadaptedthebookforanonlinecourseandcontributed
+many ideas for improving the text.
+•FazlRahmanprovideddetailedfeedback, chapterbychapter, andoffered
+many suggestions for improving the text.
+We are especially grateful to the technical reviewers of the O’Reilly Media
+first edition: Blythe Samuels, David Wisneski, and Stephen Rose. They found
+errors, made many great suggestions, and helped make the book much better.
+Likewise, we thank Marc Loy for his thorough review of the O’Reilly Media
+second edition. He contributed many corrections, insights, and clarifications.
+
+
+---PAGE_13---
+
+PREFACE xiii
+Many students have given exceptional feedback, including Ian Staton, Tanner
+Wernecke, Jacob Green, Rasha Abuhantash, Nick Duncan, Kylie Davidson,
+Shirley Jiang, Elena Trafton, Jennifer Gregorio, and Azeem Mufti.
+Other contributors who found one or more typos: Stijn Debrouwere, Guy
+Driesen, Andai Velican, Chris Kuszmaul, Daniel Kurikesu, Josh Donath, Rens
+Findhammer, Elisa Abedrapo, Yousef BaAfif, Bruce Hill, Matt Underwood,
+Isaac Sultan, Dan Rice, Robert Beard, Daniel Pierce, Michael Giftthaler,
+Chris Fox, Min Zeng, Markus Geuss, Mauricio Gonzalez, Enrico Sartirana,
+Kasem Satitwiwat, Jason Miller, Kevin Molloy, Cory Culbertson, Will Craw-
+ford, Shawn Brenneman, Tom Nguyen, and Ala-Uddin Mohammad.
+If you have additional comments or ideas about the text, please send them to:
+feedback@greenteapress.com.
+Allen Downey and Chris Mayfield
+
+
+---PAGE_14---
+
+xiv PREFACE
+
+
+---PAGE_15---
+
+Chapter 1
+Computer Programming
+The goal of this book is to teach you to think like a computer scientist. This
+way of thinking combines some of the best features of mathematics, engineer-
+ing, and natural science. Like mathematicians, computer scientists use formal
+languages to denote ideas—specifically, computations. Like engineers, they
+design things, assembling components into systems and evaluating trade-offs
+among alternatives. And like scientists, they observe the behavior of complex
+systems, form hypotheses, and test predictions.
+An important skill for a computer scientist isproblem solving. It involves
+theabilitytoformulateproblems, thinkcreativelyaboutsolutions, andexpress
+solutions clearly and accurately. As it turns out, the process of learning to
+program computers is an excellent opportunity to develop problem-solving
+skills. On one level, you will be learning to write Java programs, a useful skill
+by itself. But on another level, you will use programming as a means to an
+end. As we go along, that end will become clearer.
+1.1 What Is a Computer?
+When people hear the wordcomputer, they often think of a desktop or a
+laptop. Not surprisingly, searching for “computer” on Google Images (https:
+//images.google.com/) displays rows and rows of these types of machines.
+However, in a more general sense, a computer can be any type of device that
+stores and processes data.
+
+
+---PAGE_16---
+
+2 Chapter 1 Computer Programming
+Dictionary.com defines a computer as “a programmable electronic device de-
+signed to accept data, perform prescribed mathematical and logical operations
+at high speed, and display the results of these operations. Mainframes, desk-
+top and laptop computers, tablets, and smartphones are some of the different
+types of computers.”
+Each type of computer has its own unique design, but internally they all share
+the same type ofhardware. The two most important hardware components
+areprocessors(or CPUs) that perform simple calculations andmemory
+(or RAM) that temporarily stores information. Figure 1.1 shows what these
+components look like.
+Figure 1.1: Example processor and memory hardware.
+Users generally see and interact with touchscreens, keyboards, and monitors,
+but it’s the processors and memory that perform the actual computation.
+Nowadays it’s fairly standard, even for a smartphone, to have at least eight
+processors and four gigabytes (four billion cells) of memory.
+1.2 What Is Programming?
+Aprogramis a sequence of instructions that specifies how to perform a
+computation on computer hardware. The computation might be something
+mathematical, like solving a system of equations or finding the roots of a poly-
+nomial. It could also be a symbolic computation, like searching and replacing
+text in a document or (strangely enough) compiling a program.
+The details look different in different languages, but a few basic instructions
+appear in just about every language:
+
+
+---PAGE_17---
+
+1.3 The Hello World Program 3
+input:Get data from the keyboard, a file, a sensor, or some other device.
+output:Display data on the screen, or send data to a file or other device.
+math:Perform basic mathematical operations like addition and division.
+decision:Check for certain conditions and execute the appropriate code.
+repetition:Perform an action repeatedly, usually with some variation.
+Believe it or not, that’s pretty much all there is to it. Every program you’ve
+ever used, no matter how complicated, is made up of small instructions that
+look much like these. So you can think ofprogrammingas the process of
+breaking down a large, complex task into smaller and smaller subtasks. The
+process continues until the subtasks are simple enough to be performed with
+the electronic circuits provided by the hardware.
+1.3 The Hello World Program
+Traditionally, the first program you write when learning a new programming
+language is called the “Hello World” program. All it does is output the words
+Hello, World!to the screen. In Java, it looks like this:
+public class Hello {
+public static void main(String[] args) {
+// generate some simple output
+System.out.println("Hello, World!");
+}
+}
+When this program runs, it displays the following:
+Hello, World!
+Notice that the output does not include the quotation marks.
+Java programs are made up ofclassandmethoddefinitions, and methods are
+made up ofstatements. Astatementis a line of code that performs a basic
+
+
+---PAGE_18---
+
+4 Chapter 1 Computer Programming
+action. In the Hello World program, this line is aprint statementthat
+displays a message to the user:
+System.out.println("Hello, World!");
+System.out.printlndisplays results on the screen; the nameprintlnstands
+for “print line”. Confusingly,printcan mean both “display on the screen” and
+“send to the printer”. In this book, we’ll try to say “display” when we mean
+output to the screen. Like most statements, the print statement ends with a
+semicolon (;).
+Java is “case-sensitive”, which means that uppercase and lowercase are not the
+same. In the Hello World program,Systemhas to begin with an uppercase
+letter;systemandSYSTEMwon’t work.
+Amethodis a named sequence of statements. This program defines one
+method namedmain:
+public static void main(String[] args)
+The name and format ofmainis special: when the program runs, it starts at
+the first statement inmainand ends when it finishes the last statement. Later,
+you will see programs that define more than one method.
+This program defines a class namedHello. For now, aclassis a collection
+of methods; we’ll have more to say about this later. You can give a class any
+name you like, but it is conventional to start with a capital letter. The name
+of the class has to match the name of the file it is in, so this class has to be in
+a file namedHello.java.
+Java uses curly braces ({and}) to group things together. InHello.java, the
+outermost braces contain the class definition, and the inner braces contain the
+method definition.
+The line that begins with two slashes (//) is acomment, which is a bit of
+English text that explains the code. When Java sees//, it ignores everything
+from there until the end of the line. Comments have no effect on the execution
+oftheprogram, buttheymakeiteasierforotherprogrammers(andyourfuture
+self) to understand what you meant to do.
+
+
+---PAGE_19---
+
+1.4 Compiling Java Programs 5
+1.4 Compiling Java Programs
+TheprogramminglanguageyouwilllearninthisbookisJava, whichisahigh-
+level language. Other high-level languages you may have heard of include
+Python, C and C++, PHP, Ruby, and JavaScript.
+Before they can run, programs in high-level languages have to be translated
+into alow-level language, also called “machine language”. This translation
+takes some time, which is a small disadvantage of high-level languages. But
+high-level languages have two major advantages:
+•It ismucheasier to program in a high-level language. Programs take
+less time to write, they are shorter and easier to read, and they are more
+likely to be correct.
+•High-level languages areportable, meaning they can run on different
+kinds of computers with few or no modifications. Low-level programs
+can run on only one kind of computer.
+Two kinds of programs translate high-level languages into low-level languages:
+interpreters and compilers. Aninterpreterreads a high-level program and
+executes it, meaning that it does what the program says. It processes the pro-
+gram a little at a time, alternately reading lines and performing computations.
+Figure 1.2 shows the structure of an interpreter.
+Figure 1.2: How interpreted languages are executed.
+In contrast, acompilerreads the entire program and translates it completely
+beforetheprogramstartsrunning. Thehigh-levelprogramiscalledthesource
+code. The translated program is called theobject code, or theexecutable.
+Once a program is compiled, you can execute it repeatedly without further
+translation of the source code. As a result, compiled programs often run faster
+than interpreted programs.
+Note that object code, as a low-level language, is not portable. You cannot
+run an executable compiled for a Windows laptop on an Android phone, for
+
+
+---PAGE_20---
+
+6 Chapter 1 Computer Programming
+example. Torunaprogramondifferenttypesofmachines, itmustbecompiled
+multiple times. It can be difficult to write source code that compiles and runs
+correctly on different types of machines.
+To address this issue, Java isbothcompiled and interpreted. Instead of trans-
+lating source code directly into an executable, the Java compiler generates
+code for avirtual machine. This “imaginary” machine has the functionality
+common to desktops, laptops, tablets, phones, etc. Its language, called Java
+byte code, looks like object code and is easy and fast to interpret.
+Asaresult,it’spossibletocompileaJavaprogramononemachine,transferthe
+byte code to another machine, and run the byte code on that other machine.
+Figure 1.3 shows the steps of the development process. The Java compiler is
+a program namedjavac. It translates.javafiles into.classfiles that store the
+resulting byte code. The Java interpreter is another program, namedjava,
+which is short for “Java Virtual Machine” (JVM).
+Figure 1.3: The process of compiling and running a Java program.
+The programmer writes source code in the fileHello.javaand usesjavacto
+compile it. If there are no errors, the compiler saves the byte code in the file
+Hello.class. To run the program, the programmer usesjavato interpret the
+byte code. The result of the program is then displayed on the screen.
+Although it might seem complicated, these steps are automated for you in
+most development environments. Usually, you only have to press a button or
+type a single command to compile and interpret your program. On the other
+hand, it is important to know what steps are happening in the background, so
+if something goes wrong you can figure out what it is.
+1.5 Displaying Two Messages
+You can put as many statements as you like in themainmethod. For example,
+to display more than one line of output:
+
+
+---PAGE_21---
+
+1.6 Formatting Source Code 7
+public class Hello2 {
+public static void main(String[] args) {
+// generate some simple output
+System.out.println("Hello, World!"); // first line
+System.out.println("How are you?"); // another line
+}
+}
+As this example also shows, you can put comments at the end of a line as well
+as on lines all by themselves.
+Phrases that appear in quotation marks are calledstrings, because they con-
+tain a sequence of characters strung together in memory. Characters can be
+letters, numbers, punctuation marks, symbols, spaces, tabs, etc.
+System.out.printlnappends a special character, called anewline, that
+moves to the beginning of the next line. If you don’t want a newline at the
+end, you can useprintinstead ofprintln:
+public class Goodbye {
+public static void main(String[] args) {
+System.out.print("Goodbye, ");
+System.out.println("cruel world");
+}
+}
+In this example, the first statement does not add a newline, so the output
+appears on a single line:
+Goodbye, cruel world
+Notice that there is a space at the end of the first string, which appears in the
+output just before the wordcruel.
+1.6 Formatting Source Code
+In Java source code, some spaces are required. For example, you need at least
+one space between words, so this program is not legal:
+
+
+---PAGE_22---
+
+8 Chapter 1 Computer Programming
+publicclassGoodbye{
+publicstaticvoidmain(String[] args) {
+System.out.print("Goodbye, ");
+System.out.println("cruel world");
+}
+}
+But most other spaces are optional. For example, this programislegal:
+public class Goodbye {
+public static void main(String[] args) {
+System.out.print("Goodbye, ");
+System.out.println("cruel world");
+}
+}
+The newlines are optional, too. So we could just write this:
+public class Goodbye { public static void main(String[] args)
+{ System.out.print("Goodbye, "); System.out.println
+("cruel world");}}
+It still works, but the program is getting harder and harder to read. Newlines
+andspacesareimportantforvisuallyorganizingyourprogram,makingiteasier
+to understand the program and find errors when they occur.
+Many editors will automatically format source code with consistent indenting
+and line breaks. For example, in DrJava (see Appendix??) you can indent
+your code by selecting all text (Ctrl+A) and pressing theTabkey.
+Organizations that do a lot of software development usually have strict guide-
+lines on how to format source code. For example, Google publishes its Java
+coding standards for use in open source projects:https://google.github.
+io/styleguide/javaguide.html.
+You probably won’t understand these guidelines now, because they refer to
+language features you haven’t yet seen. But you might want to refer to them
+periodically as you read this book.
+
+
+---PAGE_23---
+
+1.7 Using Escape Sequences 9
+1.7 Using Escape Sequences
+It’s possible to display multiple lines of output with only one line of code. You
+just have to tell Java where to put the line breaks:
+public class Hello3 {
+public static void main(String[] args) {
+System.out.print("Hello!\nHow are you doing?\n");
+}
+}
+The output is two lines, each ending with a newline character:
+Hello!
+How are you doing?
+Each\nis anescape sequence, or two characters of source code that repre-
+sent a single character. (The backslash allows you toescapethe string to write
+special characters.) Notice there is no space between\nandHow. If you add
+a space there, there will be a space at the beginning of the second line.
+\nnewline
+\t tab
+\"double quote
+\\backslash
+Table 1.1: Common escape sequences
+Java has a total of eight escape sequences, and the four most commonly used
+ones are listed in Table 1.1. For example, to write quotation marks inside of
+strings, you need to escape them with a backslash:
+System.out.println("She said \"Hello!\" to me.");
+The result is as follows:
+She said "Hello!" to me.
+
+
+---PAGE_24---
+
+10 Chapter 1 Computer Programming
+1.8 What Is Computer Science?
+This book intentionally omits some details about the Java language (such
+as the other escape sequences), because our main goal is teaching you how
+to think like a computer scientist. Being able to understand computation is
+much more valuable than just learning how to write code.
+If you’re interested in learning more about Java itself, Oracle maintains an
+official set of tutorials on its website (https://thinkjava.org/tutorial).
+The “Language Basics” tutorial, found under “Learning the Java Language”, is
+a good place to start.
+One of the most interesting aspects of writing programs is deciding how to
+solve a particular problem, especially when there are multiple solutions. For
+example, there are numerous ways to sort a list of numbers, and each way has
+its advantages. In order to determine which way is best for a given situation,
+we need techniques for describing and analyzing solutions formally.
+Analgorithmis a sequence of steps that specifies how to solve a problem.
+Some algorithms are faster than others, and some use less space in computer
+memory.Computer scienceis the science of algorithms, including their
+discovery and analysis. As you learn to develop algorithms for problems you
+haven’t solved before, you will learn to think like a computer scientist.
+Designing algorithms and writing code is difficult and error-prone. For histor-
+ical reasons, programming errors are calledbugs, and the process of tracking
+them down and correcting them is calleddebugging. As you learn to debug
+your programs, you will develop new problem-solving skills. You will need to
+think creatively when unexpected errors happen.
+Although it can be frustrating, debugging is an intellectually rich, challenging,
+and interesting part of computer science. In some ways, debugging is like
+detective work. You are confronted with clues, and you have to infer the
+processes and events that led to the results you see. Thinking about how to
+correct programs and improve their performance sometimes even leads to the
+discovery of new algorithms.
+
+
+---PAGE_25---
+
+1.9 Debugging Programs 11
+1.9 Debugging Programs
+It is a good idea to read this book in front of a computer so you can try out the
+examples as you go. You can run many of the examples directly in DrJava’s
+Interactions pane (see Appendix??). But if you put the code in a source file,
+it will be easier to try out variations.
+Whenever you are experimenting with a new feature, you should also try to
+make mistakes. For example, in the Hello World program, what happens if
+you leave out one of the quotation marks? What if you leave out both? What
+if you spellprintlnwrong? These kinds of experiments help you remember
+what you read. They also help with debugging, because you learn what the
+error messages mean. It is better to make mistakes now and on purpose than
+later on and accidentally.
+Debugging is like an experimental science: once you have an idea about what
+is going wrong, you modify your program and try again. If your hypothesis
+was correct, then you can predict the result of the modification, and you take
+a step closer to a working program. If your hypothesis was wrong, you have
+to come up with a new one.
+Programminganddebuggingshouldgohandinhand. Don’tjustwriteabunch
+of code and then perform trial-and-error debugging until it all works. Instead,
+start with a program that doessomethingand make small modifications, de-
+bugging them as you go, until the program does what you want. That way,
+you will always have a working program, and isolating errors will be easier.
+AgreatexampleofthisprincipleistheLinuxoperatingsystem, whichcontains
+millions of lines of code. It started out as a simple program Linus Torvalds
+used to explore the Intel 80386 chip. According to Larry Greenfield inThe
+Linux Users’ Guide, “One of Linus’s earlier projects was a program that would
+switch between printing AAAA and BBBB. This later evolved to Linux.”
+Finally, programming sometimes brings out strong emotions. If you are strug-
+gling with a difficult bug, you might feel angry, despondent, or embarrassed.
+Remember that you are not alone, and virtually every programmer has had
+similar experiences. Don’t hesitate to reach out to a friend and ask questions!
+
+
+---PAGE_26---
+
+12 Chapter 1 Computer Programming
+1.10 Vocabulary
+Throughout the book, we try to define each term the first time we use it. At
+the end of each chapter, we include the new terms and their definitions in order
+of appearance. If you spend some time learning this vocabulary, you will have
+an easier time reading the following chapters.
+problem solving:The process of formulating a problem, finding a solution,
+and expressing the solution.
+hardware:The electronic and mechanical components of a computer, such
+as CPUs, RAM, and hard disks.
+processor:Acomputerchipthatperformssimpleinstructionslikebasicarith-
+metic and logic.
+memory:Circuits that store data as long as the computer is turned on. Not
+to be confused with permanent storage devices like hard disks and flash.
+program:A sequence of instructions that specifies how to perform tasks on
+a computer. Also known as “software”.
+programming:The application of problem solving to creating executable
+computer programs.
+statement:Part of a program that specifies one step of an algorithm.
+print statement:A statement that causes output to be displayed on the
+screen.
+method:A named sequence of statements.
+class:For now, a collection of related methods. (You will see later that there
+is a lot more to it.)
+comment:A part of a program that contains information about the program
+but has no effect when the program runs.
+high-level language:A programming language that is designed to be easy
+for humans to read and write.
+low-level language:A programming language that is designed to be easy
+for a computer to run. Also called “machine language”.
+
+
+---PAGE_27---
+
+1.10 Vocabulary 13
+portable:Theabilityofaprogramtorunonmorethanonekindofcomputer.
+interpret:To run a program in a high-level language by translating it one
+line at a time and immediately executing the corresponding instructions.
+compile:To translate a program in a high-level language into a low-level
+language, all at once, in preparation for later execution.
+source code:A program in a high-level language, before being compiled.
+object code:The output of the compiler, after translating the program.
+executable:Another name for object code that is ready to run on specific
+hardware.
+virtual machine:An emulation of a real machine. The JVM enables a com-
+puter to run Java programs.
+byte code:A special kind of object code used for Java programs. Byte code
+is similar to object code, but it is portable like a high-level language.
+string:A sequence of characters; the primary data type for text.
+newline:A special character signifying the end of a line of text. Also known
+as “line ending”, “end of line” (EOL), or “line break”.
+escape sequence:A sequence of code that represents a special character
+when used inside a string.
+algorithm:A procedure or formula for solving a problem, with or without a
+computer.
+computer science:Thescientificandpracticalapproachtocomputationand
+its applications.
+bug:An error in a program.
+debugging:The process of finding and removing errors.
+
+
+---PAGE_28---
+
+14 Chapter 1 Computer Programming
+1.11 Exercises
+At the end of each chapter, we include exercises you can do with the things
+you’ve learned. We encourage you to at least attempt every problem. You
+can’t learn to program only by reading about it; you have to practice.
+Before you can compile and run Java programs, you might have to download
+and install a few tools. There are many good options, but we recommend
+DrJava, which is an “integrated development environment” (IDE) well suited
+for beginners. Instructions for getting started are in Appendix??.
+The code for this chapter is in thech01directory ofThinkJavaCode2. See
+page x for instructions on how to download the repository. Before you start
+the exercises, we recommend that you compile and run the examples.
+Exercise 1.1Computer scientists have the annoying habit of using common
+English words to mean something other than their common English meanings.
+For example, in English, statements and comments are the same thing, but in
+programs they are different.
+1. In computer jargon, what’s the difference between astatementand a
+comment?
+2. What does it mean to say that a program isportable?
+3. In common English, what does the wordcompilemean?
+4. What is anexecutable? Why is that word used as a noun?
+The vocabulary section at the end of each chapter is intended to highlight
+words and phrases that have special meanings in computer science. When you
+see familiar words, don’t assume that you know what they mean!
+Exercise 1.2Before you do anything else, find out how to compile and run
+a Java program. Some environments provide sample programs similar to the
+example in Section 1.3.
+1. Type in the Hello World program; then compile and run it.
+2. Add a print statement that displays a second message after theHello,
+World!. Say something witty like,How are you?. Compile and run the
+program again.
+
+
+---PAGE_29---
+
+1.11 Exercises 15
+3. Add a comment to the program (anywhere), recompile, and run it again.
+The new comment should not affect the result.
+This exercise may seem trivial, but it is the starting place for many of the
+programs we will work with. To debug with confidence, you will need to have
+confidence in your programming environment.
+In some environments, it is easy to lose track of which program is executing.
+Youmightfindyourselftryingtodebugoneprogramwhileyouareaccidentally
+running another. Adding (and changing) print statements is a simple way to
+be sure that the program you are looking at is the program you are running.
+Exercise 1.3It is a good idea to commit as many errors as you can think
+of, so that you see what error messages the compiler produces. Sometimes the
+compiler tells you exactly what is wrong, and all you have to do is fix it. But
+sometimes the error messages are misleading. Over time you will develop a
+sense for when you can trust the compiler and when you have to figure things
+out yourself.
+Starting with the Hello World program, try out each of the following errors.
+After you make each change, compile the program, read the error message (if
+there is one), and then fix the error.
+1. Remove one of the opening curly braces.
+2. Remove one of the closing curly braces.
+3. Instead ofmain, writemian.
+4. Remove the wordstatic.
+5. Remove the wordpublic.
+6. Remove the wordSystem.
+7. ReplaceprintlnwithPrintln.
+8. Replaceprintlnwithprint.
+9. Delete one parenthesis.
+10. Add an extra parenthesis.
+
+
+---PAGE_30---
+
+16 Chapter 1 Computer Programming
+
+
+---PAGE_31---
+
+Chapter 2
+Variables and Operators
+This chapter describes how to write statements usingvariables, which store
+values like numbers and words, andoperators, which are symbols that perform
+a computation. We also explain three kinds of programming errors and offer
+additional debugging advice.
+To run the examples in this chapter, you will need to create a new Java class
+with amainmethod (see Section 1.3). Throughout the book, we often omit
+class and method definitions to keep the examples concise.
+2.1 Declaring Variables
+One of the most powerful features of a programming language is the ability to
+define and manipulate variables. Avariableis a named location in memory
+that stores avalue. Values may be numbers, text, images, sounds, and other
+types of data. To store a value, you first have to declare a variable:
+String message;
+This statement is called adeclaration, because it declares that the variable
+messagehas the typeString. Each variable has atypethat determines what
+kind of values it can store. For example, theinttype can store integers like
+1and-5, and thechartype can store characters like'A'and'z'.
+
+
+---PAGE_32---
+
+18 Chapter 2 Variables and Operators
+Some types begin with a capital letter and some with lowercase. You will learn
+the significance of this distinction later, but for now you should take care to
+get it right. There is no such type asIntorstring.
+To declare an integer variable namedx, you simply type this:
+int x;
+Note thatxis an arbitrary name for the variable. In general, you should use
+names that indicate what the variables mean:
+String firstName;
+String lastName;
+int hour, minute;
+This example declares two variables with typeStringand two with typeint.
+The last line shows how to declare multiple variables with the same type:hour
+andminuteare both integers. Note that each declaration statement ends with
+a semicolon (;).
+Variablenamesusuallybeginwithalowercaseletter, incontrasttoclassnames
+(likeHello) that start with a capital letter. When a variable name con-
+tains more than one word (likefirstName), it is conventional to capitalize
+the first letter of each subsequent word. Variable names are case-sensitive, so
+firstNameis not the same asfirstnameorFirstName.
+You can use any name you want for a variable. But there are about 50 reserved
+words, calledkeywords, that you are not allowed to use as variable names.
+These words includepublic,class,static,void, andint, which are used
+by the compiler to analyze the structure of the program.
+You can see the full list of keywords (https://thinkjava.org/keywords),
+but you don’t have to memorize them. Most programming editors provide
+“syntax highlighting”, which makes different parts of the program appear in
+different colors. And the compiler will complain even if one does sneak past
+you and your editor.
+2.2 Assigning Variables
+Now that we have declared some variables, we can use them to store values.
+We do that with anassignmentstatement:
+
+
+---PAGE_33---
+
+2.3 Memory Diagrams 19
+message = "Hello!"; // give message the value "Hello!"
+hour = 11; // assign the value 11 to hour
+minute = 59; // set minute to 59
+This example shows three assignments, and the comments illustrate different
+ways people sometimes talk about assignment statements. The vocabulary
+can be confusing here, but the idea is straightforward:
+•When you declare a variable, you create a named storage location.
+•When you make an assignment to a variable, you update its value.
+As a general rule, a variable has to have the same type as the value you
+assign to it. For example, you cannot store a string inminuteor an integer in
+message. We will show some examples that seem to break this rule, but we’ll
+get to that later.
+A common source of confusion is that some stringslooklike integers, but they
+are not. For example,messagecan contain the string"123", which is made
+up of the characters'1','2', and'3'. But that is not the same thing as the
+integer123:
+message = "123"; // legal
+message = 123; // not legal
+Variables must beinitialized(assigned for the first time) before they can
+be used. You can declare a variable and then assign a value later, as in the
+previous example. You can also declare and initialize on the same line:
+String message = "Hello!";
+int hour = 11;
+int minute = 59;
+2.3 Memory Diagrams
+Because Java uses the=symbol for assignment, it is tempting to interpret the
+statementa = bas a statement of equality. It is not!
+Equality is commutative, and assignment is not. For example, in mathematics
+ifa= 7, then7 =a. In Javaa = 7;is a legal assignment statement, but
+
+
+---PAGE_34---
+
+20 Chapter 2 Variables and Operators
+7 = a;is not. The left side of an assignment statement has to be a variable
+name (storage location).
+Also, in mathematics, a statement of equality is true for all time. Ifa=b
+now,ais always equal tob. In Java, an assignment statement can make two
+variables equal, but they don’t have to stay that way:
+int a = 5;
+int b = a; // a and b are now equal
+a = 3; // a and b are no longer equal
+The third line changes the value ofa, but it does not change the value ofb, so
+they are no longer equal.
+Taken together, the variables in a program and their current values make up
+the program’sstate. Figure 2.1 shows the state of the program after these
+assignment statements run.
+53a
+b
+Figure 2.1: Memory diagram of the variablesaandb.
+Diagrams like this one that show the state of the program are calledmemory
+diagrams. Each variable is represented with a box showing the name of the
+variable on the outside and its current value inside.
+As the program runs, the state of memory changes, so memory diagrams show
+only a particular point in time. For example, if we added the lineint c = 0;
+to the previous example, the memory diagram would look like Figure 2.2.
+53a
+b
+0c
+Figure 2.2: Memory diagram of the variablesa,b, andc.
+
+
+---PAGE_35---
+
+2.4 Printing Variables 21
+2.4 Printing Variables
+You can display the current value of a variable by usingprintorprintln.
+The following statements declare a variable namedfirstLine, assign it the
+value"Hello, again!", and display that value:
+String firstLine = "Hello, again!";
+System.out.println(firstLine);
+When we talk about displaying a variable, we generally mean thevalueof the
+variable. To display thenameof a variable, you have to put it in quotes:
+System.out.print("The value of firstLine is ");
+System.out.println(firstLine);
+For this example, the output is as follows:
+The value of firstLine is Hello, again!
+Conveniently, the code for displaying a variable is the same regardless of its
+type. For example:
+int hour = 11;
+int minute = 59;
+System.out.print("The current time is ");
+System.out.print(hour);
+System.out.print(":");
+System.out.print(minute);
+System.out.println(".");
+The output of this program is shown here:
+The current time is 11:59.
+To output multiple values on the same line, it’s common to use severalprint
+statements followed byprintlnat the end. But don’t forget theprintln!
+On many computers, the output fromprintis stored without being displayed
+untilprintlnis run; then the entire line is displayed at once. If you omit the
+println, the program might display the stored output at unexpected times or
+even terminate without displaying anything.
+
+
+---PAGE_36---
+
+22 Chapter 2 Variables and Operators
+2.5 Arithmetic Operators
+Operatorsare symbols that represent simple computations. For example, the
+addition operator is+, subtraction is-, multiplication is*, and division is/.
+The following program converts a time of day to minutes:
+int hour = 11;
+int minute = 59;
+System.out.print("Number of minutes since midnight: ");
+System.out.println(hour * 60 + minute);
+The output is as follows:
+Number of minutes since midnight: 719
+In this program,hour * 60 + minuteis anexpression, which represents a
+single value to be computed (719). When the program runs, each variable is
+replaced by its current value, and then the operators are applied. The values
+that operators work with are calledoperands.
+Expressions are generally a combination of numbers, variables, and operators.
+When compiled and executed, they become a single value. For example, the
+expression1 + 1has the value2. In the expressionhour - 1, Java replaces
+the variable with its value, yielding11 - 1, which has the value10.
+In the expressionhour * 60 + minute, both variables get replaced, yielding
+11 * 60 + 59. The multiplication happens first, yielding660 + 59. Then
+the addition yields719.
+Addition, subtraction, and multiplication all do what you expect, but you
+might be surprised by division. For example, the following fragment tries to
+compute the fraction of an hour that has elapsed:
+System.out.print("Fraction of the hour that has passed: ");
+System.out.println(minute / 60);
+The output is as follows:
+Fraction of the hour that has passed: 0
+
+
+---PAGE_37---
+
+2.6 Floating-Point Numbers 23
+This result often confuses people. The value ofminuteis59, and 59 divided
+by 60 should be 0.98333, not 0. The problem is that Java performsinteger
+divisionwhen the operands are integers. By design, integer division always
+rounds toward zero, even in cases like this one where the next integer is close.
+As an alternative, we can calculate a percentage rather than a fraction:
+System.out.print("Percent of the hour that has passed: ");
+System.out.println(minute * 100 / 60);
+The new output is as follows:
+Percent of the hour that has passed: 98
+Again the result is rounded down, but at least now it’s approximately correct.
+2.6 Floating-Point Numbers
+A more general solution is to usefloating-pointnumbers, which represent
+values with decimal places. In Java, the default floating-point type is called
+double, which is short for “double-precision”. You can createdoublevariables
+and assign values to them the same way we did for the other types:
+double pi;
+pi = 3.14159;
+Java performsfloating-point divisionwhen one or more operands aredouble
+values. So we can solve the problem from the previous section:
+double minute = 59.0;
+System.out.print("Fraction of the hour that has passed: ");
+System.out.println(minute / 60.0);
+The output is shown here:
+Fraction of the hour that has passed: 0.9833333333333333
+Although floating-point numbers are useful, they can be a source of confusion.
+For example, Java distinguishes the integer value1from the floating-point
+value1.0, even though they seem to be the same number. They belong to
+
+
+---PAGE_38---
+
+24 Chapter 2 Variables and Operators
+different data types, and strictly speaking, you are not allowed to make as-
+signments between types.
+The following is illegal because the variable on the left is anintand the value
+on the right is adouble:
+int x = 1.1; // compiler error
+It is easy to forget this rule, because in many cases Javaautomaticallyconverts
+from one type to another:
+double y = 1; // legal, but bad style
+The preceding example should be illegal, but Java allows it by converting the
+intvalue1tothedoublevalue1.0automatically. Thisleniencyisconvenient,
+but it often causes problems for beginners. For example:
+double y = 1 / 3; // common mistake
+You might expect the variableyto get the value0.333333, which is a legal
+floating-point value. But instead it gets the value0.0. The expression on the
+right divides two integers, so Java does integer division, which yields theint
+value0. Converted todouble, the value assigned toyis0.0.
+One way to solve this problem (once you figure out the bug) is to make the
+right-hand side a floating-point expression. The following setsyto0.333333,
+as expected:
+double y = 1.0 / 3.0; // correct
+As a matter of style, you should always assign floating-point values to floating-
+point variables. The compiler won’t make you do it, but you never know when
+a simple mistake will come back and haunt you.
+2.7 Rounding Errors
+Most floating-point numbers are onlyapproximatelycorrect. Some numbers,
+like reasonably sized integers, can be represented exactly. But repeating frac-
+tions, like1/3, and irrational numbers, likeπ, cannot. To represent these
+numbers, computers have to round off to the nearest floating-point number.
+
+
+---PAGE_39---
+
+2.8 Operators for Strings 25
+The difference between the number we want and the floating-point number
+we get is calledrounding error. For example, the following two statements
+should be equivalent:
+System.out.println(0.1 * 10);
+System.out.println(0.1 + 0.1 + 0.1 + 0.1 + 0.1
++ 0.1 + 0.1 + 0.1 + 0.1 + 0.1);
+But on many machines, the output is as follows:
+1.0
+0.9999999999999999
+The problem is that0.1is a repeating fraction when converted into binary. So
+its floating-point representation stored in memory is only approximate. When
+we add up the approximations, the rounding errors accumulate.
+For many applications (like computer graphics, encryption, statistical anal-
+ysis, and multimedia rendering), floating-point arithmetic has benefits that
+outweigh the costs. But if you needabsoluteprecision, use integers instead.
+For example, consider a bank account with a balance of $123.45:
+double balance = 123.45; // potential rounding error
+In this example, balances will become inaccurate over time as the variable is
+used in arithmetic operations like deposits and withdrawals. The result would
+be angry customers and potential lawsuits. You can avoid the problem by
+representing the balance as an integer:
+int balance = 12345; // total number of cents
+This solution works as long as the number of cents doesn’t exceed the largest
+int, which is about 2 billion.
+2.8 Operators for Strings
+In general, you cannot perform mathematical operations on strings, even if
+the strings look like numbers. The following expressions are illegal:
+"Hello" - 1 "World" / 123 "Hello" * "World"
+
+
+---PAGE_40---
+
+26 Chapter 2 Variables and Operators
+The+operator works with strings, but it might not do what you expect. For
+strings, the+operator performsconcatenation, which means joining end-to-
+end. So"Hello, " + "World!"yields the string"Hello, World!".
+LikewiseifyouhaveavariablecallednamethathastypeString, theexpression
+"Hello, " + nameappendsthevalueofnametothehellostring, whichcreates
+a personalized greeting.
+Since addition is defined for both numbers and strings, Java performs auto-
+matic conversions you may not expect:
+System.out.println(1 + 2 + "Hello");
+// the output is 3Hello
+System.out.println("Hello" + 1 + 2);
+// the output is Hello12
+Java executes these operations from left to right. In the first line,1 + 2is
+3, and3 + "Hello"is"3Hello". But in the second line,"Hello" + 1is
+"Hello1", and"Hello1" + 2is"Hello12".
+When more than one operator appears in an expression, they are evaluated
+according to theorder of operations. Generally speaking, Java evaluates
+operators from left to right (as you saw in the previous section). But for
+numeric operators, Java follows mathematical conventions:
+•Multiplication and division take “precedence” over addition and subtrac-
+tion, which means they happen first. So1 + 2 * 3yields 7, not 9, and
+2 + 4 / 2yields 4, not 3.
+•If the operators have the same precedence, they are evaluated from left
+to right. So in the expressionminute * 100 / 60, the multiplication
+happens first; if the value ofminuteis 59, we get5900 / 60, which
+yields 98. If these same operations had gone from right to left, the result
+would have been59 * 1, which is incorrect.
+•Anytime you want to override the order of operations (or you are not
+sure what it is) you can use parentheses. Expressions in parentheses are
+evaluated first, so(1 + 2) * 3is 9. You can also use parentheses to
+make an expression easier to read, as in(minute * 100) / 60, even
+though it doesn’t change the result.
+
+
+---PAGE_41---
+
+2.9 Compiler Error Messages 27
+See the official Java tutorials for a complete table of operator precedence
+(https://thinkjava.org/operators). If the order of operations is not obvi-
+ous when looking at an expression, you can always add parentheses to make it
+more clear. But over time, you should internalize these kinds of details about
+the Java language.
+2.9 Compiler Error Messages
+Three kinds of errors can occur in a program: compile-time errors, run-time
+errors, and logic errors. It is useful to distinguish among them in order to
+track them down more quickly.
+Compile-timeerrors occur when you violate the rules of the Java language.
+For example, parentheses and braces have to come in matching pairs. So
+(1 + 2)is legal, but8)is not. In the latter case, the program cannot be
+compiled, and the compiler displays a “syntax error”.
+Error messages from the compiler usually indicate where in the program the
+error occurred. Sometimes they can tell you exactly what the error is. As an
+example, let’s get back to the Hello World program from Section 1.3:
+public class Hello {
+public static void main(String[] args) {
+// generate some simple output
+System.out.println("Hello, World!");
+}
+}
+If you forget the semicolon at the end of the print statement, you might get
+an error message like this:
+File: Hello.java [line: 5]
+Error:';'expected
+That’s pretty good: the location of the error is correct, and the error message
+tells you what’s wrong. But error messages are not always easy to understand.
+Sometimes the compiler reports the place in the program where the error was
+
+
+---PAGE_42---
+
+28 Chapter 2 Variables and Operators
+detected, not where it actually occurred. And sometimes the description of the
+problem is more confusing than helpful.
+For example, if you forget the closing brace at the end ofmain(line 6), you
+might get a message like this:
+File: Hello.java [line: 7]
+Error: reached end of file while parsing
+There are two problems here. First, the error message is written from the com-
+piler’s point of view, not yours.Parsingis the process of reading a program
+before translating; if the compiler gets to the end of the file while still parsing,
+that means something was omitted. But the compiler doesn’t know what. It
+also doesn’t know where. The compiler discovers the error at the end of the
+program (line 7), but the missing brace should be on the previous line.
+Error messages contain useful information, so you should make an effort to
+read and understand them. But don’t take them too literally. During the first
+few weeks of your programming career, you will probably spend a lot of time
+tracking down syntax and other compile-time errors. As you gain experience,
+you will make fewer mistakes and find them more quickly.
+2.10 Other Types of Errors
+The second type of error is arun-time error, so-called because it does not
+appear until after the program has started running. In Java, these errors occur
+while the interpreter is executing byte code and something goes wrong. These
+errorsarealsocalled“exceptions” becausetheyusuallyindicatethatsomething
+unexpected has happened.
+Run-time errors are rare in the simple programs you will see in the first few
+chapters, so it might be a while before you encounter one. When a run-time
+error occurs, the program “crashes” (terminates) and displays an error message
+that explains what happened and where. For example, if you accidentally
+divide by zero, you will get a message like this:
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+at Hello.main(Hello.java:5)
+
+
+---PAGE_43---
+
+2.11 Vocabulary 29
+Error messages are very useful for debugging. The first line includes the name
+of the exception,ArithmeticException, and a message that indicates more
+specifically what happened, division by zero. The next line shows the method
+where the error occurred;Hello.mainindicates the methodmainin the class
+Hello. It also reports the file where the method is defined,Hello.java, and
+the line number where the error occurred,5.
+The third type of error is alogic error. If your program has a logic error, it
+will compile and run without generating error messages, but it will not do the
+right thing. Instead, it will do exactly what you told it to do. For example,
+here is a version of the Hello World program with a logic error:
+public class Hello {
+public static void main(String[] args) {
+System.out.println("Hello, ");
+System.out.println("World!");
+}
+}
+This program compiles and runs just fine, but the output is as follows:
+Hello,
+World!
+Assuming that we wanted the output on one line, this is not correct. The
+problem is that the first line usesprintln, when we probably meant to use
+print(see the “Goodbye, cruel world” example of Section 1.5).
+Identifying logic errors can be hard because you have to work backward, look-
+ing at the output of the program, trying to figure out why it is doing the wrong
+thing, and how to make it do the right thing. Usually, the compiler and the
+interpreter can’t help you, since they don’t know what the right thing is.
+2.11 Vocabulary
+variable:A named storage location for values. All variables have a type,
+which is declared when the variable is created.
+
+
+---PAGE_44---
+
+30 Chapter 2 Variables and Operators
+value:A number, string, or other data that can be stored in a variable. Every
+value belongs to a type (e.g.,intorString).
+type:Mathematically speaking, a set of values. The type of a variable deter-
+mines which values it can have.
+declaration:A statement that creates a new variable and specifies its type.
+keyword:A reserved word used by the compiler to analyze programs. You
+cannot use keywords (likepublic,class, andvoid) as variable names.
+assignment:A statement that gives a value to a variable.
+initialize:To assign a variable for the first time.
+state:The variables in a program and their current values.
+memory diagram:A graphical representation of the state of a program at
+a point in time.
+operator:A symbol that represents a computation like addition, multiplica-
+tion, or string concatenation.
+operand:One of the values on which an operator operates. Most operators
+in Java require two operands.
+expression:A combination of variables, operators, and values that repre-
+sents a single value. Expressions also have types, as determined by their
+operators and operands.
+floating-point:A data type that represents numbers with an integer part
+and a fractional part. In Java, the default floating-point type isdouble.
+rounding error:The difference between the number we want to represent
+and the nearest floating-point number.
+concatenate:To join two values, often strings, end to end.
+order of operations:Therulesthatdetermineinwhatorderexpressionsare
+evaluated. Also known as “operator precedence”.
+compile-time error:An error in the source code that makes it impossible
+to compile. Also called a “syntax error”.
+
+
+---PAGE_45---
+
+2.12 Exercises 31
+parse:To analyze the structure of a program; what the compiler does first.
+run-time error:An error in a program that makes it impossible to run to
+completion. Also called an “exception”.
+logic error:An error in a program that makes it do something other than
+what the programmer intended.
+2.12 Exercises
+The code for this chapter is in thech02directory ofThinkJavaCode2. See
+page x for instructions on how to download the repository. Before you start
+the exercises, we recommend that you compile and run the examples.
+If you have not already read Appendix??, now might be a good time. It
+describes the DrJava Interactions pane, which is a useful way to develop and
+test short fragments of code without writing a complete class definition.
+Exercise 2.1If you are using this book in a class, you might enjoy this
+exercise. Find a partner and playStump the Chump:
+Start with a program that compiles and runs correctly. One player looks
+away, while the other player adds an error to the program. Then the first
+player tries to find and fix the error. You get two points if you find the error
+without compiling the program, one point if you find it using the compiler,
+and your opponent gets a point if you don’t find it.
+Exercise 2.2The point of this exercise is (1) to use string concatenation
+to display values with different types (intandString), and (2) to practice
+developing programs gradually by adding a few statements at a time.
+1. Create a new program namedDate.java. Copy or type in something like
+the Hello World program and make sure you can compile and run it.
+2. Following the example in Section 2.4, write a program that creates vari-
+ables namedday,date,month, andyear. The variabledaywill contain
+the day of the week (like Friday), anddatewill contain the day of the
+month (like the 13th). Assign values to those variables that represent
+today’s date.
+
+
+---PAGE_46---
+
+32 Chapter 2 Variables and Operators
+3. Display the value of each variable on a line by itself. This is an interme-
+diate step that is useful for checking that everything is working so far.
+Compile and run your program before moving on.
+4. Modify the program so that it displays the date in standard American
+format; for example:Thursday, July 18, 2019.
+5. Modify the program so it also displays the date in European format. The
+final output should be as follows:
+American format: Thursday, July 18, 2019
+European format: Thursday 18 July 2019
+Exercise 2.3The point of this exercise is to (1) use some of the arithmetic
+operators, and (2) start thinking about compound entities (like time of day)
+that are represented with multiple values.
+1. Create a new program calledTime.java. From now on, we won’t remind
+you to start with a small, working program, but you should.
+2. Following the example program in Section 2.4, create variables named
+hour,minute, andsecond. Assign values that are roughly the current
+time. Use a 24-hour clock so that at 2:00 PM the value ofhouris14.
+3. Make the program calculate and display the number of seconds since
+midnight.
+4. Calculate and display the number of seconds remaining in the day.
+5. Calculate and display the percentage of the day that has passed. You
+might run into problems when computing percentages with integers, so
+consider using floating-point.
+6. Change the values ofhour,minute, andsecondto reflect the current
+time. Then write code to compute the elapsed time since you started
+working on this exercise.
+Hint:You might want to use additional variables to hold values during the
+computation. Variables that are used in a computation but never displayed
+are sometimes called “intermediate” or “temporary” variables.
+
+
+---PAGE_47---
+
+Chapter 3
+Input and Output
+The programs you’ve looked at so far simply display messages, which doesn’t
+really involve that much computation. This chapter shows you how to read
+input from the keyboard, use that input to calculate a result, and then format
+that result for output.
+3.1 The System Class
+We have been usingSystem.out.printlnfor a while, but you might not
+have thought about what it means.Systemis a class that provides methods
+related to the “system”, or environment, where programs run. It also pro-
+videsSystem.out, which is a special value that has additional methods (like
+println) for displaying output.
+In fact, we can useSystem.out.printlnto display the value ofSystem.out:
+System.out.println(System.out);
+The result is shown here:
+java.io.PrintStream@685d72cd
+This output indicates thatSystem.outis aPrintStream, which is defined in a
+package calledjava.io. Apackageis a collection of related classes;java.io
+contains classes for I/O which stands for “input and output”.
+
+
+---PAGE_48---
+
+34 Chapter 3 Input and Output
+The numbers and letters after the@sign are theaddressofSystem.out,
+represented as a hexadecimal (base 16) number. The address of a value is
+its location in the computer’s memory, which might be different on different
+computers. In this example, the address is685d72cd, but if you run the same
+code, you will likely get something else.
+As shown in Figure 3.1,Systemis defined in a file calledSystem.java, and
+PrintStreamis defined inPrintStream.java. These files are part of the Java
+library, which is an extensive collection of classes that you can use in your
+programs. The source code for these classes is usually included with the com-
+piler (see Section??).
+Figure 3.1:System.out.printlnrefers to theoutvariable of theSystem
+class, which is aPrintStreamthat provides a method calledprintln.
+3.2 The Scanner Class
+TheSystemclass also provides the special valueSystem.in, which is an
+InputStreamthat has methods for reading input from the keyboard. These
+methods are not convenient to use, but fortunately Java provides other classes
+that make it easy to handle common input tasks.
+For example,Scanneris a class that provides methods for inputting words,
+numbers, and other data.Scanneris provided byjava.util, which is a
+package that contains various “utility classes”. Before you can useScanner,
+you have to import it like this:
+
+
+---PAGE_49---
+
+3.2 The Scanner Class 35
+import java.util.Scanner;
+Thisimport statementtells the compiler that when you refer toScanner,
+you mean the one defined injava.util. Using an import statement is neces-
+sary because there might be another class namedScannerin another package.
+Next you have to initialize theScanner. This line declares aScannervariable
+namedinand creates aScannerthat reads input fromSystem.in:
+Scanner in = new Scanner(System.in);
+TheScannerclass provides a method callednextLinethat reads a line of
+input from the keyboard and returns aString. Here’s a complete example
+that reads two lines and repeats them back to the user:
+import java.util.Scanner;
+public class Echo {
+public static void main(String[] args) {
+String line;
+Scanner in = new Scanner(System.in);
+System.out.print("Type something: ");
+line = in.nextLine();
+System.out.println("You said: " + line);
+System.out.print("Type something else: ");
+line = in.nextLine();
+System.out.println("You also said: " + line);
+}
+}
+Import statements can’t be inside a class definition. By convention, they are
+usually at the beginning of the file. If you omit the import statement, you get
+a compiler error like “cannot find symbol”. That means the compiler doesn’t
+know where to find the definition forScanner.
+You might wonder why we can use theSystemclass without importing it.
+Systembelongs to thejava.langpackage, which is imported automatically.
+
+
+---PAGE_50---
+
+36 Chapter 3 Input and Output
+According to the documentation,java.lang“provides classes that are funda-
+mental to the design of the Java programming language.” TheStringclass is
+also part ofjava.lang.
+3.3 Language Elements
+At this point, we have seen nearly all of the organizational units that make up
+Java programs. Figure 3.2 shows how these “language elements” are related.
+Figure 3.2: Elements of the Java language, from largest to smallest.
+Java applications are typically organized into packages (likejava.ioand
+java.util) that include multiple classes (likePrintStreamandScanner).
+Each class defines its own methods (likeprintlnandnextLine), and each
+method is a sequence of statements.
+Each statement performs one or more computations, depending on how many
+expressions it has, and each expression represents a single value to compute.
+For example, the assignment statementhours = minutes / 60.0;contains
+a single expression:minutes / 60.0.
+Tokensare the most basic elements of a program, including numbers, vari-
+able names, operators, keywords, parentheses, braces, and semicolons. In the
+previous example, the tokens arehours,=,minutes,/,60.0, and;(spaces
+are ignored by the compiler).
+
+
+---PAGE_51---
+
+3.4 Literals and Constants 37
+Knowing this terminology is helpful, because error messages often say things
+like “not a statement” or “illegal start of expression” or “unexpected token”.
+Comparing Java to English, statements are complete sentences, expressions
+are phrases, and tokens are individual words and punctuation marks.
+Note there is a big difference between the Javalanguage, which defines the
+elements in Figure 3.2, and the Javalibrary, which provides the built-in classes
+that you can import. For example, the keywordspublicandclassare part
+of the Java language, but the namesPrintStreamandScannerare not.
+The standard edition of Java comes withseveral thousandclasses you can use,
+which can be both exciting and intimidating. You can browse this library
+on Oracle’s website (https://thinkjava.org/apidoc). Interestingly, most
+of the Java library is written in Java.
+3.4 Literals and Constants
+Although most of the world has adopted the metric system for weights and
+measures, some countries are stuck with imperial units. For example, when
+talking with friends in Europe about the weather, people in the United States
+might have to convert from Celsius to Fahrenheit and back. Or they might
+want to convert height in inches to centimeters.
+We can write a program to help. We’ll use aScannerto input a measurement
+in inches, convert to centimeters, and then display the results. The following
+lines declare the variables and create theScanner:
+int inch;
+double cm;
+Scanner in = new Scanner(System.in);
+The next step is to prompt the user for the input. We’ll useprintinstead of
+printlnso the user can enter the input on the same line as theprompt. And
+we’ll use theScannermethodnextInt, which reads input from the keyboard
+and converts it to an integer:
+System.out.print("How many inches? ");
+inch = in.nextInt();
+
+
+---PAGE_52---
+
+38 Chapter 3 Input and Output
+Next we multiply the number of inches by 2.54, since that’s how many cen-
+timeters there are per inch, and display the results:
+cm = inch * 2.54;
+System.out.print(inch + " in = ");
+System.out.println(cm + " cm");
+This code works correctly, but it has a minor problem. If another programmer
+reads this code, they might wonder where 2.54 comes from. For the benefit of
+others (and yourself in the future), it would be better to assign this value to
+a variable with a meaningful name.
+A value that appears in a program, like the number 2.54, is called aliteral.
+In general, there’s nothing wrong with literals. But when numbers like 2.54
+appear in an expression with no explanation, they make the code hard to read.
+And if the same value appears many times and could change in the future, it
+makes the code hard to maintain.
+Values like 2.54 are sometimes calledmagic numbers(with the implication
+that being magic is not a good thing). A good practice is to assign magic
+numbers to variables with meaningful names, like this:
+double cmPerInch = 2.54;
+cm = inch * cmPerInch;
+This version is easier to read and less error-prone, but it still has a problem.
+Variables can vary (hence the term), but the number of centimeters in an inch
+does not. Once we assign a value tocmPerInch, it should never change. Java
+provides the keywordfinal, a language feature that enforces this rule:
+final double CM_PER_INCH = 2.54;
+Declaring that a variable isfinalmeans that it cannot be reassigned once it
+has been initialized. If you try, the compiler gives an error.
+Variables declared asfinalare calledconstants. By convention, names for
+constants are all uppercase, with the underscore character (_) between words.
+
+
+---PAGE_53---
+
+3.5 Formatting Output 39
+3.5 Formatting Output
+When you output adoubleby usingprintorprintln, it displays up to 16
+decimal places:
+System.out.print(4.0 / 3.0);
+The result is as follows:
+1.3333333333333333
+That might be more than you want.System.outprovides another method,
+calledprintf, that gives you more control of the format. The “f” inprintf
+stands for “formatted”. Here’s an example:
+System.out.printf("Four thirds = %.3f", 4.0 / 3.0);
+The first value in the parentheses is aformat stringthat specifies how the
+output should be displayed. This format string contains ordinary text followed
+by aformat specifier, which is a special sequence that starts with a percent
+sign. The format specifier%.3findicates that the following value should be
+displayed as floating-point, rounded to three decimal places:
+Four thirds = 1.333
+The format string can contain any number of format specifiers; here’s an ex-
+ample with two of them:
+int inch = 100;
+double cm = inch * CM_PER_INCH;
+System.out.printf("%d in = %f cm\n", inch, cm);
+The result is as follows:
+100 in = 254.000000 cm
+Likeprint,printfdoes not append a newline. So format strings often end
+with a newline character.
+The format specifier%ddisplays integer values (“d” stands for “decimal”, mean-
+ing base 10 integer). The values are matched up with the format specifiers in
+order, soinchis displayed using%d, andcmis displayed using%f.
+
+
+---PAGE_54---
+
+40 Chapter 3 Input and Output
+Learning about format strings is like learning a sublanguage within Java.
+There are many options, and the details can be overwhelming. Table 3.1
+lists a few common uses, to give you an idea of how things work.
+%dInteger in base 10 (“decimal”) 12345
+%,dInteger with comma separators 12,345
+%08dPadded with zeros, at least 8 digits wide 00012345
+%fFloating-point number 6.789000
+%.2fRounded to 2 decimal places 6.79
+%sString of characters "Hello"
+%xInteger in base 16 (“hexadecimal”) bc614e
+Table 3.1: Example format specifiers
+For more details, refer to the documentation ofjava.util.Formatter. The
+easiest way to find documentation for Java classes is to do a web search for
+“Java” and the name of the class.
+3.6 Reading Error Messages
+Notice that the values you pass toprintfare separated by commas. If you are
+used to using the+operator to concatenate strings, you might write something
+like this by accident:
+System.out.printf("inches = %d" + inch); // error
+This line of code is legal, so the compiler won’t catch the mistake. Instead,
+when you run the program, it causes an exception:
+Exception in thread "main" java.util.MissingFormatArgumentException:
+Format specifier'%d'
+at java.util.Formatter.format(Formatter.java:2519)
+at java.io.PrintStream.format(PrintStream.java:970)
+at java.io.PrintStream.printf(PrintStream.java:871)
+at Example.main(Example.java:10)
+
+
+---PAGE_55---
+
+3.7 Type Cast Operators 41
+As you saw in Section 2.10, the error message includes the name of the ex-
+ception,MissingFormatArgumentException, followed by additional details,
+Format specifier ’%d’. That means it doesn’t know what value to substi-
+tute for%d.
+The problem is that concatenation happens first, beforeprintfexecutes. If
+the value ofinchis100, the result of concatenation is"inches = %d100". So
+printfgets the format string, but it doesn’t get any values to format.
+The error message also includes astack tracethat shows the method that
+was running when the error was detected,java.util.Formatter.format; the
+method that ran it,java.io.PrintStream.format; the method that ranthat,
+java.io.PrintStream.printf; and finally the method you actually wrote,
+Example.main.
+Each line also names the source file of the method and the line it was on
+(e.g.,Example.java:10). That’s a lot of information, and it includes method
+names and filenames you have no reason to know at this point. But don’t be
+overwhelmed.
+When you see an error message like this, read the first line carefully to seewhat
+happened. Then read the last line to seewhereit happened. In some IDEs,
+you can click the error message, and it will take you to the line of code that
+was running. But remember that where the error is discovered is not always
+where it was caused.
+3.7 Type Cast Operators
+Now suppose we have a measurement in centimeters, and we want to round it
+off to the nearest inch. It is tempting to write this:
+inch = cm / CM_PER_INCH; // syntax error
+But the result is an error—you get something like, “incompatible types: pos-
+sible lossy conversion from double to int”. The problem is that the value on
+the right is floating-point, and the variable on the left is an integer.
+Java converts anintto adoubleautomatically, since no information is lost
+in the process. On the other hand, going fromdoubletointwould lose the
+
+
+---PAGE_56---
+
+42 Chapter 3 Input and Output
+decimal places. Java doesn’t perform this operation automatically in order to
+ensure that you are aware of the loss of the fractional part of the number.
+Thesimplestwaytoconvertafloating-pointvaluetoanintegeristouseatype
+cast, so called because it molds, or “casts”, a value from one type to another.
+The syntax for type casting is to put the name of the type in parentheses and
+use it as an operator:
+double pi = 3.14159;
+int x = (int) pi;
+The(int)operator has the effect of converting what follows into an integer.
+In this example,xgets the value3. Like integer division, casting to an in-
+teger always rounds toward zero, even if the fractional part is0.999999(or
+-0.999999). In other words, it simply throws away the fractional part.
+In order to use a cast operator, the types must be compatible. For example,
+you can’t cast aStringto anintbecause a string is not a number:
+String str = "3";
+int x = (int) str; // error: incompatible types
+Type casting takes precedence over arithmetic operations. In the following
+example, the value ofpigets converted to an integer before the multiplication:
+double pi = 3.14159;
+double x = (int) pi * 20.0; // result is 60.0, not 62.0
+Keeping that in mind, here’s how we can convert centimeters to inches:
+inch = (int) (cm / CM_PER_INCH);
+System.out.printf("%f cm = %d in\n", cm, inch);
+The parentheses after the cast operator require the division to happen before
+the type cast. And the result is rounded toward zero. You will see in the next
+chapter how to round floating-point numbers to the closest integer.
+3.8 Remainder Operator
+Let’s take the example one step further: suppose you have a measurement in
+inches and you want to convert to feet and inches. The goal is divide by 12
+(the number of inches in a foot) and keep the remainder.
+
+
+---PAGE_57---
+
+3.9 Putting It All Together 43
+You have already seen the division operation (/), which computes the quotient
+of two numbers. If the numbers are integers, the operation is integer division.
+Java also provides themodulooperation (%), which divides two numbers and
+computes the remainder.
+Using division and modulo, we can convert to feet and inches like this:
+feet = 76 / 12; // quotient
+inches = 76 % 12; // remainder
+The first line yields 6. The second line, which is pronounced “76 mod 12”,
+yields 4. So 76 inches is 6 feet, 4 inches.
+Many people (and textbooks) incorrectly refer to%as the “modulus operator”.
+In mathematics, however,modulusis the number you’re dividing by. In the
+previous example, the modulus is 12.
+The Java language specification refers to%as the “remainder operator”. The
+remainder operator looks like a percent sign, but you might find it helpful to
+think of it as a division sign (÷) rotated to the left.
+Modular arithmetic turns out to be surprisingly useful. For example, you can
+check whether one number is divisible by another: ifx % yis0, thenxis
+divisible byy. You can use the remainder operator to “extract” digits from a
+number:x % 10yields the rightmost digit ofx, andx % 100yields the last
+two digits. And many encryption algorithms use remainders extensively.
+3.9 Putting It All Together
+At this point, you have seen enough Java to write useful programs that solve
+everyday problems. You can (1) import Java library classes, (2) create a
+Scanner, (3) get input from the keyboard, (4) format output withprintf,
+and (5) divide and mod integers. Now we will put everything together in a
+complete program:
+
+
+---PAGE_58---
+
+44 Chapter 3 Input and Output
+import java.util.Scanner;
+/**
+* C

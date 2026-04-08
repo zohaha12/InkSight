@@ -1,0 +1,1660 @@
+
+
+---PAGE_1---
+
+Think C++
+Allen B. Downey
+Version 1.1.0
+
+
+---PAGE_2---
+
+2
+Think C++
+Copyright (C) 1999 Allen B. Downey
+Green Tea Press
+9 Washburn Ave
+Needham MA 02492
+Permissionisgrantedtocopy, distribute, transmitandada ptthisworkunder
+a Creative Commons Attribution-NonCommercial-ShareAlik e 4.0 International
+License:https://creativecommons.org/licenses/by-nc/4.0/ .
+If you are interested in distributing a commercial version o f this work, please
+contact the author.
+The LATEX source and code for this book is available from
+https://github.com/AllenDowney/ThinkCPP
+
+
+---PAGE_3---
+
+Contents
+1 The way of the program 1
+1.1 What is a programming language? . . . . . . . . . . . . . . . . . 1
+1.2 What is a program? . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.3 What is debugging? . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.3.1 Compile-time errors . . . . . . . . . . . . . . . . . . . . . 4
+1.3.2 Run-time errors . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.3.3 Logic errors and semantics . . . . . . . . . . . . . . . . . 4
+1.3.4 Experimental debugging . . . . . . . . . . . . . . . . . . . 5
+1.4 Formal and natural languages . . . . . . . . . . . . . . . . . . . . 5
+1.5 The ﬁrst program . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+1.6 Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+2 Variables and types 11
+2.1 More output . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.2 Values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+2.3 Variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+2.4 Assignment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+2.5 Outputting variables . . . . . . . . . . . . . . . . . . . . . . . . . 14
+2.6 Keywords . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+2.7 Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+2.8 Order of operations . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+2.9 Operators for characters . . . . . . . . . . . . . . . . . . . . . . . 17
+2.10 Composition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+2.11 Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+3 Function 21
+3.1 Floating-point . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+3.2 Converting from doubletoint. . . . . . . . . . . . . . . . . . . 22
+3.3 Math functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+3.4 Composition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+3.5 Adding new functions . . . . . . . . . . . . . . . . . . . . . . . . 24
+3.6 Deﬁnitions and uses . . . . . . . . . . . . . . . . . . . . . . . . . 26
+3.7 Programs with multiple functions . . . . . . . . . . . . . . . . . . 2 7
+3.8 Parameters and arguments . . . . . . . . . . . . . . . . . . . . . 28
+i
+
+
+---PAGE_4---
+
+ii CONTENTS
+3.9 Parameters and variables are local . . . . . . . . . . . . . . . . . 2 9
+3.10 Functions with multiple parameters . . . . . . . . . . . . . . . . . 30
+3.11 Functions with results . . . . . . . . . . . . . . . . . . . . . . . . 30
+3.12 Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+4 Conditionals and recursion 33
+4.1 The modulus operator . . . . . . . . . . . . . . . . . . . . . . . . 33
+4.2 Conditional execution . . . . . . . . . . . . . . . . . . . . . . . . 33
+4.3 Alternative execution . . . . . . . . . . . . . . . . . . . . . . . . . 34
+4.4 Chained conditionals . . . . . . . . . . . . . . . . . . . . . . . . . 35
+4.5 Nested conditionals . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+4.6 The returnstatement . . . . . . . . . . . . . . . . . . . . . . . . 36
+4.7 Recursion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+4.8 Inﬁnite recursion . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+4.9 Stack diagrams for recursive functions . . . . . . . . . . . . . . . 39
+4.10 Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+5 Fruitful functions 41
+5.1 Return values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+5.2 Program development . . . . . . . . . . . . . . . . . . . . . . . . 43
+5.3 Composition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+5.4 Overloading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+5.5 Boolean values . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+5.6 Boolean variables . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+5.7 Logical operators . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+5.8 Bool functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+5.9 Returning from main. . . . . . . . . . . . . . . . . . . . . . . . . 49
+5.10 More recursion . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+5.11 Leap of faith . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+5.12 One more example . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+5.13 Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+6 Iteration 55
+6.1 Multiple assignment . . . . . . . . . . . . . . . . . . . . . . . . . 55
+6.2 Iteration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+6.3 The whilestatement . . . . . . . . . . . . . . . . . . . . . . . . . 56
+6.4 Tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+6.5 Two-dimensional tables . . . . . . . . . . . . . . . . . . . . . . . 60
+6.6 Encapsulation and generalization . . . . . . . . . . . . . . . . . . 60
+6.7 Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+6.8 More encapsulation . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+6.9 Local variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+6.10 More generalization . . . . . . . . . . . . . . . . . . . . . . . . . 63
+6.11 Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+
+
+---PAGE_5---
+
+CONTENTS iii
+7 Strings and things 67
+7.1 Containers for strings . . . . . . . . . . . . . . . . . . . . . . . . 67
+7.2stringvariables . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+7.3 Extracting characters from a string . . . . . . . . . . . . . . . . . 68
+7.4 Length . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 68
+7.5 Traversal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+7.6 A run-time error . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+7.7 The findfunction . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+7.8 Our own version of find. . . . . . . . . . . . . . . . . . . . . . . 71
+7.9 Looping and counting . . . . . . . . . . . . . . . . . . . . . . . . 71
+7.10 Increment and decrement operators . . . . . . . . . . . . . . . . . 72
+7.11 String concatenation . . . . . . . . . . . . . . . . . . . . . . . . . 72
+7.12strings are mutable . . . . . . . . . . . . . . . . . . . . . . . . . 73
+7.13strings are comparable . . . . . . . . . . . . . . . . . . . . . . . 74
+7.14 Character classiﬁcation . . . . . . . . . . . . . . . . . . . . . . . . 7 4
+7.15 Other stringfunctions . . . . . . . . . . . . . . . . . . . . . . . 75
+7.16 Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 75
+8 Structures 77
+8.1 Compound values . . . . . . . . . . . . . . . . . . . . . . . . . . . 77
+8.2Pointobjects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 77
+8.3 Accessing instance variables . . . . . . . . . . . . . . . . . . . . . 7 8
+8.4 Operations on structures . . . . . . . . . . . . . . . . . . . . . . . 79
+8.5 Structures as parameters . . . . . . . . . . . . . . . . . . . . . . . 80
+8.6 Call by value . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 80
+8.7 Call by reference . . . . . . . . . . . . . . . . . . . . . . . . . . . 81
+8.8 Rectangles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 82
+8.9 Structures as return types . . . . . . . . . . . . . . . . . . . . . . 84
+8.10 Passing other types by reference . . . . . . . . . . . . . . . . . . 8 4
+8.11 Getting user input . . . . . . . . . . . . . . . . . . . . . . . . . . 85
+8.12 Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87
+9 More structures 89
+9.1 Time . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 89
+9.2printTime . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 90
+9.3 Functions for objects . . . . . . . . . . . . . . . . . . . . . . . . . 90
+9.4 Pure functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . 91
+9.5constparameters . . . . . . . . . . . . . . . . . . . . . . . . . . . 92
+9.6 Modiﬁers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 93
+9.7 Fill-in functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . 94
+9.8 Which is best? . . . . . . . . . . . . . . . . . . . . . . . . . . . . 95
+9.9 Incremental development versus planning . . . . . . . . . . . . . 95
+9.10 Generalization . . . . . . . . . . . . . . . . . . . . . . . . . . . . 96
+9.11 Algorithms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 96
+9.12 Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 97
+
+
+---PAGE_6---
+
+iv CONTENTS
+10 Vectors 99
+10.1 Accessing elements . . . . . . . . . . . . . . . . . . . . . . . . . . 100
+10.2 Copying vectors . . . . . . . . . . . . . . . . . . . . . . . . . . . . 101
+10.3forloops . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 101
+10.4 Vector size . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 102
+10.5 Vector functions . . . . . . . . . . . . . . . . . . . . . . . . . . . 103
+10.6 Random numbers . . . . . . . . . . . . . . . . . . . . . . . . . . . 103
+10.7 Statistics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+10.8 Vector of random numbers . . . . . . . . . . . . . . . . . . . . . . 105
+10.9 Counting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 106
+10.10Checking the other values . . . . . . . . . . . . . . . . . . . . . . 10 7
+10.11A histogram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 108
+10.12A single-pass solution . . . . . . . . . . . . . . . . . . . . . . . . 10 8
+10.13Random seeds . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 109
+10.14Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 109
+11 Member functions 111
+11.1 Objects and functions . . . . . . . . . . . . . . . . . . . . . . . . 111
+11.2print. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112
+11.3 Implicit variable access . . . . . . . . . . . . . . . . . . . . . . . . 1 13
+11.4 Another example . . . . . . . . . . . . . . . . . . . . . . . . . . . 114
+11.5 Yet another example . . . . . . . . . . . . . . . . . . . . . . . . . 115
+11.6 A more complicated example . . . . . . . . . . . . . . . . . . . . 115
+11.7 Constructors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 116
+11.8 Initialize or construct? . . . . . . . . . . . . . . . . . . . . . . . . 1 17
+11.9 One last example . . . . . . . . . . . . . . . . . . . . . . . . . . . 117
+11.10Header ﬁles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 118
+11.11Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121
+12 Vectors of Objects 123
+12.1 Composition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 123
+12.2Cardobjects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 123
+12.3 The printCard function . . . . . . . . . . . . . . . . . . . . . . . 125
+12.4 The equalsfunction . . . . . . . . . . . . . . . . . . . . . . . . . 127
+12.5 The isGreater function . . . . . . . . . . . . . . . . . . . . . . . 128
+12.6 Vectors of cards . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129
+12.7 The printDeck function . . . . . . . . . . . . . . . . . . . . . . . 131
+12.8 Searching . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 131
+12.9 Bisection search . . . . . . . . . . . . . . . . . . . . . . . . . . . . 132
+12.10Decks and subdecks . . . . . . . . . . . . . . . . . . . . . . . . . 135
+12.11Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 135
+
+
+---PAGE_7---
+
+CONTENTS v
+13 Objects of Vectors 137
+13.1 Enumerated types . . . . . . . . . . . . . . . . . . . . . . . . . . 137
+13.2switchstatement . . . . . . . . . . . . . . . . . . . . . . . . . . . 138
+13.3 Decks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 140
+13.4 Another constructor . . . . . . . . . . . . . . . . . . . . . . . . . 141
+13.5Deckmember functions . . . . . . . . . . . . . . . . . . . . . . . 141
+13.6 Shuﬄing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 143
+13.7 Sorting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 143
+13.8 Subdecks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 144
+13.9 Shuﬄing and dealing . . . . . . . . . . . . . . . . . . . . . . . . . 145
+13.10Mergesort . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 145
+13.11Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 147
+14 Classes and invariants 149
+14.1 Private data and classes . . . . . . . . . . . . . . . . . . . . . . . 149
+14.2 What is a class? . . . . . . . . . . . . . . . . . . . . . . . . . . . 150
+14.3 Complex numbers . . . . . . . . . . . . . . . . . . . . . . . . . . 151
+14.4 Accessor functions . . . . . . . . . . . . . . . . . . . . . . . . . . 153
+14.5 Output . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 154
+14.6 A function on Complex numbers . . . . . . . . . . . . . . . . . . 155
+14.7 Another function on Complex numbers . . . . . . . . . . . . . . . 155
+14.8 Invariants . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 156
+14.9 Preconditions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 157
+14.10Private functions . . . . . . . . . . . . . . . . . . . . . . . . . . . 159
+14.11Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 160
+15 File Input/Output and apmatrix es 161
+15.1 Streams . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 161
+15.2 File input . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 162
+15.3 File output . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 163
+15.4 Parsing input . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 163
+15.5 Parsing numbers . . . . . . . . . . . . . . . . . . . . . . . . . . . 165
+15.6 The Setdata structure . . . . . . . . . . . . . . . . . . . . . . . . 166
+15.7apmatrix . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 169
+15.8 A distance matrix . . . . . . . . . . . . . . . . . . . . . . . . . . 170
+15.9 A proper distance matrix . . . . . . . . . . . . . . . . . . . . . . 171
+15.10Glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 173
+A Quick reference for AP classes 175
+A.1apstring . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 175
+A.2apvector . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 176
+A.3apmatrix . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 177
+
+
+---PAGE_8---
+
+vi CONTENTS
+
+
+---PAGE_9---
+
+Chapter 1
+The way of the program
+The goal of this book is to teach you to think like a computer sc ientist. I like
+the way computer scientists think because they combine some of the best fea-
+tures of Mathematics, Engineering, and Natural Science. Li ke mathematicians,
+computer scientists use formal languages to denote ideas (s peciﬁcally computa-
+tions). Like engineers, they design things, assembling com ponents into systems
+and evaluating tradeoﬀs among alternatives. Like scientis ts, they observe the
+behavior of complex systems, form hypotheses, and test pred ictions.
+Thesinglemostimportantskillforacomputerscientistis problem-solving .
+By that I mean the ability to formulate problems, think creat ively about solu-
+tions, and express a solution clearly and accurately. As it t urns out, the process
+of learning to program is an excellent opportunity to practi ce problem-solving
+skills. That’s why this chapter is called “The way of the prog ram.”
+Of course, the other goal of this book is to prepare you for the Computer
+Science AP Exam. We may not take the most direct approach to th at goal,
+though. For example, there are not many exercises in this boo k that are similar
+to the AP questions. On the other hand, if you understand the c oncepts in this
+book, along with the details of programming in C++, you will h ave all the tools
+you need to do well on the exam.
+1.1 What is a programming language?
+The programming language you will be learning is C++, becaus e that is the
+language the AP exam is based on, as of 1998. Before that, the e xam used
+Pascal. Both C++ and Pascal are high-level languages ; other high-level
+languages you might have heard of are Java, C and FORTRAN.
+As you might infer from the name “high-level language,” ther e are also
+low-level languages , sometimes referred to as machine language or assembly
+language. Loosely-speaking, computers can only execute pr ograms written in
+low-level languages. Thus, programs written in a high-leve l language have to
+be translated before they can run. This translation takes so me time, which is a
+1
+
+
+---PAGE_10---
+
+2 CHAPTER 1. THE WAY OF THE PROGRAM
+small disadvantage of high-level languages.
+But the advantages are enormous. First, it is mucheasier to program in
+a high-level language; by “easier” I mean that the program ta kes less time to
+write, it’s shorter and easier to read, and it’s more likely t o be correct. Secondly,
+high-level languages are portable , meaning that they can run on diﬀerent kinds
+of computers with few or no modiﬁcations. Low-level program s can only run on
+one kind of computer, and have to be rewritten to run on anothe r.
+Due to these advantages, almost all programs are written in h igh-level lan-
+guages. Low-level languages are only used for a few special a pplications.
+There are two ways to translate a program; interpreting orcompiling .
+An interpreter is a program that reads a high-level program a nd does what it
+says. In eﬀect, it translates the program line-by-line, alt ernately reading lines
+and carrying out commands.
+interpretersource
+code
+The interpreter
+reads the
+source code...... and the result
+appears on
+the screen.
+A compiler is a program that reads a high-level program and tr anslates it all
+at once, before executing any of the commands. Often you comp ile the program
+as a separate step, and then execute the compiled code later. In this case, the
+high-level program is called the source code , and the translated program is
+called the object code or theexecutable .
+As an example, suppose you write a program in C++. You might us e a
+text editor to write the program (a text editor is a simple wor d processor).
+When the program is ﬁnished, you might save it in a ﬁle named program.cpp ,
+where “program” is an arbitrary name you make up, and the suﬃx .cppis a
+convention that indicates that the ﬁle contains C++ source c ode.
+Then, depending on what your programming environment is lik e, you might
+leave the text editor and run the compiler. The compiler woul d read your source
+code, translate it, and create a new ﬁle named program.o to contain the object
+code, orprogram.exe to contain the executable.
+
+
+---PAGE_11---
+
+1.2. WHAT IS A PROGRAM? 3
+object
+codeexecutor
+The compiler
+reads the
+source code...... and generates
+object code.You execute the
+program (one way
+or another)...... and the result
+appears on
+the screen.source
+codecompiler
+The next step is to run the program, which requires some kind o f executor.
+The role of the executor is to load the program (copy it from di sk into memory)
+and make the computer start executing the program.
+Although this process may seem complicated, the good news is that in
+mostprogrammingenvironments(sometimescalleddevelopm entenvironments),
+these steps are automated for you. Usually you will only have to write a pro-
+gram and type a single command to compile and run it. On the oth er hand, it
+is useful to know what the steps are that are happening in the b ackground, so
+that if something goes wrong you can ﬁgure out what it is.
+1.2 What is a program?
+A program is a sequence of instructions that speciﬁes how to p erform a com-
+putation. The computation might be something mathematical , like solving a
+system of equations or ﬁnding the roots of a polynomial, but i t can also be
+a symbolic computation, like searching and replacing text i n a document or
+(strangely enough) compiling a program.
+The instructions (or commands, or statements) look diﬀeren t in diﬀerent
+programming languages, but there are a few basic functions t hat appear in just
+about every language:
+input:Get data from the keyboard, or a ﬁle, or some other device.
+output: Display data on the screen or send data to a ﬁle or other device .
+math:Perform basic mathematical operations like addition and mu ltiplication.
+testing: Check for certain conditions and execute the appropriate se quence of
+statements.
+repetition: Perform some action repeatedly, usually with some variatio n.
+Believe it or not, that’s pretty much all there is to it. Every program you’ve
+ever used, no matter how complicated, is made up of functions that look more or
+lesslikethese. Thus, onewaytodescribeprogrammingisthe processofbreaking
+a large, complex task up into smaller and smaller subtasks un til eventually the
+subtasks are simple enough to be performed with one of these s imple functions.
+
+
+---PAGE_12---
+
+4 CHAPTER 1. THE WAY OF THE PROGRAM
+1.3 What is debugging?
+Programmingisacomplexprocess, andsinceitisdonebyhuma nbeings, itoften
+leads to errors. For whimsical reasons, programming errors are called bugsand
+the process of tracking them down and correcting them is call eddebugging .
+There are a few diﬀerent kinds of errors that can occur in a pro gram, and it
+is useful to distinguish between them in order to track them d own more quickly.
+1.3.1 Compile-time errors
+The compiler can only translate a program if the program is sy ntactically cor-
+rect; otherwise, the compilation fails and you will not be ab le to run your
+program. Syntax refers to the structure of your program and the rules about
+that structure.
+For example, in English, a sentence must begin with a capital letter and end
+with a period. this sentence contains a syntax error. So does this one
+For most readers, a few syntax errors are not a signiﬁcant pro blem, which is
+why we can read the poetry of e e cummings without spewing erro r messages.
+Compilers are not so forgiving. If there is a single syntax er ror anywhere in
+your program, the compiler will print an error message and qu it, and you will
+not be able to run your program.
+To make matters worse, there are more syntax rules in C++ than there
+are in English, and the error messages you get from the compil er are often
+not very helpful. During the ﬁrst few weeks of your programmi ng career, you
+will probably spend a lot of time tracking down syntax errors . As you gain
+experience, though, you will make fewer errors and ﬁnd them f aster.
+1.3.2 Run-time errors
+The second type of error is a run-time error, so-called becau se the error does
+not appear until you run the program.
+For the simple sorts of programs we will be writing for the nex t few weeks,
+run-time errors are rare, so it might be a little while before you encounter one.
+1.3.3 Logic errors and semantics
+The third type of error is the logicalorsemantic error. If there is a logical
+error in your program, it will compile and run successfully, in the sense that
+the computer will not generate any error messages, but it wil l not do the right
+thing. It will do something else. Speciﬁcally, it will do wha t you told it to do.
+The problem is that the program you wrote is not the program yo u wanted
+to write. The meaning of the program (its semantics) is wrong . Identifying
+logical errors can be tricky, since it requires you to work ba ckwards by looking
+at the output of the program and trying to ﬁgure out what it is d oing.
+
+
+---PAGE_13---
+
+1.4. FORMAL AND NATURAL LANGUAGES 5
+1.3.4 Experimental debugging
+One of the most important skills you should acquire from work ing with this
+book is debugging. Although it can be frustrating, debuggin g is one of the most
+intellectually rich, challenging, and interesting parts o f programming.
+In some ways debugging is like detective work. You are confro nted with
+clues and you have to infer the processes and events that lead to the results you
+see.
+Debugging is also like an experimental science. Once you hav e an idea what
+is going wrong, you modify your program and try again. If your hypothesis
+was correct, then you can predict the result of the modiﬁcati on, and you take
+a step closer to a working program. If your hypothesis was wro ng, you have to
+come up with a new one. As Sherlock Holmes pointed out, “When y ou have
+eliminated the impossible, whatever remains, however impr obable, must be the
+truth.” (from A. Conan Doyle’s The Sign of Four ).
+For some people, programming and debugging are the same thin g. That is,
+programming is the process of gradually debugging a program until it does what
+you want. The idea is that you should always start with a worki ng program
+that does something , and make small modiﬁcations, debugging them as you go,
+so that you always have a working program.
+For example, Linux is an operating system that contains thou sands of lines
+of code, but it started out as a simple program Linus Torvalds used to explore
+the Intel 80386 chip. According to Larry Greenﬁeld, “One of L inus’s earlier
+projects was a program that would switch between printing AA AA and BBBB.
+This later evolved to Linux” (from The Linux Users’ Guide Beta Version 1).
+In later chapters I will make more suggestions about debuggi ng and other
+programming practices.
+1.4 Formal and natural languages
+Natural languages are the languages that people speak, like English, Spanish,
+and French. They were not designed by people (although peopl e try to impose
+some order on them); they evolved naturally.
+Formal languages are languages that are designed by people for speciﬁc
+applications. For example, the notation that mathematicia ns use is a formal
+language that is particularly good at denoting relationshi ps among numbers and
+symbols. Chemists use a formal language to represent the che mical structure of
+molecules. And most importantly:
+Programming languages are formal languages that have
+been designed to express computations.
+As I mentioned before, formal languages tend to have strict r ules about
+syntax. Forexample,3+3 = 6isasyntacticallycorrectmathe maticalstatement,
+but 3 = +6$ is not. Also, H2Ois a syntactically correct chemical name, but
+2Zzis not.
+
+
+---PAGE_14---
+
+6 CHAPTER 1. THE WAY OF THE PROGRAM
+Syntax rules come in two ﬂavors, pertaining to tokens and str ucture. Tokens
+are the basic elements of the language, like words and number s and chemical
+elements. One of the problems with 3=+6$is that$is not a legal token in
+mathematics (at least as far as I know). Similarly, 2Zzis not legal because
+there is no element with the abbreviation Zz.
+The second type of syntax error pertains to the structure of a statement;
+that is, the way the tokens are arranged. The statement 3=+6$is structurally
+illegal, because you can’t have a plus sign immediately afte r an equals sign.
+Similarly, molecular formulas have to have subscripts afte r the element name,
+not before.
+When you read a sentence in English or a statement in a formal l anguage,
+you have to ﬁgure out what the structure of the sentence is (al though in a
+natural language you do this unconsciously). This process i s calledparsing.
+For example, when you hear the sentence, “The other shoe fell ,” you under-
+stand that “the other shoe” is the subject and “fell” is the ve rb. Once you have
+parsed a sentence, you can ﬁgure out what it means, that is, th e semantics of
+the sentence. Assuming that you know what a shoe is, and what i t means to
+fall, you will understand the general implication of this se ntence.
+Although formal and natural languages have many features in common—
+tokens, structure, syntax and semantics—there are many diﬀe rences.
+ambiguity: Natural languages are full of ambiguity, which people deal w ith
+by using contextual clues and other information. Formal lan guages are
+designed to be nearly or completely unambiguous, which mean s that any
+statement has exactly one meaning, regardless of context.
+redundancy: In order to make up for ambiguity and reduce misunderstand-
+ings, natural languages employ lots of redundancy. As a resu lt, they are
+often verbose. Formal languages are less redundant and more concise.
+literalness: Natural languages are full of idiom and metaphor. If I say, “T he
+other shoe fell,” there is probably no shoe and nothing falli ng. Formal
+languages mean exactly what they say.
+People who grow up speaking a natural language (everyone) of ten have a
+hard time adjusting to formal languages. In some ways the diﬀ erence between
+formal and natural language is like the diﬀerence between po etry and prose, but
+more so:
+Poetry: Words are used for their sounds as well as for their meaning, a nd the
+whole poem together creates an eﬀect or emotional response. Ambiguity
+is not only common but often deliberate.
+Prose:The literal meaning of words is more important and the struct ure con-
+tributes more meaning. Prose is more amenable to analysis th an poetry,
+but still often ambiguous.
+Programs: The meaning of a computer program is unambiguous and literal ,
+and can be understood entirely by analysis of the tokens and s tructure.
+
+
+---PAGE_15---
+
+1.5. THE FIRST PROGRAM 7
+Here are some suggestions for reading programs (and other fo rmal lan-
+guages). First, remember that formal languages are much mor e dense than
+natural languages, so it takes longer to read them. Also, the structure is very
+important, so it is usually not a good idea to read from top to b ottom, left to
+right. Instead, learn to parse the program in your head, iden tifying the tokens
+and interpreting the structure. Finally, remember that the details matter. Lit-
+tle things like spelling errors and bad punctuation, which y ou can get away with
+in natural languages, can make a big diﬀerence in a formal lan guage.
+1.5 The ﬁrst program
+Traditionally the ﬁrst program people write in a new languag e is called “Hello,
+World.” because all it does is print the words “Hello, World. ” In C++, this
+program looks like this:
+#include <iostream>
+using namespace std;
+// main: generate some simple output
+int main ()
+{
+cout << "Hello, world." << endl;
+return 0;
+}
+Some people judge the quality of a programming language by th e simplicity of
+the “Hello, World.” program. By this standard, C++ does reas onably well.
+Even so, this simple program contains several features that are hard to explain
+to beginning programmers. For now, we will ignore some of the m, like the ﬁrst
+two lines.
+The third line begins with //, which indicates that it is a comment . A
+comment is a bit of English text that you can put in the middle o f a program,
+usually to explain what the program does. When the compiler s ees a//, it
+ignores everything from there until the end of the line.
+In the fourth line, you can ignore the word intfor now, but notice the
+wordmain.mainis a special name that indicates the place in the program
+where execution begins. When the program runs, it starts by e xecuting the ﬁrst
+statement in mainand it continues, in order, until it gets to the last statemen t,
+and then it quits.
+There is no limit to the number of statements that can be in main, but the
+example contains only one. It is a basic output statement, meaning that it
+outputs or displays a message on the screen.
+coutis a special object provided by the system to allow you to send output
+to the screen. The symbol <<is anoperator that you apply to coutand a
+string, and that causes the string to be displayed.
+
+
+---PAGE_16---
+
+8 CHAPTER 1. THE WAY OF THE PROGRAM
+endlis a special symbol that represents the end of a line. When you send
+anendltocout, it causes the cursor to move to the next line of the display.
+The next time you output something, the new text appears on th e next line.
+Like all statements, the output statement ends with a semi-c olon (;).
+There are a few other things you should notice about the synta x of this
+program. First, C++ uses squiggly-braces ( {and}) to group things together.
+In this case, the output statement is enclosed in squiggly-b races, indicating that
+it isinsidethe deﬁnition of main. Also, notice that the statement is indented,
+which helps to show visually which lines are inside the deﬁni tion.
+At this point it would be a good idea to sit down in front of a com puter and
+compile and run this program. The details of how to do that dep end on your
+programming environment, but from now on in this book I will a ssume that you
+know how to do it.
+As I mentioned, the C++ compiler is a real stickler for syntax . If you make
+any errors when you type in the program, chances are that it wi ll not compile
+successfully. For example, if you misspell iostream , you might get an error
+message like the following:
+hello.cpp:1: oistream.h: No such file or directory
+There is a lot of information on this line, but it is presented in a dense format
+that is not easy to interpret. A more friendly compiler might say something
+like:
+“On line 1 of the source code ﬁle named hello.cpp, you tried to
+include a header ﬁle named oistream.h. I didn’t ﬁnd anything with
+that name, but I did ﬁnd something named iostream. Is that wha t
+you meant, by any chance?”
+Unfortunately, fewcompilersaresoaccomodating. Thecomp ilerisnotreally
+verysmart, andinmostcasestheerrormessageyougetwill be onlyahintabout
+what is wrong. It will take some time to gain facility at inter preting compiler
+messages.
+Nevertheless, the compiler can be a useful tool for learning the syntax rules
+of a language. Starting with a working program (like hello.c pp), modify it
+in various ways and see what happens. If you get an error messa ge, try to
+remember what the message says and what caused it, so if you se e it again in
+the future you will know what it means.
+1.6 Glossary
+problem-solving: The process of formulating a problem, ﬁnding a solution,
+and expressing the solution.
+high-level language: A programming language like C++ that is designed to
+be easy for humans to read and write.
+
+
+---PAGE_17---
+
+1.6. GLOSSARY 9
+low-level language: A programming language that is designed to be easy for
+a computer to execute. Also called “machine language” or “as sembly
+language.”
+portability: A property of a program that can run on more than one kind of
+computer.
+formal language: Any of the languages people have designed for speciﬁc pur-
+poses, like representing mathematical ideas or computer pr ograms. All
+programming languages are formal languages.
+natural language: Any of the languages people speak that have evolved nat-
+urally.
+interpret: To execute a program in a high-level language by translating it one
+line at a time.
+compile: To translate a program in a high-level language into a low-le vel lan-
+guage, all at once, in preparation for later execution.
+source code: A program in a high-level language, before being compiled.
+object code: The output of the compiler, after translating the program.
+executable: Another name for object code that is ready to be executed.
+algorithm: A general process for solving a category of problems.
+bug:An error in a program.
+syntax: The structure of a program.
+semantics: The meaning of a program.
+parse:To examine a program and analyze the syntactic structure.
+syntax error: An error in a program that makes it impossible to parse (and
+therefore impossible to compile).
+run-time error: An error in a program that makes it fail at run-time.
+logical error: An error in a program that makes it do something other than
+what the programmer intended.
+debugging: The process of ﬁnding and removing any of the three kinds of
+errors.
+
+
+---PAGE_18---
+
+10 CHAPTER 1. THE WAY OF THE PROGRAM
+
+
+---PAGE_19---
+
+Chapter 2
+Variables and types
+2.1 More output
+As I mentioned in the last chapter, you can put as many stateme nts as you want
+inmain. For example, to output more than one line:
+#include <iostream>
+using namespace std;
+// main: generate some simple output
+int main ()
+{
+cout << "Hello, world." << endl; // output one line
+cout << "How are you?" << endl; // output another
+return 0;
+}
+As you can see, it is legal to put comments at the end of a line, a s well as on a
+line by themselves.
+The phrases that appear in quotation marks are called strings, because
+they are made up of a sequence (string) of letters. Actually, strings can con-
+tain any combination of letters, numbers, punctuation mark s, and other special
+characters.
+Often it is useful to display the output from multiple output statements all
+on one line. You can do this by leaving out the ﬁrst endl:
+int main ()
+{
+cout << "Goodbye, ";
+cout << "cruel world!" << endl;
+return 0
+}
+11
+
+
+---PAGE_20---
+
+12 CHAPTER 2. VARIABLES AND TYPES
+In this case the output appears on a single line as Goodbye, cruel world! .
+Notice that there is a space between the word “Goodbye,” and t he second
+quotation mark. This space appears in the output, so it aﬀect s the behavior of
+the program.
+Spaces that appear outside of quotation marks generally do n ot aﬀect the
+behavior of the program. For example, I could have written:
+int main ()
+{
+cout<<"Goodbye, ";
+cout<<"cruel world!"<<endl;
+return 0;
+}
+This program would compile and run just as well as the origina l. The breaks
+at the ends of lines (newlines) do not aﬀect the program’s beh avior either, so I
+could have written:
+int main(){cout<<"Goodbye, ";cout<<"cruel world!"<<end l;return 0;}
+That would work, too, although you have probably noticed tha t the program is
+getting harder and harder to read. Newlines and spaces are us eful for organizing
+your program visually, making it easier to read the program a nd locate syntax
+errors.
+2.2 Values
+A value is one of the fundamental things—like a letter or a numb er—that a
+program manipulates. Theonly values we have manipulated so far arethestring
+values we have been outputting, like "Hello, world." . You (and the compiler)
+can identify string values because they are enclosed in quot ation marks.
+Thereareotherkindsofvalues, includingintegersandchar acters. Aninteger
+is a whole number like 1 or 17. You can output integer values th e same way you
+output strings:
+cout << 17 << endl;
+A character value is a letter or digit or punctuation mark enc losed in single
+quotes, like ’a’or’5’. You can output character values the same way:
+cout << ’}’ << endl;
+This example outputs a single close squiggly-brace on a line by itself.
+It is easy to confuse diﬀerent types of values, like "5",’5’and5, but if you
+pay attention to the punctuation, it should be clear that the ﬁrst is a string, the
+second is a character and the third is an integer. The reason t his distinction is
+important should become clear soon.
+
+
+---PAGE_21---
+
+2.3. VARIABLES 13
+2.3 Variables
+One of the most powerful features of a programming language i s the ability to
+manipulate variables . A variable is a named location that stores a value.
+Just as there are diﬀerent types of values (integer, charact er, etc.), there
+are diﬀerent types of variables. When you create a new variab le, you have to
+declare what type it is. For example, the character type in C+ + is called char.
+The following statement creates a new variable named fredthat has type char.
+char fred;
+This kind of statement is called a declaration .
+The type of a variable determines what kind of values it can st ore. Achar
+variable can contain characters, and it should come as no sur prise that int
+variables can store integers.
+There are several types in C++ that can store string values, b ut we are
+going to skip that for now (see Chapter 7).
+To create an integer variable, the syntax is
+int bob;
+wherebobis the arbitrary name you made up for the variable. In general , you
+will want to make up variable names that indicate what you pla n to do with
+the variable. For example, if you saw these variable declara tions:
+char firstLetter;
+char lastLetter;
+int hour, minute;
+you could probably make a good guess at what values would be st ored in them.
+This example also demonstrates the syntax for declaring mul tiple variables with
+the same type: hourandminuteare both integers ( inttype).
+2.4 Assignment
+Now that we have created some variables, we would like to stor e values in them.
+We do that with an assignment statement .
+firstLetter = ’a’; // give firstLetter the value ’a’
+hour = 11; // assign the value 11 to hour
+minute = 59; // set minute to 59
+This example shows three assignments, and the comments show three diﬀerent
+ways people sometimes talk about assignment statements. Th e vocabulary can
+be confusing here, but the idea is straightforward:
+•When you declare a variable, you create a named storage locat ion.
+
+
+---PAGE_22---
+
+14 CHAPTER 2. VARIABLES AND TYPES
+•When you make an assignment to a variable, you give it a value.
+A common way to represent variables on paper is to draw a box wi th the
+name of the variable on the outside and the value of the variab le on the inside.
+This kind of ﬁgure is called a state diagram because is shows what state each
+of the variables is in (you can think of it as the variable’s “s tate of mind”). This
+diagram shows the eﬀect of the three assignment statements:
+hour minute
+11 59 ’a’firstLetter
+I sometimes use diﬀerent shapes to indicate diﬀerent variab le types. These
+shapes should help remind you that one of the rules in C++ is th at a variable
+has to have the same type as the value you assign it. For exampl e, you cannot
+store a string in an intvariable. The following statement generates a compiler
+error.
+int hour;
+hour = "Hello."; // WRONG !!
+This rule is sometimes a source of confusion, because there a re many ways that
+you can convert values from one type to another, and C++ somet imes converts
+things automatically. But for now you should remember that a s a general rule
+variables and values have the same type, and we’ll talk about special cases later.
+Another source of confusion is that some strings looklike integers, but they
+are not. For example, the string "123", which is made up of the characters 1,
+2and3, is not the same thing as the number123. This assignment is illegal:
+minute = "59"; // WRONG!
+2.5 Outputting variables
+You can output the value of a variable using the same commands we used to
+output simple values.
+int hour, minute;
+char colon;
+hour = 11;
+minute = 59;
+colon = ’:’;
+cout << "The current time is ";
+
+
+---PAGE_23---
+
+2.6. KEYWORDS 15
+cout << hour;
+cout << colon;
+cout << minute;
+cout << endl;
+This program creates two integer variables named hourandminute, and a
+character variable named colon. It assigns appropriate values to each of the
+variables and then uses a series of output statements to gene rate the following:
+The current time is 11:59
+When we talk about “outputting a variable,” we mean outputti ng thevalue
+of the variable. To output the nameof a variable, you have to put it in quotes.
+For example: cout << "hour";
+As we have seen before, you can include more than one value in a single
+output statement, which can make the previous program more c oncise:
+int hour, minute;
+char colon;
+hour = 11;
+minute = 59;
+colon = ’:’;
+cout << "The current time is " << hour << colon << minute << endl ;
+On one line, this program outputs a string, two integers, a ch aracter, and the
+special value endl. Very impressive!
+2.6 Keywords
+A few sections ago, I said that you can make up any name you want for your
+variables, but that’s not quite true. There are certain word s that are reserved
+in C++ because they are used by the compiler to parse the struc ture of your
+program, and if you use them as variable names, it will get con fused. These
+words, called keywords , include int,char,void,endland many more.
+The complete list of keywords is included in the C++ Standard , which is
+the oﬃcial language deﬁnition adopted by the the Internatio nal Organization
+for Standardization (ISO) on September 1, 1998. You can down load a copy
+electronically from
+http://www.ansi.org/
+Rather than memorize the list, I would suggest that you take a dvantage of a
+feature provided in many development environments: code hi ghlighting. As
+you type, diﬀerent parts of your program should appear in diﬀ erent colors. For
+example, keywords might be blue, strings red, and other code black. If you
+type a variable name and it turns blue, watch out! You might ge t some strange
+behavior from the compiler.
+
+
+---PAGE_24---
+
+16 CHAPTER 2. VARIABLES AND TYPES
+2.7 Operators
+Operators are special symbols that are used to represent simple comput ations
+like addition and multiplication. Most of the operators in C ++ do exactly what
+you would expect them to do, because they are common mathemat ical symbols.
+For example, the operator for adding two integers is +.
+The following are all legal C++ expressions whose meaning is more or less
+obvious:
+1+1 hour-1 hour*60 + minute minute/60
+Expressions can contain both variables names and integer va lues. In each case
+the name of the variable is replaced with its value before the computation is
+performed.
+Addition, subtraction and multiplication all do what you ex pect, but you
+might be surprised by division. For example, the following p rogram:
+int hour, minute;
+hour = 11;
+minute = 59;
+cout << "Number of minutes since midnight: ";
+cout << hour*60 + minute << endl;
+cout << "Fraction of the hour that has passed: ";
+cout << minute/60 << endl;
+would generate the following output:
+Number of minutes since midnight: 719
+Fraction of the hour that has passed: 0
+The ﬁrst line is what we expected, but the second line is odd. T he value of the
+variableminuteis 59, and 59 divided by 60 is 0.98333, not 0. The reason for
+the discrepancy is that C++ is performing integer division .
+When both of the operands are integers (operands are the things operators
+operate on), the result must also be an integer, and by deﬁnit ion integer division
+always rounds down, even in cases like this where the next integer is so close.
+A possible alternative in this case is to calculate a percent age rather than a
+fraction:
+cout << "Percentage of the hour that has passed: ";
+cout << minute*100/60 << endl;
+The result is:
+Percentage of the hour that has passed: 98
+Again the result is rounded down, but at least now the answer i s approximately
+correct. In order to get an even more accurate answer, we coul d use a diﬀerent
+typeofvariable, calledﬂoating-point, thatiscapableofs toringfractionalvalues.
+We’ll get to that in the next chapter.
+
+
+---PAGE_25---
+
+2.8. ORDER OF OPERATIONS 17
+2.8 Order of operations
+When more than one operator appears in an expression the orde r of evaluation
+depends on the rules of precedence . A complete explanation of precedence
+can get complicated, but just to get you started:
+•Multiplication and division happen before addition and sub traction. So
+2*3-1yields 5, not 4, and 2/3-1yields -1, not 1 (remember that in integer
+division2/3is 0).
+•If the operators have the same precedence they are evaluated from left
+to right. So in the expression minute*100/60 , the multiplication happens
+ﬁrst, yielding 5900/60, which in turn yields 98. If the operations had gone
+from right to left, the result would be 59*1which is59, which is wrong.
+•Any time you want to override the rules of precedence (or you a re not sure
+what they are) you can use parentheses. Expressions in paren theses are
+evaluated ﬁrst, so 2 * (3-1) is 4. You can also use parentheses to make
+an expression easier to read, as in (minute * 100) / 60 , even though it
+doesn’t change the result.
+2.9 Operators for characters
+Interestingly, the same mathematical operations that work on integers also work
+on characters. For example,
+char letter;
+letter = ’a’ + 1;
+cout << letter << endl;
+outputs the letter b. Although it is syntactically legal to multiply characters , it
+is almost never useful to do it.
+Earlier I said that you can only assign integer values to inte ger variables and
+character values to character variables, but that is not com pletely true. In some
+cases, C++ converts automatically between types. For examp le, the following
+is legal.
+int number;
+number = ’a’;
+cout << number << endl;
+Theresultis97, whichisthenumberthatisusedinternallyb yC++torepresent
+the letter ’a’. However, it is generally a good idea to treat characters as
+characters, and integers as integers, and only convert from one to the other if
+there is a good reason.
+Automatic type conversion is an example of a common problem i n designing
+a programming language, which is that there is a conﬂict betw eenformalism ,
+
+
+---PAGE_26---
+
+18 CHAPTER 2. VARIABLES AND TYPES
+which is the requirement that formal languages should have s imple rules with
+few exceptions, and convenience , which is the requirement that programming
+languages be easy to use in practice.
+More often than not, convenience wins, which is usually good for expert
+programmers, who are spared from rigorous but unwieldy form alism, but bad
+for beginning programmers, who are often baﬄed by the comple xity of the rules
+and the number of exceptions. In this book I have tried to simp lify things by
+emphasizing the rules and omitting many of the exceptions.
+2.10 Composition
+So far we have looked at the elements of a programming languag e—variables,
+expressions,andstatements—inisolation, withouttalking abouthowtocombine
+them.
+One of the most useful features of programming languages is t heir ability to
+take small building blocks and compose them. For example, we know how to
+multiply integers and we know how to output values; it turns o ut we can do
+both at the same time:
+cout << 17 * 3;
+Actually, I shouldn’t say “at the same time,” since in realit y the multiplication
+has to happen before the output, but the point is that any expr ession, involving
+numbers, characters, and variables, can be used inside an ou tput statement.
+We’ve already seen one example:
+cout << hour*60 + minute << endl;
+You can also put arbitrary expressions on the right-hand sid e of an assignment
+statement:
+int percentage;
+percentage = (minute * 100) / 60;
+This ability may not seem so impressive now, but we will see ot her examples
+where composition makes it possible to express complex comp utations neatly
+and concisely.
+WARNING: There are limits on where you can use certain expres sions; most
+notably, theleft-handsideofanassignmentstatementhast obeavariablename,
+not an expression. That’s because the left side indicates th e storage location
+where the result will go. Expressions do not represent stora ge locations, only
+values. So the following is illegal: minute+1 = hour; .
+2.11 Glossary
+variable: A named storage location for values. All variables have a typ e, which
+determines which values it can store.
+
+
+---PAGE_27---
+
+2.11. GLOSSARY 19
+value:A letter, or number, or other thing that can be stored in a vari able.
+type:A set of values. The types we have seen are integers ( intin C++) and
+characters ( charin C++).
+keyword: A reserved word that is used by the compiler to parse programs .
+Examples we have seen include int,voidandendl.
+statement: A line of code that represents a command or action. So far, the
+statements we have seen are declarations, assignments, and output state-
+ments.
+declaration: A statement that creates a new variable and determines its ty pe.
+assignment: A statement that assigns a value to a variable.
+expression: A combination of variables, operators and values that repre sents
+a single result value. Expressions also have types, as deter mined by their
+operators and operands.
+operator: A special symbol that represents a simple computation like a ddition
+or multiplication.
+operand: One of the values on which an operator operates.
+precedence: The order in which operations are evaluated.
+composition: The ability to combine simple expressions and statements in to
+compound statements and expressions in order to represent c omplex com-
+putations concisely.
+
+
+---PAGE_28---
+
+20 CHAPTER 2. VARIABLES AND TYPES
+
+
+---PAGE_29---
+
+Chapter 3
+Function
+3.1 Floating-point
+In the last chapter we had some problems dealing with numbers that were not
+integers. We worked around the problem by measuring percent ages instead of
+fractions, but a more general solution is to use ﬂoating-poi nt numbers, which
+can represent fractions as well as integers. In C++, there ar e two ﬂoating-point
+types, called floatanddouble. In this book we will use doubles exclusively.
+You can create ﬂoating-point variables and assign values to them using the
+same syntax we used for the other types. For example:
+double pi;
+pi = 3.14159;
+It is also legal to declare a variable and assign a value to it a t the same time:
+int x = 1;
+String empty = "";
+double pi = 3.14159;
+In fact, this syntax is quite common. A combined declaration and assignment
+is sometimes called an initialization .
+Although ﬂoating-point numbers are useful, they are often a source of con-
+fusion because there seems to be an overlap between integers and ﬂoating-point
+numbers. For example, if you have the value 1, is that an integer, a ﬂoating-
+point number, or both?
+Strictly speaking, C++ distinguishes the integer value 1from the ﬂoating-
+point value 1.0, even though they seem to be the same number. They belong to
+diﬀerent types, and strictly speaking, you are not allowed t o make assignments
+between types. For example, the following is illegal
+int x = 1.1;
+21
+
+
+---PAGE_30---
+
+22 CHAPTER 3. FUNCTION
+because the variable on the left is an intand the value on the right is a double.
+But it is easy to forget this rule, especially because there a re places where C++
+automatically converts from one type to another. For exampl e,
+double y = 1;
+should technically not be legal, but C++ allows it by convert ing theintto a
+doubleautomatically. This leniency is convenient, but it can caus e problems;
+for example:
+double y = 1 / 3;
+You might expect the variable yto be given the value 0.333333 , which is a legal
+ﬂoating-point value, but in fact it will get the value 0.0. The reason is that the
+expression on the right appears to be the ratio of two integer s, so C++ does
+integerdivision, which yields the integer value 0. Converted to ﬂoating-point,
+the result is 0.0.
+One way to solve this problem (once you ﬁgure out what it is) is to make
+the right-hand side a ﬂoating-point expression:
+double y = 1.0 / 3.0;
+This sets yto0.333333 , as expected.
+All the operations we have seen—addition, subtraction, mult iplication, and
+division—work on ﬂoating-point values, although you might b e interested to
+know that the underlying mechanism is completely diﬀerent. In fact, most
+processors have special hardware just for performing ﬂoati ng-point operations.
+3.2 Converting from doubletoint
+As I mentioned, C++ converts ints todoubles automatically if necessary, be-
+cause no information is lost in the translation. On the other hand, going from
+adoubleto anintrequires rounding oﬀ. C++ doesn’t perform this operation
+automatically, in order to make sure that you, as the program mer, are aware of
+the loss of the fractional part of the number.
+The simplest way to convert a ﬂoating-point value to an integ er is to use a
+typecast . Typecasting is so called because it allows you to take a valu e that
+belongs to one type and “cast” it into another type (in the sen se of molding or
+reforming, not throwing).
+The syntax for typecasting is like the syntax for a function c all. For example:
+double pi = 3.14159;
+int x = int (pi);
+Theintfunction returns an integer, so xgets the value 3. Converting to an
+integer always rounds down, even if the fraction part is 0.99 999999.
+For every type in C++, there is a corresponding function that typecasts its
+argument to the appropriate type.
+
+
+---PAGE_31---
+
+3.3. MATH FUNCTIONS 23
+3.3 Math functions
+In mathematics, you have probably seen functions like sin an d log, and you have
+learned to evaluate expressions like sin( π/2) and log(1 /x). First, you evaluate
+the expression in parentheses, which is called the argument of the function.
+For example, π/2 is approximately 1.571, and 1 /xis 0.1 (if xhappens to be 10).
+Then you can evaluate the function itself, either by looking it up in a table
+or by performing various computations. The sin of 1.571 is 1, and the log of 0.1
+is -1 (assuming that log indicates the logarithm base 10).
+This process can be applied repeatedly to evaluate more comp licated ex-
+pressions like log(1 /sin(π/2)). First we evaluate the argument of the innermost
+function, then evaluate the function, and so on.
+C++ provides a set of built-in functions that includes most o f the mathe-
+matical operations you can think of. The math functions are i nvoked using a
+syntax that is similar to mathematical notation:
+double log = log (17.0);
+double angle = 1.5;
+double height = sin (angle);
+Theﬁrstexamplesets logtothelogarithmof17, base e. Thereisalsoafunction
+calledlog10that takes logarithms base 10.
+The second example ﬁnds the sine of the value of the variable angle. C++
+assumes that the values you use with sinand the other trigonometric functions
+(cos,tan) are inradians. To convert from degrees to radians, you can divide
+by 360 and multiply by 2 π.
+If you don’t happen to know πto 15 digits, you can calculate it using the
+acosfunction. The arccosine (or inverse cosine) of -1 is π, because the cosine
+ofπis -1.
+double pi = acos(-1.0);
+double degrees = 90;
+double angle = degrees * 2 * pi / 360.0;
+Before you can use any of the math functions, you have to inclu de the math
+header ﬁle . Header ﬁles contain information the compiler needs about f unc-
+tions that are deﬁned outside your program. For example, in t he “Hello, world!”
+program we includedaheader ﬁlenamed iostream usingan include statement:
+#include <iostream>
+using namespace std;
+iostream containsinformationaboutinputandoutput(I/O)streams, including
+the object named cout. C++ has a powerful feature called namespaces, that
+allow you to write your own implementation of cout. But in most cases, we
+would need to use the standard implementation. To convey thi s to the compiler,
+we use the line
+
+
+---PAGE_32---
+
+24 CHAPTER 3. FUNCTION
+using namespace std;
+As a rule of the thumb, you should write using namespace std; whenever
+you useiostream .
+Similarly, the math header ﬁle contains information about t he math func-
+tions. Youcanincludeitatthebeginningofyourprogramalo ngwithiostream :
+#include <cmath>
+Such header ﬁles have an initial ‘c’ to signify that these hea der ﬁles have
+been derived from the Clanguage.
+3.4 Composition
+Just as with mathematical functions, C++ functions can be composed , mean-
+ing that you use one expression as part of another. For exampl e, you can use
+any expression as an argument to a function:
+double x = cos (angle + pi/2);
+This statement takes the value of pi, divides it by two and adds the result to
+the value of angle. The sum is then passed as an argument to the cosfunction.
+You can also take the result of one function and pass it as an ar gument to
+another:
+double x = exp (log (10.0));
+This statement ﬁnds the log base eof 10 and then raises eto that power. The
+result gets assigned to x; I hope you know what it is.
+3.5 Adding new functions
+So far we have only been using the functions that are built int o C++, but it is
+also possible to add new functions. Actually, we have alread y seen one function
+deﬁnition: main. The function named mainis special because it indicates where
+the execution of the program begins, but the syntax for mainis the same as for
+any other function deﬁnition:
+void NAME ( LIST OF PARAMETERS ) {
+STATEMENTS
+}
+You can make up any name you want for your function, except tha t you can’t
+call itmainor any other C++ keyword. The list of parameters speciﬁes wha t
+information,ifany,youhavetoprovideinordertouse(or call)thenewfunction.
+maindoesn’t take any parameters, as indicated by the empty paren theses()
+in it’s deﬁnition. The ﬁrst couple of functions we are going t o write also have
+no parameters, so the syntax looks like this:
+
+
+---PAGE_33---
+
+3.5. ADDING NEW FUNCTIONS 25
+void newLine () {
+cout << endl;
+}
+This function is named newLine; it contains only a single statement, which
+outputs a newline character, represented by the special val ueendl.
+Inmainwe can call this new function using syntax that is similar to t he way
+we call the built-in C++ commands:
+int main ()
+{
+cout << "First Line." << endl;
+newLine ();
+cout << "Second Line." << endl;
+return 0;
+}
+The output of this program is
+First line.
+Second line.
+Notice the extra space between the two lines. What if we wante d more space
+between the lines? We could call the same function repeatedl y:
+int main ()
+{
+cout << "First Line." << endl;
+newLine ();
+newLine ();
+newLine ();
+cout << "Second Line." << endl;
+return 0;
+}
+Or we could write a new function, named threeLine , that prints three new
+lines:
+void threeLine ()
+{
+newLine (); newLine (); newLine ();
+}
+int main ()
+{
+cout << "First Line." << endl;
+
+
+---PAGE_34---
+
+26 CHAPTER 3. FUNCTION
+threeLine ();
+cout << "Second Line." << endl;
+return 0;
+}
+You should notice a few things about this program:
+•You can call the same procedure repeatedly. In fact, it is qui te common
+and useful to do so.
+•You can have one function call another function. In this case ,maincalls
+threeLine andthreeLine callsnewLine. Again, this is common and
+useful.
+•InthreeLine I wrote three statements all on the same line, which is syn-
+tactically legal (remember that spaces and new lines usuall y don’t change
+the meaning of a program). On the other hand, it is usually a be tter idea
+to put each statement on a line by itself, to make your program easy to
+read. I sometimes break that rule in this book to save space.
+So far, it may not be clear why it is worth the trouble to create all these new
+functions. Actually, there are a lot of reasons, but this exa mple only demon-
+strates two:
+1. Creatinganewfunctiongivesyouanopportunitytogivean ametoagroup
+of statements. Functions can simplify a program by hiding a c omplex
+computation behind a single command, and by using English wo rds in
+place of arcane code. Which is clearer, newLine orcout << endl ?
+2. Creating a new function can make a program smaller by elimi nating repet-
+itive code. For example, a short way to print nine consecutiv e new lines
+is to call threeLine three times. How would you print 27 new lines?
+3.6 Deﬁnitions and uses
+Pulling together all the code fragments from the previous se ction, the whole
+program looks like this:
+#include <iostream>
+using namespace std;
+void newLine ()
+{
+cout << endl;
+}
+void threeLine ()
+
+
+---PAGE_35---
+
+3.7. PROGRAMS WITH MULTIPLE FUNCTIONS 27
+{
+newLine (); newLine (); newLine ();
+}
+int main ()
+{
+cout << "First Line." << endl;
+threeLine ();
+cout << "Second Line." << endl;
+return 0;
+}
+This program contains three function deﬁnitions: newLine,threeLine , and
+main.
+Inside the deﬁnition of main, there is a statement that uses or calls
+threeLine . Similarly, threeLine callsnewLine three times. Notice that the
+deﬁnition of each function appears above the place where it i s used.
+This is necessary in C++; the deﬁnition of a function must app ear before
+(above) the ﬁrst use of the function. You should try compilin g this program
+with the functions in a diﬀerent order and see what error mess ages you get.
+3.7 Programs with multiple functions
+Whenyoulookataclassdeﬁnitionthatcontainsseveralfunc tions, itistempting
+to read it from top to bottom, but that is likely to be confusin g, because that
+is not the order of execution of the program.
+Execution always begins at the ﬁrst statement of main, regardless of where
+it is in the program (often it is at the bottom). Statements ar e executed one at
+a time, in order, until you reach a function call. Function ca lls are like a detour
+in the ﬂow of execution. Instead of going to the next statemen t, you go to the
+ﬁrst line of the called function, execute all the statements there, and then come
+back and pick up again where you left oﬀ.
+Thatsoundssimpleenough, exceptthatyouhavetoremembert hatonefunc-
+tion can call another. Thus, while we are in the middle of main, we might have
+to go oﬀ and execute the statements in threeLine . But while we are executing
+threeLine , we get interrupted three times to go oﬀ and execute newLine.
+Fortunately, C++ is adept at keeping track of where it is, so e ach time
+newLine completes, the program picks up where it left oﬀ in threeLine , and
+eventually gets back to mainso the program can terminate.
+What’s the moral of this sordid tale? When you read a program, don’t read
+from top to bottom. Instead, follow the ﬂow of execution.
+
+
+---PAGE_36---
+
+28 CHAPTER 3. FUNCTION
+3.8 Parameters and arguments
+Some of the built-in functions we have used have parameters , which are values
+that you provide to let the function do its job. For example, i f you want to ﬁnd
+the sine of a number, you have to indicate what the number is. T hus,sintakes
+adoublevalue as a parameter.
+Some functions take more than one parameter, like pow, which takes two
+doubles, the base and the exponent.
+Notice that in each of these cases we have to specify not only h ow many
+parameters there are, but also what type they are. So it shoul dn’t surprise you
+that when you write a class deﬁnition, the parameter list ind icates the type of
+each parameter. For example:
+void printTwice (char phil) {
+cout << phil << phil << endl;
+}
+This function takes a single parameter, named phil, that has type char. What-
+ever that parameter is (and at this point we have no idea what i t is), it gets
+printed twice, followed by a newline. I chose the name philto suggest that
+the name you give a parameter is up to you, but in general you wa nt to choose
+something more illustrative than phil.
+In order to call this function, we have to provide a char. For example, we
+might have a mainfunction like this:
+int main () {
+printTwice (’a’);
+return 0;
+}
+Thecharvalue you provide is called an argument , and we say that the ar-
+gument is passedto the function. In this case the value ’a’is passed as an
+argument to printTwice where it will get printed twice.
+Alternatively, if we had a charvariable, we could use it as an argument
+instead:
+int main () {
+char argument = ’b’;
+printTwice (argument);
+return 0;
+}
+Notice something very important here: the name of the variab le we pass as an
+argument ( argument ) has nothing to do with the name of the parameter ( phil).
+Let me say that again:
+The name of the variable we pass as an argument has noth-
+ing to do with the name of the parameter.
+
+
+---PAGE_37---
+
+3.9. PARAMETERS AND VARIABLES ARE LOCAL 29
+They can be the same or they can be diﬀerent, but it is importan t to realize
+that they are not the same thing, except that they happen to ha ve the same
+value (in this case the character ’b’).
+The value you provide as an argument must have the same type as the
+parameter of the function you call. This rule is important, b ut it is sometimes
+confusingbecauseC++sometimesconvertsargumentsfromon etypetoanother
+automatically. For now you should learn the general rule, an d we will deal with
+exceptions later.
+3.9 Parameters and variables are local
+Parameters and variables only exist inside their own functi ons. Within the
+conﬁnes of main, there is no such thing as phil. If you try to use it, the
+compiler will complain. Similarly, inside printTwice there is no such thing as
+argument .
+Variables like this are said to be local. In order to keep track of parameters
+and local variables, it is useful to draw a stack diagram . Like state diagrams,
+stack diagrams show the value of each variable, but the varia bles are contained
+in larger boxes that indicate which function they belong to.
+For example, the state diagram for printTwice looks like this:
+’b’main
+phil
+’b’argument
+printTwice
+Whenever a function is called, it creates a new instance of that function.
+Each instance of a function contains the parameters and loca l variables for that
+function. In the diagram an instance of a function is represe nted by a box with
+the name of the function on the outside and the variables and p arameters inside.
+In the example, mainhas one local variable, argument , and no parameters.
+printTwice has no local variables and one parameter, named phil.
+
+
+---PAGE_38---
+
+30 CHAPTER 3. FUNCTION
+3.10 Functions with multiple parameters
+The syntax for declaring and invoking functions with multip le parameters is a
+common source of errors. First, remember that you have to dec lare the type of
+every parameter. For example
+void printTime (int hour, int minute) {
+cout << hour;
+cout << ":";
+cout << minute;
+}
+It might be tempting to write (int hour, minute) , but that format is only
+legal for variable declarations, not for parameters.
+Another common source of confusion is that you do not have to d eclare the
+types of arguments. The following is wrong!
+int hour = 11;
+int minute = 59;
+printTime (int hour, int minute); // WRONG!
+In this case, the compiler can tell the type of hourandminuteby looking at
+their declarations. It is unnecessary and illegal to includ e the type when you
+pass them as arguments. The correct syntax is printTime (hour, minute) .
+3.11 Functions with results
+You might have noticed by now that some of the functions we are using, like the
+math functions, yield results. Other functions, like newLine, perform an action
+but don’t return a value. That raises some questions:
+•What happens if you call a function and you don’t do anything w ith the
+result (i.e. you don’t assign it to a variable or use it as part of a larger
+expression)?
+•What happens if you use a function without a result as part of a n expres-
+sion, like newLine() + 7 ?
+•Can we write functions that yield results, or are we stuck wit h things like
+newLine andprintTwice ?
+The answer to the third question is “yes, you can write functi ons that return
+values,” and we’ll do it in a couple of chapters. I will leave i t up to you to answer
+theother twoquestionsbytryingthemout. Anytime youhavea questionabout
+what is legal or illegal in C++, a good way to ﬁnd out is to ask th e compiler.
+
+
+---PAGE_39---
+
+3.12. GLOSSARY 31
+3.12 Glossary
+ﬂoating-point: A type of variable (or value) that can contain fractions as we ll
+as integers. There are a few ﬂoating-point types in C++; the o ne we use
+in this book is double.
+initialization: A statement that declares a new variable and assigns a value
+to it at the same time.
+function: A named sequence of statements that performs some useful fun ction.
+Functions may or may not take parameters, and may or may not pr oduce
+a result.
+parameter: A piece of information you provide in order to call a function .
+Parameters are like variables in the sense that they contain values and
+have types.
+argument: A value that you provide when you call a function. This value m ust
+have the same type as the corresponding parameter.
+call:Cause a function to be executed.
+
+
+---PAGE_40---
+
+32 CHAPTER 3. FUNCTION
+
+
+---PAGE_41---
+
+Chapter 4
+Conditionals and recursion
+4.1 The modulus operator
+The modulus operator works on integers (and integer express ions) and yields
+theremainder when the ﬁrst operand is divided by the second. In C++, the
+modulus operator is a percent sign, %. The syntax is exactly the same as for
+other operators:
+int quotient = 7 / 3;
+int remainder = 7 % 3;
+The ﬁrst operator, integer division, yields 2. The second op erator yields 1.
+Thus, 7 divided by 3 is 2 with 1 left over.
+The modulus operator turns out to be surprisingly useful. Fo r example, you
+can check whether one number is divisible by another: if x % yis zero, then x
+is divisible by y.
+Also, you can use the modulus operator to extract the rightmo st digit or
+digits from a number. For example, x % 10yields the rightmost digit of x(in
+base 10). Similarly x % 100 yields the last two digits.
+4.2 Conditional execution
+In order to write useful programs, we almost always need the a bility to check
+certain conditions and change the behavior of the program ac cordingly. Condi-
+tional statements give us this ability. The simplest form is the ifstatement:
+if (x > 0) {
+cout << "x is positive" << endl;
+}
+The expression in parentheses is called the condition. If it is true, then the
+statements in brackets get executed. If the condition is not true, nothing hap-
+pens.
+33
+
+
+---PAGE_42---
+
+34 CHAPTER 4. CONDITIONALS AND RECURSION
+The condition can contain any of the comparison operators :
+x == y // x equals y
+x != y // x is not equal to y
+x > y // x is greater than y
+x < y // x is less than y
+x >= y // x is greater than or equal to y
+x <= y // x is less than or equal to y
+Although these operations are probably familiar to you, the syntax C++ uses is
+a little diﬀerent from mathematical symbols like =, /ne}ationslash= and≤. A common error
+is to use a single =instead of a double ==. Remember that =is the assignment
+operator, and ==is a comparison operator. Also, there is no such thing as =<
+or=>.
+The two sides of a condition operator have to be the same type. You can
+only compare intstointsanddoubles todoubles. Unfortunately, at this
+point you can’t compare Strings at all! There is a way to compare Strings,
+but we won’t get to it for a couple of chapters.
+4.3 Alternative execution
+A second form of conditional execution is alternative execu tion, in which there
+are two possibilities, and the condition determines which o ne gets executed. The
+syntax looks like:
+if (x%2 == 0) {
+cout << "x is even" << endl;
+} else {
+cout << "x is odd" << endl;
+}
+If the remainder when xis divided by 2 is zero, then we know that xis even,
+and this code displays a message to that eﬀect. If the conditi on is false, the
+second set of statements is executed. Since the condition mu st be true or false,
+exactly one of the alternatives will be executed.
+As an aside, if you think you might want to check the parity (ev enness or
+oddness) of numbers often, you might want to “wrap” this code up in a function,
+as follows:
+void printParity (int x) {
+if (x%2 == 0) {
+cout << "x is even" << endl;
+} else {
+cout << "x is odd" << endl;
+}
+}
+
+
+---PAGE_43---
+
+4.4. CHAINED CONDITIONALS 35
+Now you have a function named printParity that will display an appropriate
+message for any integer you care to provide. In mainyou would call this function
+as follows:
+printParity (17);
+Always remember that when you calla function, you do not have to declare the
+types of the arguments you provide. C++ can ﬁgure out what typ e they are.
+You should resist the temptation to write things like:
+int number = 17;
+printParity (int number); // WRONG!!!
+4.4 Chained conditionals
+Sometimes you want to check for a number of related condition s and choose one
+of several actions. One way to do this is by chaining a series of ifs andelses:
+if (x > 0) {
+cout << "x is positive" << endl;
+} else if (x < 0) {
+cout << "x is negative" << endl;
+} else {
+cout << "x is zero" << endl;
+}
+These chains can be as long as you want, although they can be di ﬃcult to read
+if they get out of hand. One way to make them easier to read is to use standard
+indentation, as demonstrated in these examples. If you keep all the statements
+and squiggly-braces lined up, you are less likely to make syn tax errors and you
+can ﬁnd them more quickly if you do.
+4.5 Nested conditionals
+In addition to chaining, you can also nest one conditional wi thin another. We
+could have written the previous example as:
+if (x == 0) {
+cout << "x is zero" << endl;
+} else {
+if (x > 0) {
+cout << "x is positive" << endl;
+} else {
+cout << "x is negative" << endl;
+}
+}
+
+
+---PAGE_44---
+
+36 CHAPTER 4. CONDITIONALS AND RECURSION
+There is now an outer conditional that contains two branches . The ﬁrst branch
+contains a simple output statement, but the second branch co ntains another if
+statement, which has two branches of its own. Fortunately, t hose two branches
+are both output statements, although they could have been co nditional state-
+ments as well.
+Notice again that indentation helps make the structure appa rent, but nev-
+ertheless, nested conditionals get diﬃcult to read very qui ckly. In general, it is
+a good idea to avoid them when you can.
+On the other hand, this kind of nested structure is common, and we will
+see it again, so you better get used to it.
+4.6 The returnstatement
+Thereturnstatementallowsyoutoterminatetheexecutionofafunctio nbefore
+you reach the end. One reason to use it is if you detect an error condition:
+#include <cmath>
+void printLogarithm (double x) {
+if (x <= 0.0) {
+cout << "Positive numbers only, please." << endl;
+return;
+}
+double result = log (x);
+cout << "The log of x is " << result;
+}
+This deﬁnes a function named printLogarithm that takes a doublenamedx
+as a parameter. The ﬁrst thing it does is check whether xis less than or equal
+to zero, in which case it displays an error message and then us esreturnto exit
+the function. The ﬂow of execution immediately returns to th e caller and the
+remaining lines of the function are not executed.
+I used a ﬂoating-point value on the right side of the conditio n because there
+is a ﬂoating-point variable on the left.
+Remember that any time you want to use one a function from the m ath
+library, you have to include the header ﬁle math.h.
+4.7 Recursion
+I mentioned in the last chapter that it is legal for one functi on to call another,
+and we have seen several examples of that. I neglected to ment ion that it is
+also legal for a function to call itself. It may not be obvious why that is a good
+thing, but it turns out to be one of the most magical and intere sting things a
+program can do.
+
+
+---PAGE_45---
+
+4.7. RECURSION 37
+For example, look at the following function:
+void countdown (int n) {
+if (n == 0) {
+cout << "Blastoff!" << endl;
+} else {
+cout << n << endl;
+countdown (n-1);
+}
+}
+The name of the function is countdown and it takes a single integer as a pa-
+rameter. If the parameter is zero, it outputs the word “Blast oﬀ.” Otherwise,
+it outputs the parameter and then calls a function named countdown —itself—
+passingn-1as an argument.
+What happens if we call this function like this:
+#include <iostream>
+#include <cmath>
+using namespace std;
+void printLogarithm (double x) {
+if (x <= 0.0) {
+cout << "Positive numbers only, please." << endl;
+return;
+}
+double result = log (x);
+cout << "The log of x is " << result;
+}
+void countdown (int n) {
+if (n == 0) {
+cout << "Blastoff!" << endl;
+} else {
+cout << n << endl;
+countdown (n-1);
+}
+}
+int main ()
+{
+countdown (3);
+return 0;
+}
+The execution of countdown begins with n=3, and since nis not zero, it outputs
+the value 3, and then calls itself...
+
+
+---PAGE_46---
+
+38 CHAPTER 4. CONDITIONALS AND RECURSION
+The execution of countdown begins with n=2, and since nis not zero,
+it outputs the value 2, and then calls itself...
+The execution of countdown begins with n=1, and since n
+is not zero, it outputs the value 1, and then calls itself...
+The execution of countdown begins with n=0, and
+sincenis zero, it outputs the word “Blastoﬀ!”
+and then returns.
+The countdown that got n=1returns.
+The countdown that got n=2returns.
+The countdown that got n=3returns.
+And then you’re back in main(what a trip). So the total output looks like:
+3
+2
+1
+Blastoff!
+As a second example, let’s look again at the functions newLine andthreeLine .
+void newLine () {
+cout << endl;
+}
+void threeLine () {
+newLine (); newLine (); newLine ();
+}
+Although these work, they would not be much help if I wanted to output 2
+newlines, or 106. A better alternative would be
+void nLines (int n) {
+if (n > 0) {
+cout << endl;
+nLines (n-1);
+}
+}
+This program is similar to countdown ; as long as nis greater than zero, it
+outputs one newline, and then calls itself to output n-1additional newlines.
+Thus, the total number of newlines is 1 + (n-1) , which usually comes out to
+roughlyn.
+Theprocessofafunctioncallingitselfiscalled recursion , andsuchfunctions
+are said to be recursive .
+
+
+---PAGE_47---
+
+4.8. I

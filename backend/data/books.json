@@ -1,0 +1,4989 @@
+[
+  {
+    "id": "110_matlab_mathcad_text",
+    "title": "110 Matlab Mathcad Text",
+    "author": "Academic Author",
+    "description": "A 136-page Computer Science textbook with 64 chapters.",
+    "total_pages": 136,
+    "processed_pages": 136,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Matlab: Introduction",
+        "start_page": 12,
+        "end_page": 13,
+        "page_count": 2
+      },
+      {
+        "number": 2,
+        "title": "Matlab: Introduction",
+        "start_page": 14,
+        "end_page": 15,
+        "page_count": 2
+      },
+      {
+        "number": 3,
+        "title": "Matlab: Introduction",
+        "start_page": 16,
+        "end_page": 17,
+        "page_count": 2
+      },
+      {
+        "number": 4,
+        "title": "Matlab: Introduction",
+        "start_page": 18,
+        "end_page": 19,
+        "page_count": 2
+      },
+      {
+        "number": 5,
+        "title": "Matlab: Matrices",
+        "start_page": 20,
+        "end_page": 21,
+        "page_count": 2
+      },
+      {
+        "number": 6,
+        "title": "Matlab: Matrices",
+        "start_page": 22,
+        "end_page": 23,
+        "page_count": 2
+      },
+      {
+        "number": 7,
+        "title": "Matlab: Matrices",
+        "start_page": 24,
+        "end_page": 25,
+        "page_count": 2
+      },
+      {
+        "number": 8,
+        "title": "Matlab: Matrices",
+        "start_page": 26,
+        "end_page": 27,
+        "page_count": 2
+      },
+      {
+        "number": 9,
+        "title": "Matlab: Matrices",
+        "start_page": 28,
+        "end_page": 29,
+        "page_count": 2
+      },
+      {
+        "number": 10,
+        "title": "Matlab: Matrices",
+        "start_page": 30,
+        "end_page": 30,
+        "page_count": 1
+      },
+      {
+        "number": 11,
+        "title": "Exercises",
+        "start_page": 31,
+        "end_page": 31,
+        "page_count": 1
+      },
+      {
+        "number": 12,
+        "title": "Matlab: Matrices",
+        "start_page": 32,
+        "end_page": 33,
+        "page_count": 2
+      },
+      {
+        "number": 13,
+        "title": "Matlab: Functions",
+        "start_page": 34,
+        "end_page": 35,
+        "page_count": 2
+      },
+      {
+        "number": 14,
+        "title": "Matlab: Functions",
+        "start_page": 36,
+        "end_page": 37,
+        "page_count": 2
+      },
+      {
+        "number": 15,
+        "title": "Matlab: Functions",
+        "start_page": 38,
+        "end_page": 38,
+        "page_count": 1
+      },
+      {
+        "number": 16,
+        "title": "Exercises",
+        "start_page": 39,
+        "end_page": 41,
+        "page_count": 3
+      },
+      {
+        "number": 17,
+        "title": "Matlab: Graphics",
+        "start_page": 42,
+        "end_page": 43,
+        "page_count": 2
+      },
+      {
+        "number": 18,
+        "title": "Matlab: Graphics",
+        "start_page": 44,
+        "end_page": 44,
+        "page_count": 1
+      },
+      {
+        "number": 19,
+        "title": "Exercises",
+        "start_page": 45,
+        "end_page": 45,
+        "page_count": 1
+      },
+      {
+        "number": 20,
+        "title": "Matlab: Graphics",
+        "start_page": 46,
+        "end_page": 47,
+        "page_count": 2
+      },
+      {
+        "number": 21,
+        "title": "Matlab: User De\fned Functions",
+        "start_page": 48,
+        "end_page": 49,
+        "page_count": 2
+      },
+      {
+        "number": 22,
+        "title": "Matlab: User De\fned Functions",
+        "start_page": 50,
+        "end_page": 50,
+        "page_count": 1
+      },
+      {
+        "number": 23,
+        "title": "Exercises",
+        "start_page": 51,
+        "end_page": 51,
+        "page_count": 1
+      },
+      {
+        "number": 24,
+        "title": "Matlab: User De\fned Functions",
+        "start_page": 52,
+        "end_page": 53,
+        "page_count": 2
+      },
+      {
+        "number": 25,
+        "title": "Matlab: Input/Output",
+        "start_page": 54,
+        "end_page": 55,
+        "page_count": 2
+      },
+      {
+        "number": 26,
+        "title": "Matlab: Input/Output",
+        "start_page": 56,
+        "end_page": 57,
+        "page_count": 2
+      },
+      {
+        "number": 27,
+        "title": "Matlab: Input/Output",
+        "start_page": 58,
+        "end_page": 59,
+        "page_count": 2
+      },
+      {
+        "number": 28,
+        "title": "Matlab: Input/Output",
+        "start_page": 60,
+        "end_page": 61,
+        "page_count": 2
+      },
+      {
+        "number": 29,
+        "title": "Matlab: Programming Structures",
+        "start_page": 62,
+        "end_page": 63,
+        "page_count": 2
+      },
+      {
+        "number": 30,
+        "title": "Matlab: Programming Structures",
+        "start_page": 64,
+        "end_page": 65,
+        "page_count": 2
+      },
+      {
+        "number": 31,
+        "title": "Matlab: Programming Structures",
+        "start_page": 66,
+        "end_page": 66,
+        "page_count": 1
+      },
+      {
+        "number": 32,
+        "title": "Exercises",
+        "start_page": 67,
+        "end_page": 69,
+        "page_count": 3
+      },
+      {
+        "number": 33,
+        "title": "Matlab: Applications",
+        "start_page": 70,
+        "end_page": 71,
+        "page_count": 2
+      },
+      {
+        "number": 34,
+        "title": "Matlab: Applications",
+        "start_page": 72,
+        "end_page": 73,
+        "page_count": 2
+      },
+      {
+        "number": 35,
+        "title": "Matlab: Curve Fitting",
+        "start_page": 74,
+        "end_page": 75,
+        "page_count": 2
+      },
+      {
+        "number": 36,
+        "title": "Matlab: Curve Fitting",
+        "start_page": 76,
+        "end_page": 77,
+        "page_count": 2
+      },
+      {
+        "number": 37,
+        "title": "Matlab: Curve Fitting",
+        "start_page": 78,
+        "end_page": 83,
+        "page_count": 6
+      },
+      {
+        "number": 38,
+        "title": "Mathcad: Entering Equations",
+        "start_page": 84,
+        "end_page": 85,
+        "page_count": 2
+      },
+      {
+        "number": 39,
+        "title": "Mathcad: Entering Equations",
+        "start_page": 86,
+        "end_page": 87,
+        "page_count": 2
+      },
+      {
+        "number": 40,
+        "title": "Mathcad: Entering Equations",
+        "start_page": 88,
+        "end_page": 89,
+        "page_count": 2
+      },
+      {
+        "number": 41,
+        "title": "Mathcad: Entering Equations",
+        "start_page": 90,
+        "end_page": 90,
+        "page_count": 1
+      },
+      {
+        "number": 42,
+        "title": "Exercises",
+        "start_page": 91,
+        "end_page": 93,
+        "page_count": 3
+      },
+      {
+        "number": 43,
+        "title": "Mathcad: Given/Find and Solve",
+        "start_page": 94,
+        "end_page": 95,
+        "page_count": 2
+      },
+      {
+        "number": 44,
+        "title": "Mathcad: Given/Find and Solve",
+        "start_page": 96,
+        "end_page": 97,
+        "page_count": 2
+      },
+      {
+        "number": 45,
+        "title": "Mathcad: Functions",
+        "start_page": 98,
+        "end_page": 99,
+        "page_count": 2
+      },
+      {
+        "number": 46,
+        "title": "Mathcad: Functions",
+        "start_page": 100,
+        "end_page": 101,
+        "page_count": 2
+      },
+      {
+        "number": 47,
+        "title": "Mathcad: Matrices",
+        "start_page": 102,
+        "end_page": 103,
+        "page_count": 2
+      },
+      {
+        "number": 48,
+        "title": "Mathcad: Matrices",
+        "start_page": 104,
+        "end_page": 105,
+        "page_count": 2
+      },
+      {
+        "number": 49,
+        "title": "Mathcad: Matrices",
+        "start_page": 106,
+        "end_page": 107,
+        "page_count": 2
+      },
+      {
+        "number": 50,
+        "title": "Mathcad: Matrices",
+        "start_page": 108,
+        "end_page": 109,
+        "page_count": 2
+      },
+      {
+        "number": 51,
+        "title": "Mathcad: Matrices",
+        "start_page": 110,
+        "end_page": 110,
+        "page_count": 1
+      },
+      {
+        "number": 52,
+        "title": "Exercises",
+        "start_page": 111,
+        "end_page": 111,
+        "page_count": 1
+      },
+      {
+        "number": 53,
+        "title": "Mathcad: Matrices",
+        "start_page": 112,
+        "end_page": 113,
+        "page_count": 2
+      },
+      {
+        "number": 54,
+        "title": "Mathcad: Graphing",
+        "start_page": 114,
+        "end_page": 115,
+        "page_count": 2
+      },
+      {
+        "number": 55,
+        "title": "Mathcad: Graphing",
+        "start_page": 116,
+        "end_page": 117,
+        "page_count": 2
+      },
+      {
+        "number": 56,
+        "title": "Mathcad: Graphing",
+        "start_page": 118,
+        "end_page": 119,
+        "page_count": 2
+      },
+      {
+        "number": 57,
+        "title": "Mathcad: Graphing",
+        "start_page": 120,
+        "end_page": 121,
+        "page_count": 2
+      },
+      {
+        "number": 58,
+        "title": "Mathcad: Curve Fitting",
+        "start_page": 122,
+        "end_page": 123,
+        "page_count": 2
+      },
+      {
+        "number": 59,
+        "title": "Mathcad: Curve Fitting",
+        "start_page": 124,
+        "end_page": 125,
+        "page_count": 2
+      },
+      {
+        "number": 60,
+        "title": "Mathcad: Curve Fitting",
+        "start_page": 126,
+        "end_page": 129,
+        "page_count": 4
+      },
+      {
+        "number": 61,
+        "title": "Mathcad: Calculus and Symbolics",
+        "start_page": 130,
+        "end_page": 130,
+        "page_count": 1
+      },
+      {
+        "number": 62,
+        "title": "Exercises",
+        "start_page": 131,
+        "end_page": 131,
+        "page_count": 1
+      },
+      {
+        "number": 63,
+        "title": "Mathcad: Calculus and Symbolics",
+        "start_page": 132,
+        "end_page": 133,
+        "page_count": 2
+      },
+      {
+        "number": 64,
+        "title": "Mathcad: Calculus and Symbolics",
+        "start_page": 134,
+        "end_page": 136,
+        "page_count": 3
+      }
+    ],
+    "pages_file": "110_MATLAB_MATHCAD_Text_pages.json"
+  },
+  {
+    "id": "120226_99z_morin_2013_open_data_structures",
+    "title": "120226 99Z Morin 2013 Open Data Structures",
+    "author": "Academic Author",
+    "description": "A 336-page Computer Science textbook with 12 chapters.",
+    "total_pages": 336,
+    "processed_pages": 336,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-336",
+        "start_page": 331,
+        "end_page": 336,
+        "page_count": 6
+      }
+    ],
+    "pages_file": "120226_99Z_Morin_2013-Open_Data_Structures_pages.json"
+  },
+  {
+    "id": "978_1_4842_4932_1",
+    "title": "978 1 4842 4932 1",
+    "author": "Academic Author",
+    "description": "A 457-page Computer Science textbook with 9 chapters.",
+    "total_pages": 457,
+    "processed_pages": 457,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Persistent Memory Architecture  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd 11",
+        "start_page": 4,
+        "end_page": 4,
+        "page_count": 1
+      },
+      {
+        "number": 2,
+        "title": "Operating System Support for Persistent Memory  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd 31",
+        "start_page": 5,
+        "end_page": 7,
+        "page_count": 3
+      },
+      {
+        "number": 3,
+        "title": "Volatile Use of Persistent Memory  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd 155",
+        "start_page": 8,
+        "end_page": 8,
+        "page_count": 1
+      },
+      {
+        "number": 4,
+        "title": "Debugging Persistent Memory Applications  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd 207",
+        "start_page": 9,
+        "end_page": 9,
+        "page_count": 1
+      },
+      {
+        "number": 5,
+        "title": "Profiling and Performance  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd 295",
+        "start_page": 10,
+        "end_page": 11,
+        "page_count": 2
+      },
+      {
+        "number": 6,
+        "title": "Advanced Topics  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd 373",
+        "start_page": 12,
+        "end_page": 57,
+        "page_count": 46
+      },
+      {
+        "number": 7,
+        "title": "describes ARS in more detail.",
+        "start_page": 58,
+        "end_page": 95,
+        "page_count": 38
+      },
+      {
+        "number": 8,
+        "title": "describes libpmem  in more depth.",
+        "start_page": 96,
+        "end_page": 379,
+        "page_count": 284
+      },
+      {
+        "number": 9,
+        "title": "defines the persistence domain in depth, including how the platform",
+        "start_page": 380,
+        "end_page": 457,
+        "page_count": 78
+      }
+    ],
+    "pages_file": "978-1-4842-4932-1_pages.json"
+  },
+  {
+    "id": "ai_robotics",
+    "title": "Ai Robotics",
+    "author": "Academic Author",
+    "description": "A 347-page Computer Science textbook with 8 chapters.",
+    "total_pages": 347,
+    "processed_pages": 347,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Artificial Intelligence, Ethical Concerns, and Social Responsibility... 1",
+        "start_page": 8,
+        "end_page": 10,
+        "page_count": 3
+      },
+      {
+        "number": 2,
+        "title": "Robot Vision: Object Detection by Robots ...................................... 103",
+        "start_page": 11,
+        "end_page": 11,
+        "page_count": 1
+      },
+      {
+        "number": 3,
+        "title": "Emotionally Intelligent Robots: Bayesian Inference and",
+        "start_page": 12,
+        "end_page": 13,
+        "page_count": 2
+      },
+      {
+        "number": 4,
+        "title": "Autonomous Robots: SLAM, APF, and PID Algorithms ................ 195",
+        "start_page": 14,
+        "end_page": 15,
+        "page_count": 2
+      },
+      {
+        "number": 5,
+        "title": "Robotic Swarms: Exploring Additional Avenues and Vistas ........... 263",
+        "start_page": 16,
+        "end_page": 23,
+        "page_count": 8
+      },
+      {
+        "number": 6,
+        "title": "introduces the core concepts of AI, machine learning, and deep learn \u2011",
+        "start_page": 24,
+        "end_page": 24,
+        "page_count": 1
+      },
+      {
+        "number": 7,
+        "title": "discusses the methods employed by robots for planning their tasks",
+        "start_page": 25,
+        "end_page": 49,
+        "page_count": 25
+      },
+      {
+        "number": 8,
+        "title": "This chapter deals with the technology used in robot assistants,",
+        "start_page": 50,
+        "end_page": 347,
+        "page_count": 298
+      }
+    ],
+    "pages_file": "AI Robotics_pages.json"
+  },
+  {
+    "id": "algorithms_and_data_structures",
+    "title": "Algorithms And Data Structures",
+    "author": "Academic Author",
+    "description": "A 299-page Computer Science textbook with 7 chapters.",
+    "total_pages": 299,
+    "processed_pages": 299,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Programming environments for motion, graphics, and geometry ................................. 7",
+        "start_page": 3,
+        "end_page": 6,
+        "page_count": 4
+      },
+      {
+        "number": 2,
+        "title": "Programming",
+        "start_page": 7,
+        "end_page": 32,
+        "page_count": 26
+      },
+      {
+        "number": 3,
+        "title": "Programming",
+        "start_page": 33,
+        "end_page": 66,
+        "page_count": 34
+      },
+      {
+        "number": 4,
+        "title": "Objects, algorithms,",
+        "start_page": 67,
+        "end_page": 133,
+        "page_count": 67
+      },
+      {
+        "number": 5,
+        "title": "Complexity of",
+        "start_page": 134,
+        "end_page": 178,
+        "page_count": 45
+      },
+      {
+        "number": 6,
+        "title": "Data structures",
+        "start_page": 179,
+        "end_page": 270,
+        "page_count": 92
+      },
+      {
+        "number": 7,
+        "title": "Interaction between",
+        "start_page": 271,
+        "end_page": 299,
+        "page_count": 29
+      }
+    ],
+    "pages_file": "algorithms and data structures_pages.json"
+  },
+  {
+    "id": "an_introduction_to_programming_and_computer_science",
+    "title": "An Introduction To Programming And Computer Science",
+    "author": "Academic Author",
+    "description": "A 402-page Computer Science textbook with 14 chapters.",
+    "total_pages": 402,
+    "processed_pages": 402,
+    "subject_area": "Computer Science",
+    "difficulty": "Beginner",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-360",
+        "start_page": 331,
+        "end_page": 360,
+        "page_count": 30
+      },
+      {
+        "number": 13,
+        "title": "Pages 361-390",
+        "start_page": 361,
+        "end_page": 390,
+        "page_count": 30
+      },
+      {
+        "number": 14,
+        "title": "Pages 391-402",
+        "start_page": 391,
+        "end_page": 402,
+        "page_count": 12
+      }
+    ],
+    "pages_file": "AN INTRODUCTION TO PROGRAMMING AND COMPUTER SCIENCE_pages.json"
+  },
+  {
+    "id": "book",
+    "title": "Book",
+    "author": "Academic Author",
+    "description": "A 489-page Computer Science textbook with 1 chapters.",
+    "total_pages": 489,
+    "processed_pages": 489,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": ", but what is perhaps more interesting is to look at some examples of edge-native applications.",
+        "start_page": 375,
+        "end_page": 489,
+        "page_count": 115
+      }
+    ],
+    "pages_file": "book_pages.json"
+  },
+  {
+    "id": "computer_networks_a_systems_approach",
+    "title": "Computer Networks A Systems Approach",
+    "author": "Academic Author",
+    "description": "A 489-page Computer Science textbook with 1 chapters.",
+    "total_pages": 489,
+    "processed_pages": 489,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": ", but what is perhaps more interesting is to look at some examples of edge-native applications.",
+        "start_page": 375,
+        "end_page": 489,
+        "page_count": 115
+      }
+    ],
+    "pages_file": "Computer Networks A Systems Approach_pages.json"
+  },
+  {
+    "id": "computer_graphics_using_java_2d_and_3d_compress",
+    "title": "Computer Graphics Using Java 2D And 3D Compress",
+    "author": "Academic Author",
+    "description": "A 606-page Computer Science textbook with 12 chapters.",
+    "total_pages": 606,
+    "processed_pages": 606,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Overview of Computer Graphics",
+        "start_page": 7,
+        "end_page": 46,
+        "page_count": 40
+      },
+      {
+        "number": 2,
+        "title": "2D Graphics: Basics",
+        "start_page": 47,
+        "end_page": 84,
+        "page_count": 38
+      },
+      {
+        "number": 3,
+        "title": "2D Graphics: Rendering Details",
+        "start_page": 85,
+        "end_page": 135,
+        "page_count": 51
+      },
+      {
+        "number": 4,
+        "title": "2D Graphics: Advanced Topics (Optional)",
+        "start_page": 136,
+        "end_page": 184,
+        "page_count": 49
+      },
+      {
+        "number": 5,
+        "title": "Basic 3D Graphics",
+        "start_page": 185,
+        "end_page": 233,
+        "page_count": 49
+      },
+      {
+        "number": 6,
+        "title": "Graphics Contents",
+        "start_page": 234,
+        "end_page": 286,
+        "page_count": 53
+      },
+      {
+        "number": 7,
+        "title": "Geometric Transformation",
+        "start_page": 287,
+        "end_page": 334,
+        "page_count": 48
+      },
+      {
+        "number": 8,
+        "title": "Views",
+        "start_page": 335,
+        "end_page": 378,
+        "page_count": 44
+      },
+      {
+        "number": 9,
+        "title": "Lighting and Texturing",
+        "start_page": 379,
+        "end_page": 421,
+        "page_count": 43
+      },
+      {
+        "number": 10,
+        "title": "Behavior and Interaction",
+        "start_page": 422,
+        "end_page": 461,
+        "page_count": 40
+      },
+      {
+        "number": 11,
+        "title": "Animation",
+        "start_page": 462,
+        "end_page": 502,
+        "page_count": 41
+      },
+      {
+        "number": 12,
+        "title": "Additional 3D Topics",
+        "start_page": 503,
+        "end_page": 606,
+        "page_count": 104
+      }
+    ],
+    "pages_file": "computer-graphics-using-java-2d-and-3d_compress_pages.json"
+  },
+  {
+    "id": "computer_networking_principles_bonaventure_1_30_31_otc1",
+    "title": "Computer Networking Principles Bonaventure 1 30 31 Otc1",
+    "author": "Academic Author",
+    "description": "A 282-page Computer Science textbook with 10 chapters.",
+    "total_pages": 282,
+    "processed_pages": 282,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-282",
+        "start_page": 271,
+        "end_page": 282,
+        "page_count": 12
+      }
+    ],
+    "pages_file": "Computer-Networking-Principles-Bonaventure-1-30-31-OTC1_pages.json"
+  },
+  {
+    "id": "computernetworks",
+    "title": "Computernetworks",
+    "author": "Academic Author",
+    "description": "A 896-page Computer Science textbook with 30 chapters.",
+    "total_pages": 896,
+    "processed_pages": 896,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-360",
+        "start_page": 331,
+        "end_page": 360,
+        "page_count": 30
+      },
+      {
+        "number": 13,
+        "title": "Pages 361-390",
+        "start_page": 361,
+        "end_page": 390,
+        "page_count": 30
+      },
+      {
+        "number": 14,
+        "title": "Pages 391-420",
+        "start_page": 391,
+        "end_page": 420,
+        "page_count": 30
+      },
+      {
+        "number": 15,
+        "title": "Pages 421-450",
+        "start_page": 421,
+        "end_page": 450,
+        "page_count": 30
+      },
+      {
+        "number": 16,
+        "title": "Pages 451-480",
+        "start_page": 451,
+        "end_page": 480,
+        "page_count": 30
+      },
+      {
+        "number": 17,
+        "title": "Pages 481-510",
+        "start_page": 481,
+        "end_page": 510,
+        "page_count": 30
+      },
+      {
+        "number": 18,
+        "title": "Pages 511-540",
+        "start_page": 511,
+        "end_page": 540,
+        "page_count": 30
+      },
+      {
+        "number": 19,
+        "title": "Pages 541-570",
+        "start_page": 541,
+        "end_page": 570,
+        "page_count": 30
+      },
+      {
+        "number": 20,
+        "title": "Pages 571-600",
+        "start_page": 571,
+        "end_page": 600,
+        "page_count": 30
+      },
+      {
+        "number": 21,
+        "title": "Pages 601-630",
+        "start_page": 601,
+        "end_page": 630,
+        "page_count": 30
+      },
+      {
+        "number": 22,
+        "title": "Pages 631-660",
+        "start_page": 631,
+        "end_page": 660,
+        "page_count": 30
+      },
+      {
+        "number": 23,
+        "title": "Pages 661-690",
+        "start_page": 661,
+        "end_page": 690,
+        "page_count": 30
+      },
+      {
+        "number": 24,
+        "title": "Pages 691-720",
+        "start_page": 691,
+        "end_page": 720,
+        "page_count": 30
+      },
+      {
+        "number": 25,
+        "title": "Pages 721-750",
+        "start_page": 721,
+        "end_page": 750,
+        "page_count": 30
+      },
+      {
+        "number": 26,
+        "title": "Pages 751-780",
+        "start_page": 751,
+        "end_page": 780,
+        "page_count": 30
+      },
+      {
+        "number": 27,
+        "title": "Pages 781-810",
+        "start_page": 781,
+        "end_page": 810,
+        "page_count": 30
+      },
+      {
+        "number": 28,
+        "title": "Pages 811-840",
+        "start_page": 811,
+        "end_page": 840,
+        "page_count": 30
+      },
+      {
+        "number": 29,
+        "title": "Pages 841-870",
+        "start_page": 841,
+        "end_page": 870,
+        "page_count": 30
+      },
+      {
+        "number": 30,
+        "title": "Pages 871-896",
+        "start_page": 871,
+        "end_page": 896,
+        "page_count": 26
+      }
+    ],
+    "pages_file": "ComputerNetworks_pages.json"
+  },
+  {
+    "id": "foundation_of_robotics",
+    "title": "Foundation Of Robotics",
+    "author": "Academic Author",
+    "description": "A 549-page Computer Science textbook with 2 chapters.",
+    "total_pages": 549,
+    "processed_pages": 549,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Contextual Design",
+        "start_page": 16,
+        "end_page": 16,
+        "page_count": 1
+      },
+      {
+        "number": 2,
+        "title": "Interaction Design",
+        "start_page": 17,
+        "end_page": 549,
+        "page_count": 533
+      }
+    ],
+    "pages_file": "Foundation of Robotics_pages.json"
+  },
+  {
+    "id": "foundations_of_information_systems___web_onlbgyl",
+    "title": "Foundations Of Information Systems   Web Onlbgyl",
+    "author": "Academic Author",
+    "description": "A 502-page Computer Science textbook with 17 chapters.",
+    "total_pages": 502,
+    "processed_pages": 502,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-360",
+        "start_page": 331,
+        "end_page": 360,
+        "page_count": 30
+      },
+      {
+        "number": 13,
+        "title": "Pages 361-390",
+        "start_page": 361,
+        "end_page": 390,
+        "page_count": 30
+      },
+      {
+        "number": 14,
+        "title": "Pages 391-420",
+        "start_page": 391,
+        "end_page": 420,
+        "page_count": 30
+      },
+      {
+        "number": 15,
+        "title": "Pages 421-450",
+        "start_page": 421,
+        "end_page": 450,
+        "page_count": 30
+      },
+      {
+        "number": 16,
+        "title": "Pages 451-480",
+        "start_page": 451,
+        "end_page": 480,
+        "page_count": 30
+      },
+      {
+        "number": 17,
+        "title": "Pages 481-502",
+        "start_page": 481,
+        "end_page": 502,
+        "page_count": 22
+      }
+    ],
+    "pages_file": "Foundations_of_Information_Systems_-_WEB_oNlbGYl_pages.json"
+  },
+  {
+    "id": "graphicsbook",
+    "title": "Graphicsbook",
+    "author": "Academic Author",
+    "description": "A 541-page Computer Science textbook with 3 chapters.",
+    "total_pages": 541,
+    "processed_pages": 541,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "coversthree.js, a higher-level object-oriented 3D graphics API for Web gra phics",
+        "start_page": 13,
+        "end_page": 101,
+        "page_count": 89
+      },
+      {
+        "number": 2,
+        "title": "In this section, we will concentrate on how to cons truct a scene in 3D\u2014what we",
+        "start_page": 102,
+        "end_page": 186,
+        "page_count": 85
+      },
+      {
+        "number": 3,
+        "title": "and Chapter 4 introduced 3D graphics using OpenGL 1.1. Most of the ideas",
+        "start_page": 187,
+        "end_page": 541,
+        "page_count": 355
+      }
+    ],
+    "pages_file": "graphicsbook_pages.json"
+  },
+  {
+    "id": "introduction_to_computer_science___web",
+    "title": "Introduction To Computer Science   Web",
+    "author": "Academic Author",
+    "description": "A 945-page Computer Science textbook with 32 chapters.",
+    "total_pages": 945,
+    "processed_pages": 945,
+    "subject_area": "Computer Science",
+    "difficulty": "Beginner",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-360",
+        "start_page": 331,
+        "end_page": 360,
+        "page_count": 30
+      },
+      {
+        "number": 13,
+        "title": "Pages 361-390",
+        "start_page": 361,
+        "end_page": 390,
+        "page_count": 30
+      },
+      {
+        "number": 14,
+        "title": "Pages 391-420",
+        "start_page": 391,
+        "end_page": 420,
+        "page_count": 30
+      },
+      {
+        "number": 15,
+        "title": "Pages 421-450",
+        "start_page": 421,
+        "end_page": 450,
+        "page_count": 30
+      },
+      {
+        "number": 16,
+        "title": "Pages 451-480",
+        "start_page": 451,
+        "end_page": 480,
+        "page_count": 30
+      },
+      {
+        "number": 17,
+        "title": "Pages 481-510",
+        "start_page": 481,
+        "end_page": 510,
+        "page_count": 30
+      },
+      {
+        "number": 18,
+        "title": "Pages 511-540",
+        "start_page": 511,
+        "end_page": 540,
+        "page_count": 30
+      },
+      {
+        "number": 19,
+        "title": "Pages 541-570",
+        "start_page": 541,
+        "end_page": 570,
+        "page_count": 30
+      },
+      {
+        "number": 20,
+        "title": "Pages 571-600",
+        "start_page": 571,
+        "end_page": 600,
+        "page_count": 30
+      },
+      {
+        "number": 21,
+        "title": "Pages 601-630",
+        "start_page": 601,
+        "end_page": 630,
+        "page_count": 30
+      },
+      {
+        "number": 22,
+        "title": "Pages 631-660",
+        "start_page": 631,
+        "end_page": 660,
+        "page_count": 30
+      },
+      {
+        "number": 23,
+        "title": "Pages 661-690",
+        "start_page": 661,
+        "end_page": 690,
+        "page_count": 30
+      },
+      {
+        "number": 24,
+        "title": "Pages 691-720",
+        "start_page": 691,
+        "end_page": 720,
+        "page_count": 30
+      },
+      {
+        "number": 25,
+        "title": "Pages 721-750",
+        "start_page": 721,
+        "end_page": 750,
+        "page_count": 30
+      },
+      {
+        "number": 26,
+        "title": "Pages 751-780",
+        "start_page": 751,
+        "end_page": 780,
+        "page_count": 30
+      },
+      {
+        "number": 27,
+        "title": "Pages 781-810",
+        "start_page": 781,
+        "end_page": 810,
+        "page_count": 30
+      },
+      {
+        "number": 28,
+        "title": "Pages 811-840",
+        "start_page": 811,
+        "end_page": 840,
+        "page_count": 30
+      },
+      {
+        "number": 29,
+        "title": "Pages 841-870",
+        "start_page": 841,
+        "end_page": 870,
+        "page_count": 30
+      },
+      {
+        "number": 30,
+        "title": "Pages 871-900",
+        "start_page": 871,
+        "end_page": 900,
+        "page_count": 30
+      },
+      {
+        "number": 31,
+        "title": "Pages 901-930",
+        "start_page": 901,
+        "end_page": 930,
+        "page_count": 30
+      },
+      {
+        "number": 32,
+        "title": "Pages 931-945",
+        "start_page": 931,
+        "end_page": 945,
+        "page_count": 15
+      }
+    ],
+    "pages_file": "Introduction_To_Computer_Science_-_WEB_pages.json"
+  },
+  {
+    "id": "introduction_to_python_programming___web",
+    "title": "Introduction To Python Programming   Web",
+    "author": "Academic Author",
+    "description": "A 415-page Computer Science textbook with 14 chapters.",
+    "total_pages": 415,
+    "processed_pages": 415,
+    "subject_area": "Computer Science",
+    "difficulty": "Beginner",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-360",
+        "start_page": 331,
+        "end_page": 360,
+        "page_count": 30
+      },
+      {
+        "number": 13,
+        "title": "Pages 361-390",
+        "start_page": 361,
+        "end_page": 390,
+        "page_count": 30
+      },
+      {
+        "number": 14,
+        "title": "Pages 391-415",
+        "start_page": 391,
+        "end_page": 415,
+        "page_count": 25
+      }
+    ],
+    "pages_file": "Introduction_to_Python_Programming_-_WEB_pages.json"
+  },
+  {
+    "id": "intro_to_matlab_mathcad_text",
+    "title": "Intro To Matlab Mathcad Text",
+    "author": "Academic Author",
+    "description": "A 136-page Computer Science textbook with 64 chapters.",
+    "total_pages": 136,
+    "processed_pages": 136,
+    "subject_area": "Computer Science",
+    "difficulty": "Beginner",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Matlab: Introduction",
+        "start_page": 12,
+        "end_page": 13,
+        "page_count": 2
+      },
+      {
+        "number": 2,
+        "title": "Matlab: Introduction",
+        "start_page": 14,
+        "end_page": 15,
+        "page_count": 2
+      },
+      {
+        "number": 3,
+        "title": "Matlab: Introduction",
+        "start_page": 16,
+        "end_page": 17,
+        "page_count": 2
+      },
+      {
+        "number": 4,
+        "title": "Matlab: Introduction",
+        "start_page": 18,
+        "end_page": 19,
+        "page_count": 2
+      },
+      {
+        "number": 5,
+        "title": "Matlab: Matrices",
+        "start_page": 20,
+        "end_page": 21,
+        "page_count": 2
+      },
+      {
+        "number": 6,
+        "title": "Matlab: Matrices",
+        "start_page": 22,
+        "end_page": 23,
+        "page_count": 2
+      },
+      {
+        "number": 7,
+        "title": "Matlab: Matrices",
+        "start_page": 24,
+        "end_page": 25,
+        "page_count": 2
+      },
+      {
+        "number": 8,
+        "title": "Matlab: Matrices",
+        "start_page": 26,
+        "end_page": 27,
+        "page_count": 2
+      },
+      {
+        "number": 9,
+        "title": "Matlab: Matrices",
+        "start_page": 28,
+        "end_page": 29,
+        "page_count": 2
+      },
+      {
+        "number": 10,
+        "title": "Matlab: Matrices",
+        "start_page": 30,
+        "end_page": 30,
+        "page_count": 1
+      },
+      {
+        "number": 11,
+        "title": "Exercises",
+        "start_page": 31,
+        "end_page": 31,
+        "page_count": 1
+      },
+      {
+        "number": 12,
+        "title": "Matlab: Matrices",
+        "start_page": 32,
+        "end_page": 33,
+        "page_count": 2
+      },
+      {
+        "number": 13,
+        "title": "Matlab: Functions",
+        "start_page": 34,
+        "end_page": 35,
+        "page_count": 2
+      },
+      {
+        "number": 14,
+        "title": "Matlab: Functions",
+        "start_page": 36,
+        "end_page": 37,
+        "page_count": 2
+      },
+      {
+        "number": 15,
+        "title": "Matlab: Functions",
+        "start_page": 38,
+        "end_page": 38,
+        "page_count": 1
+      },
+      {
+        "number": 16,
+        "title": "Exercises",
+        "start_page": 39,
+        "end_page": 41,
+        "page_count": 3
+      },
+      {
+        "number": 17,
+        "title": "Matlab: Graphics",
+        "start_page": 42,
+        "end_page": 43,
+        "page_count": 2
+      },
+      {
+        "number": 18,
+        "title": "Matlab: Graphics",
+        "start_page": 44,
+        "end_page": 44,
+        "page_count": 1
+      },
+      {
+        "number": 19,
+        "title": "Exercises",
+        "start_page": 45,
+        "end_page": 45,
+        "page_count": 1
+      },
+      {
+        "number": 20,
+        "title": "Matlab: Graphics",
+        "start_page": 46,
+        "end_page": 47,
+        "page_count": 2
+      },
+      {
+        "number": 21,
+        "title": "Matlab: User De\fned Functions",
+        "start_page": 48,
+        "end_page": 49,
+        "page_count": 2
+      },
+      {
+        "number": 22,
+        "title": "Matlab: User De\fned Functions",
+        "start_page": 50,
+        "end_page": 50,
+        "page_count": 1
+      },
+      {
+        "number": 23,
+        "title": "Exercises",
+        "start_page": 51,
+        "end_page": 51,
+        "page_count": 1
+      },
+      {
+        "number": 24,
+        "title": "Matlab: User De\fned Functions",
+        "start_page": 52,
+        "end_page": 53,
+        "page_count": 2
+      },
+      {
+        "number": 25,
+        "title": "Matlab: Input/Output",
+        "start_page": 54,
+        "end_page": 55,
+        "page_count": 2
+      },
+      {
+        "number": 26,
+        "title": "Matlab: Input/Output",
+        "start_page": 56,
+        "end_page": 57,
+        "page_count": 2
+      },
+      {
+        "number": 27,
+        "title": "Matlab: Input/Output",
+        "start_page": 58,
+        "end_page": 59,
+        "page_count": 2
+      },
+      {
+        "number": 28,
+        "title": "Matlab: Input/Output",
+        "start_page": 60,
+        "end_page": 61,
+        "page_count": 2
+      },
+      {
+        "number": 29,
+        "title": "Matlab: Programming Structures",
+        "start_page": 62,
+        "end_page": 63,
+        "page_count": 2
+      },
+      {
+        "number": 30,
+        "title": "Matlab: Programming Structures",
+        "start_page": 64,
+        "end_page": 65,
+        "page_count": 2
+      },
+      {
+        "number": 31,
+        "title": "Matlab: Programming Structures",
+        "start_page": 66,
+        "end_page": 66,
+        "page_count": 1
+      },
+      {
+        "number": 32,
+        "title": "Exercises",
+        "start_page": 67,
+        "end_page": 69,
+        "page_count": 3
+      },
+      {
+        "number": 33,
+        "title": "Matlab: Applications",
+        "start_page": 70,
+        "end_page": 71,
+        "page_count": 2
+      },
+      {
+        "number": 34,
+        "title": "Matlab: Applications",
+        "start_page": 72,
+        "end_page": 73,
+        "page_count": 2
+      },
+      {
+        "number": 35,
+        "title": "Matlab: Curve Fitting",
+        "start_page": 74,
+        "end_page": 75,
+        "page_count": 2
+      },
+      {
+        "number": 36,
+        "title": "Matlab: Curve Fitting",
+        "start_page": 76,
+        "end_page": 77,
+        "page_count": 2
+      },
+      {
+        "number": 37,
+        "title": "Matlab: Curve Fitting",
+        "start_page": 78,
+        "end_page": 83,
+        "page_count": 6
+      },
+      {
+        "number": 38,
+        "title": "Mathcad: Entering Equations",
+        "start_page": 84,
+        "end_page": 85,
+        "page_count": 2
+      },
+      {
+        "number": 39,
+        "title": "Mathcad: Entering Equations",
+        "start_page": 86,
+        "end_page": 87,
+        "page_count": 2
+      },
+      {
+        "number": 40,
+        "title": "Mathcad: Entering Equations",
+        "start_page": 88,
+        "end_page": 89,
+        "page_count": 2
+      },
+      {
+        "number": 41,
+        "title": "Mathcad: Entering Equations",
+        "start_page": 90,
+        "end_page": 90,
+        "page_count": 1
+      },
+      {
+        "number": 42,
+        "title": "Exercises",
+        "start_page": 91,
+        "end_page": 93,
+        "page_count": 3
+      },
+      {
+        "number": 43,
+        "title": "Mathcad: Given/Find and Solve",
+        "start_page": 94,
+        "end_page": 95,
+        "page_count": 2
+      },
+      {
+        "number": 44,
+        "title": "Mathcad: Given/Find and Solve",
+        "start_page": 96,
+        "end_page": 97,
+        "page_count": 2
+      },
+      {
+        "number": 45,
+        "title": "Mathcad: Functions",
+        "start_page": 98,
+        "end_page": 99,
+        "page_count": 2
+      },
+      {
+        "number": 46,
+        "title": "Mathcad: Functions",
+        "start_page": 100,
+        "end_page": 101,
+        "page_count": 2
+      },
+      {
+        "number": 47,
+        "title": "Mathcad: Matrices",
+        "start_page": 102,
+        "end_page": 103,
+        "page_count": 2
+      },
+      {
+        "number": 48,
+        "title": "Mathcad: Matrices",
+        "start_page": 104,
+        "end_page": 105,
+        "page_count": 2
+      },
+      {
+        "number": 49,
+        "title": "Mathcad: Matrices",
+        "start_page": 106,
+        "end_page": 107,
+        "page_count": 2
+      },
+      {
+        "number": 50,
+        "title": "Mathcad: Matrices",
+        "start_page": 108,
+        "end_page": 109,
+        "page_count": 2
+      },
+      {
+        "number": 51,
+        "title": "Mathcad: Matrices",
+        "start_page": 110,
+        "end_page": 110,
+        "page_count": 1
+      },
+      {
+        "number": 52,
+        "title": "Exercises",
+        "start_page": 111,
+        "end_page": 111,
+        "page_count": 1
+      },
+      {
+        "number": 53,
+        "title": "Mathcad: Matrices",
+        "start_page": 112,
+        "end_page": 113,
+        "page_count": 2
+      },
+      {
+        "number": 54,
+        "title": "Mathcad: Graphing",
+        "start_page": 114,
+        "end_page": 115,
+        "page_count": 2
+      },
+      {
+        "number": 55,
+        "title": "Mathcad: Graphing",
+        "start_page": 116,
+        "end_page": 117,
+        "page_count": 2
+      },
+      {
+        "number": 56,
+        "title": "Mathcad: Graphing",
+        "start_page": 118,
+        "end_page": 119,
+        "page_count": 2
+      },
+      {
+        "number": 57,
+        "title": "Mathcad: Graphing",
+        "start_page": 120,
+        "end_page": 121,
+        "page_count": 2
+      },
+      {
+        "number": 58,
+        "title": "Mathcad: Curve Fitting",
+        "start_page": 122,
+        "end_page": 123,
+        "page_count": 2
+      },
+      {
+        "number": 59,
+        "title": "Mathcad: Curve Fitting",
+        "start_page": 124,
+        "end_page": 125,
+        "page_count": 2
+      },
+      {
+        "number": 60,
+        "title": "Mathcad: Curve Fitting",
+        "start_page": 126,
+        "end_page": 129,
+        "page_count": 4
+      },
+      {
+        "number": 61,
+        "title": "Mathcad: Calculus and Symbolics",
+        "start_page": 130,
+        "end_page": 130,
+        "page_count": 1
+      },
+      {
+        "number": 62,
+        "title": "Exercises",
+        "start_page": 131,
+        "end_page": 131,
+        "page_count": 1
+      },
+      {
+        "number": 63,
+        "title": "Mathcad: Calculus and Symbolics",
+        "start_page": 132,
+        "end_page": 133,
+        "page_count": 2
+      },
+      {
+        "number": 64,
+        "title": "Mathcad: Calculus and Symbolics",
+        "start_page": 134,
+        "end_page": 136,
+        "page_count": 3
+      }
+    ],
+    "pages_file": "INTRO_TO_MATLAB_MATHCAD_Text_pages.json"
+  },
+  {
+    "id": "itpacs_cafiero",
+    "title": "Itpacs Cafiero",
+    "author": "Academic Author",
+    "description": "A 402-page Computer Science textbook with 14 chapters.",
+    "total_pages": 402,
+    "processed_pages": 402,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-360",
+        "start_page": 331,
+        "end_page": 360,
+        "page_count": 30
+      },
+      {
+        "number": 13,
+        "title": "Pages 361-390",
+        "start_page": 361,
+        "end_page": 390,
+        "page_count": 30
+      },
+      {
+        "number": 14,
+        "title": "Pages 391-402",
+        "start_page": 391,
+        "end_page": 402,
+        "page_count": 12
+      }
+    ],
+    "pages_file": "itpacs_cafiero_pages.json"
+  },
+  {
+    "id": "java_with_bluej_sept_2019",
+    "title": "Java With Bluej Sept 2019",
+    "author": "Academic Author",
+    "description": "A 209-page Computer Science textbook with 7 chapters.",
+    "total_pages": 209,
+    "processed_pages": 209,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-209",
+        "start_page": 181,
+        "end_page": 209,
+        "page_count": 29
+      }
+    ],
+    "pages_file": "Java With BlueJ Sept 2019_pages.json"
+  },
+  {
+    "id": "java,_java,_java_oop_solving",
+    "title": "Java, Java, Java Oop Solving",
+    "author": "Academic Author",
+    "description": "A 856-page Computer Science textbook with 3 chapters.",
+    "total_pages": 856,
+    "processed_pages": 856,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Computers, Objects, and Java (revised)",
+        "start_page": 6,
+        "end_page": 7,
+        "page_count": 2
+      },
+      {
+        "number": 2,
+        "title": "It then covered program design and organization in Chap-",
+        "start_page": 8,
+        "end_page": 241,
+        "page_count": 234
+      },
+      {
+        "number": 3,
+        "title": "(Fig. 4.24), can continue to use the class without changing a",
+        "start_page": 242,
+        "end_page": 856,
+        "page_count": 615
+      }
+    ],
+    "pages_file": "Java, Java, Java OOP solving_pages.json"
+  },
+  {
+    "id": "java_in_a_nutshell",
+    "title": "Java In A Nutshell",
+    "author": "Academic Author",
+    "description": "A 476-page Computer Science textbook with 16 chapters.",
+    "total_pages": 476,
+    "processed_pages": 476,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-360",
+        "start_page": 331,
+        "end_page": 360,
+        "page_count": 30
+      },
+      {
+        "number": 13,
+        "title": "Pages 361-390",
+        "start_page": 361,
+        "end_page": 390,
+        "page_count": 30
+      },
+      {
+        "number": 14,
+        "title": "Pages 391-420",
+        "start_page": 391,
+        "end_page": 420,
+        "page_count": 30
+      },
+      {
+        "number": 15,
+        "title": "Pages 421-450",
+        "start_page": 421,
+        "end_page": 450,
+        "page_count": 30
+      },
+      {
+        "number": 16,
+        "title": "Pages 451-476",
+        "start_page": 451,
+        "end_page": 476,
+        "page_count": 26
+      }
+    ],
+    "pages_file": "java-in-a-nutshell_pages.json"
+  },
+  {
+    "id": "jjj_os_20170625",
+    "title": "Jjj Os 20170625",
+    "author": "Academic Author",
+    "description": "A 856-page Computer Science textbook with 3 chapters.",
+    "total_pages": 856,
+    "processed_pages": 856,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Computers, Objects, and Java (revised)",
+        "start_page": 6,
+        "end_page": 7,
+        "page_count": 2
+      },
+      {
+        "number": 2,
+        "title": "It then covered program design and organization in Chap-",
+        "start_page": 8,
+        "end_page": 241,
+        "page_count": 234
+      },
+      {
+        "number": 3,
+        "title": "(Fig. 4.24), can continue to use the class without changing a",
+        "start_page": 242,
+        "end_page": 856,
+        "page_count": 615
+      }
+    ],
+    "pages_file": "jjj-os-20170625_pages.json"
+  },
+  {
+    "id": "learning_computing_with_robots_",
+    "title": "Learning Computing With Robots ",
+    "author": "Academic Author",
+    "description": "A 374-page Computer Science textbook with 13 chapters.",
+    "total_pages": 374,
+    "processed_pages": 374,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-360",
+        "start_page": 331,
+        "end_page": 360,
+        "page_count": 30
+      },
+      {
+        "number": 13,
+        "title": "Pages 361-374",
+        "start_page": 361,
+        "end_page": 374,
+        "page_count": 14
+      }
+    ],
+    "pages_file": "Learning Computing with Robots _pages.json"
+  },
+  {
+    "id": "learn_python_with_jupyter_serena_bonaretti",
+    "title": "Learn Python With Jupyter Serena Bonaretti",
+    "author": "Academic Author",
+    "description": "A 365-page Computer Science textbook with 132 chapters.",
+    "total_pages": 365,
+    "processed_pages": 365,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Text, questions, and art",
+        "start_page": 35,
+        "end_page": 36,
+        "page_count": 2
+      },
+      {
+        "number": 2,
+        "title": "Text, questions, and art",
+        "start_page": 37,
+        "end_page": 38,
+        "page_count": 2
+      },
+      {
+        "number": 3,
+        "title": "Text, questions, and art",
+        "start_page": 39,
+        "end_page": 40,
+        "page_count": 2
+      },
+      {
+        "number": 4,
+        "title": "Registering to an event",
+        "start_page": 41,
+        "end_page": 42,
+        "page_count": 2
+      },
+      {
+        "number": 5,
+        "title": "Registering to an event",
+        "start_page": 43,
+        "end_page": 44,
+        "page_count": 2
+      },
+      {
+        "number": 6,
+        "title": "Registering to an event",
+        "start_page": 45,
+        "end_page": 50,
+        "page_count": 6
+      },
+      {
+        "number": 7,
+        "title": "In a bookstore",
+        "start_page": 51,
+        "end_page": 52,
+        "page_count": 2
+      },
+      {
+        "number": 8,
+        "title": "In a bookstore",
+        "start_page": 53,
+        "end_page": 54,
+        "page_count": 2
+      },
+      {
+        "number": 9,
+        "title": "Grocery shopping",
+        "start_page": 55,
+        "end_page": 56,
+        "page_count": 2
+      },
+      {
+        "number": 10,
+        "title": "Grocery shopping",
+        "start_page": 57,
+        "end_page": 58,
+        "page_count": 2
+      },
+      {
+        "number": 11,
+        "title": "Grocery shopping",
+        "start_page": 59,
+        "end_page": 60,
+        "page_count": 2
+      },
+      {
+        "number": 12,
+        "title": "Customizing the burger menu",
+        "start_page": 61,
+        "end_page": 62,
+        "page_count": 2
+      },
+      {
+        "number": 13,
+        "title": "Customizing the burger menu",
+        "start_page": 63,
+        "end_page": 64,
+        "page_count": 2
+      },
+      {
+        "number": 14,
+        "title": "Traveling around the world",
+        "start_page": 65,
+        "end_page": 66,
+        "page_count": 2
+      },
+      {
+        "number": 15,
+        "title": "Traveling around the world",
+        "start_page": 67,
+        "end_page": 68,
+        "page_count": 2
+      },
+      {
+        "number": 16,
+        "title": "Traveling around the world",
+        "start_page": 69,
+        "end_page": 70,
+        "page_count": 2
+      },
+      {
+        "number": 17,
+        "title": "Traveling around the world",
+        "start_page": 71,
+        "end_page": 74,
+        "page_count": 4
+      },
+      {
+        "number": 18,
+        "title": "Senses, planets, and a house",
+        "start_page": 75,
+        "end_page": 76,
+        "page_count": 2
+      },
+      {
+        "number": 19,
+        "title": "Senses, planets, and a house",
+        "start_page": 77,
+        "end_page": 78,
+        "page_count": 2
+      },
+      {
+        "number": 20,
+        "title": "Senses, planets, and a house",
+        "start_page": 79,
+        "end_page": 84,
+        "page_count": 6
+      },
+      {
+        "number": 21,
+        "title": "My friends\u2019 favorite dishes",
+        "start_page": 85,
+        "end_page": 86,
+        "page_count": 2
+      },
+      {
+        "number": 22,
+        "title": "My friends\u2019 favorite dishes",
+        "start_page": 87,
+        "end_page": 88,
+        "page_count": 2
+      },
+      {
+        "number": 23,
+        "title": "My friends\u2019 favorite dishes",
+        "start_page": 89,
+        "end_page": 92,
+        "page_count": 4
+      },
+      {
+        "number": 24,
+        "title": "At the zoo",
+        "start_page": 93,
+        "end_page": 94,
+        "page_count": 2
+      },
+      {
+        "number": 25,
+        "title": "At the zoo",
+        "start_page": 95,
+        "end_page": 96,
+        "page_count": 2
+      },
+      {
+        "number": 26,
+        "title": "At the zoo",
+        "start_page": 97,
+        "end_page": 98,
+        "page_count": 2
+      },
+      {
+        "number": 27,
+        "title": "Where are my gloves?",
+        "start_page": 99,
+        "end_page": 100,
+        "page_count": 2
+      },
+      {
+        "number": 28,
+        "title": "Where are my gloves?",
+        "start_page": 101,
+        "end_page": 102,
+        "page_count": 2
+      },
+      {
+        "number": 29,
+        "title": "Where are my gloves?",
+        "start_page": 103,
+        "end_page": 104,
+        "page_count": 2
+      },
+      {
+        "number": 30,
+        "title": "Where are my gloves?",
+        "start_page": 105,
+        "end_page": 106,
+        "page_count": 2
+      },
+      {
+        "number": 31,
+        "title": "Cleaning the mailing list",
+        "start_page": 107,
+        "end_page": 108,
+        "page_count": 2
+      },
+      {
+        "number": 32,
+        "title": "Cleaning the mailing list",
+        "start_page": 109,
+        "end_page": 110,
+        "page_count": 2
+      },
+      {
+        "number": 33,
+        "title": "Cleaning the mailing list",
+        "start_page": 111,
+        "end_page": 112,
+        "page_count": 2
+      },
+      {
+        "number": 34,
+        "title": "What a mess at the bookstore!",
+        "start_page": 113,
+        "end_page": 114,
+        "page_count": 2
+      },
+      {
+        "number": 35,
+        "title": "What a mess at the bookstore!",
+        "start_page": 115,
+        "end_page": 116,
+        "page_count": 2
+      },
+      {
+        "number": 36,
+        "title": "What a mess at the bookstore!",
+        "start_page": 117,
+        "end_page": 122,
+        "page_count": 6
+      },
+      {
+        "number": 37,
+        "title": "Implementing a calculator",
+        "start_page": 123,
+        "end_page": 124,
+        "page_count": 2
+      },
+      {
+        "number": 38,
+        "title": "Implementing a calculator",
+        "start_page": 125,
+        "end_page": 126,
+        "page_count": 2
+      },
+      {
+        "number": 39,
+        "title": "Implementing a calculator",
+        "start_page": 127,
+        "end_page": 128,
+        "page_count": 2
+      },
+      {
+        "number": 40,
+        "title": "Implementing a calculator",
+        "start_page": 129,
+        "end_page": 130,
+        "page_count": 2
+      },
+      {
+        "number": 41,
+        "title": "Playing with numbers",
+        "start_page": 131,
+        "end_page": 132,
+        "page_count": 2
+      },
+      {
+        "number": 42,
+        "title": "Playing with numbers",
+        "start_page": 133,
+        "end_page": 136,
+        "page_count": 4
+      },
+      {
+        "number": 43,
+        "title": "Fortune cookies",
+        "start_page": 137,
+        "end_page": 140,
+        "page_count": 4
+      },
+      {
+        "number": 44,
+        "title": "Rock paper scissors",
+        "start_page": 141,
+        "end_page": 142,
+        "page_count": 2
+      },
+      {
+        "number": 45,
+        "title": "Rock paper scissors",
+        "start_page": 143,
+        "end_page": 144,
+        "page_count": 2
+      },
+      {
+        "number": 46,
+        "title": "Rock paper scissors",
+        "start_page": 145,
+        "end_page": 150,
+        "page_count": 6
+      },
+      {
+        "number": 47,
+        "title": "Do you want more candies?",
+        "start_page": 151,
+        "end_page": 152,
+        "page_count": 2
+      },
+      {
+        "number": 48,
+        "title": "Do you want more candies?",
+        "start_page": 153,
+        "end_page": 156,
+        "page_count": 4
+      },
+      {
+        "number": 49,
+        "title": "Animals, unique numbers, and sum",
+        "start_page": 157,
+        "end_page": 158,
+        "page_count": 2
+      },
+      {
+        "number": 50,
+        "title": "Animals, unique numbers, and sum",
+        "start_page": 159,
+        "end_page": 160,
+        "page_count": 2
+      },
+      {
+        "number": 51,
+        "title": "Animals, unique numbers, and sum",
+        "start_page": 161,
+        "end_page": 162,
+        "page_count": 2
+      },
+      {
+        "number": 52,
+        "title": "Animals, unique numbers, and sum",
+        "start_page": 163,
+        "end_page": 164,
+        "page_count": 2
+      },
+      {
+        "number": 53,
+        "title": "Animals, unique numbers, and sum",
+        "start_page": 165,
+        "end_page": 166,
+        "page_count": 2
+      },
+      {
+        "number": 54,
+        "title": "Animals, unique numbers, and sum",
+        "start_page": 167,
+        "end_page": 170,
+        "page_count": 4
+      },
+      {
+        "number": 55,
+        "title": "And, or, not, not in",
+        "start_page": 171,
+        "end_page": 172,
+        "page_count": 2
+      },
+      {
+        "number": 56,
+        "title": "And, or, not, not in",
+        "start_page": 173,
+        "end_page": 174,
+        "page_count": 2
+      },
+      {
+        "number": 57,
+        "title": "And, or, not, not in",
+        "start_page": 175,
+        "end_page": 176,
+        "page_count": 2
+      },
+      {
+        "number": 58,
+        "title": "Behind the scenes of comparisons and conditions",
+        "start_page": 177,
+        "end_page": 178,
+        "page_count": 2
+      },
+      {
+        "number": 59,
+        "title": "Behind the scenes of comparisons and conditions",
+        "start_page": 179,
+        "end_page": 180,
+        "page_count": 2
+      },
+      {
+        "number": 60,
+        "title": "Behind the scenes of comparisons and conditions",
+        "start_page": 181,
+        "end_page": 186,
+        "page_count": 6
+      },
+      {
+        "number": 61,
+        "title": "Overview of lists",
+        "start_page": 187,
+        "end_page": 188,
+        "page_count": 2
+      },
+      {
+        "number": 62,
+        "title": "Overview of lists",
+        "start_page": 189,
+        "end_page": 190,
+        "page_count": 2
+      },
+      {
+        "number": 63,
+        "title": "Overview of lists",
+        "start_page": 191,
+        "end_page": 192,
+        "page_count": 2
+      },
+      {
+        "number": 64,
+        "title": "Overview of lists",
+        "start_page": 193,
+        "end_page": 194,
+        "page_count": 2
+      },
+      {
+        "number": 65,
+        "title": "Overview of lists",
+        "start_page": 195,
+        "end_page": 196,
+        "page_count": 2
+      },
+      {
+        "number": 66,
+        "title": "Overview of lists",
+        "start_page": 197,
+        "end_page": 198,
+        "page_count": 2
+      },
+      {
+        "number": 67,
+        "title": "Overview of the for loop",
+        "start_page": 199,
+        "end_page": 200,
+        "page_count": 2
+      },
+      {
+        "number": 68,
+        "title": "Overview of the for loop",
+        "start_page": 201,
+        "end_page": 202,
+        "page_count": 2
+      },
+      {
+        "number": 69,
+        "title": "Overview of the for loop",
+        "start_page": 203,
+        "end_page": 204,
+        "page_count": 2
+      },
+      {
+        "number": 70,
+        "title": "Overview of the for loop",
+        "start_page": 205,
+        "end_page": 206,
+        "page_count": 2
+      },
+      {
+        "number": 71,
+        "title": "Overview of the for loop",
+        "start_page": 207,
+        "end_page": 210,
+        "page_count": 4
+      },
+      {
+        "number": 72,
+        "title": "Lists of lists",
+        "start_page": 211,
+        "end_page": 212,
+        "page_count": 2
+      },
+      {
+        "number": 73,
+        "title": "Lists of lists",
+        "start_page": 213,
+        "end_page": 214,
+        "page_count": 2
+      },
+      {
+        "number": 74,
+        "title": "Lists of lists",
+        "start_page": 215,
+        "end_page": 220,
+        "page_count": 6
+      },
+      {
+        "number": 75,
+        "title": "Inventory at the English bookstore",
+        "start_page": 221,
+        "end_page": 222,
+        "page_count": 2
+      },
+      {
+        "number": 76,
+        "title": "Inventory at the English bookstore",
+        "start_page": 223,
+        "end_page": 224,
+        "page_count": 2
+      },
+      {
+        "number": 77,
+        "title": "Inventory at the English bookstore",
+        "start_page": 225,
+        "end_page": 226,
+        "page_count": 2
+      },
+      {
+        "number": 78,
+        "title": "Inventory at the English bookstore",
+        "start_page": 227,
+        "end_page": 228,
+        "page_count": 2
+      },
+      {
+        "number": 79,
+        "title": "Trip to Switzerland",
+        "start_page": 229,
+        "end_page": 230,
+        "page_count": 2
+      },
+      {
+        "number": 80,
+        "title": "Trip to Switzerland",
+        "start_page": 231,
+        "end_page": 232,
+        "page_count": 2
+      },
+      {
+        "number": 81,
+        "title": "Trip to Switzerland",
+        "start_page": 233,
+        "end_page": 236,
+        "page_count": 4
+      },
+      {
+        "number": 82,
+        "title": "Counting, compressing, and sorting",
+        "start_page": 237,
+        "end_page": 238,
+        "page_count": 2
+      },
+      {
+        "number": 83,
+        "title": "Counting, compressing, and sorting",
+        "start_page": 239,
+        "end_page": 240,
+        "page_count": 2
+      },
+      {
+        "number": 84,
+        "title": "Counting, compressing, and sorting",
+        "start_page": 241,
+        "end_page": 242,
+        "page_count": 2
+      },
+      {
+        "number": 85,
+        "title": "Overview of strings",
+        "start_page": 243,
+        "end_page": 244,
+        "page_count": 2
+      },
+      {
+        "number": 86,
+        "title": "Overview of strings",
+        "start_page": 245,
+        "end_page": 246,
+        "page_count": 2
+      },
+      {
+        "number": 87,
+        "title": "Overview of strings",
+        "start_page": 247,
+        "end_page": 248,
+        "page_count": 2
+      },
+      {
+        "number": 88,
+        "title": "Overview of strings",
+        "start_page": 249,
+        "end_page": 250,
+        "page_count": 2
+      },
+      {
+        "number": 89,
+        "title": "Overview of strings",
+        "start_page": 251,
+        "end_page": 252,
+        "page_count": 2
+      },
+      {
+        "number": 90,
+        "title": "Overview of strings",
+        "start_page": 253,
+        "end_page": 254,
+        "page_count": 2
+      },
+      {
+        "number": 91,
+        "title": "Overview of strings",
+        "start_page": 255,
+        "end_page": 260,
+        "page_count": 6
+      },
+      {
+        "number": 92,
+        "title": "Printing thank you cards",
+        "start_page": 261,
+        "end_page": 262,
+        "page_count": 2
+      },
+      {
+        "number": 93,
+        "title": "Printing thank you cards",
+        "start_page": 263,
+        "end_page": 264,
+        "page_count": 2
+      },
+      {
+        "number": 94,
+        "title": "Printing thank you cards",
+        "start_page": 265,
+        "end_page": 266,
+        "page_count": 2
+      },
+      {
+        "number": 95,
+        "title": "Printing thank you cards",
+        "start_page": 267,
+        "end_page": 268,
+        "page_count": 2
+      },
+      {
+        "number": 96,
+        "title": "Login database for an online store",
+        "start_page": 269,
+        "end_page": 270,
+        "page_count": 2
+      },
+      {
+        "number": 97,
+        "title": "Login database for an online store",
+        "start_page": 271,
+        "end_page": 272,
+        "page_count": 2
+      },
+      {
+        "number": 98,
+        "title": "Login database for an online store",
+        "start_page": 273,
+        "end_page": 274,
+        "page_count": 2
+      },
+      {
+        "number": 99,
+        "title": "Login database for an online store",
+        "start_page": 275,
+        "end_page": 276,
+        "page_count": 2
+      },
+      {
+        "number": 100,
+        "title": "Login database for an online store",
+        "start_page": 277,
+        "end_page": 278,
+        "page_count": 2
+      },
+      {
+        "number": 101,
+        "title": "Free ticket at the museum",
+        "start_page": 279,
+        "end_page": 280,
+        "page_count": 2
+      },
+      {
+        "number": 102,
+        "title": "Free ticket at the museum",
+        "start_page": 281,
+        "end_page": 282,
+        "page_count": 2
+      },
+      {
+        "number": 103,
+        "title": "Free ticket at the museum",
+        "start_page": 283,
+        "end_page": 284,
+        "page_count": 2
+      },
+      {
+        "number": 104,
+        "title": "Free ticket at the museum",
+        "start_page": 285,
+        "end_page": 288,
+        "page_count": 4
+      },
+      {
+        "number": 105,
+        "title": "Factorials",
+        "start_page": 289,
+        "end_page": 290,
+        "page_count": 2
+      },
+      {
+        "number": 106,
+        "title": "Factorials",
+        "start_page": 291,
+        "end_page": 294,
+        "page_count": 4
+      },
+      {
+        "number": 107,
+        "title": "How can I reuse functions?",
+        "start_page": 295,
+        "end_page": 296,
+        "page_count": 2
+      },
+      {
+        "number": 108,
+        "title": "How can I reuse functions?",
+        "start_page": 297,
+        "end_page": 298,
+        "page_count": 2
+      },
+      {
+        "number": 109,
+        "title": "How can I reuse functions?",
+        "start_page": 299,
+        "end_page": 300,
+        "page_count": 2
+      },
+      {
+        "number": 110,
+        "title": "How can I reuse functions?",
+        "start_page": 301,
+        "end_page": 302,
+        "page_count": 2
+      },
+      {
+        "number": 111,
+        "title": "How can I reuse functions?",
+        "start_page": 303,
+        "end_page": 308,
+        "page_count": 6
+      },
+      {
+        "number": 112,
+        "title": "Birthday presents",
+        "start_page": 309,
+        "end_page": 310,
+        "page_count": 2
+      },
+      {
+        "number": 113,
+        "title": "Birthday presents",
+        "start_page": 311,
+        "end_page": 312,
+        "page_count": 2
+      },
+      {
+        "number": 114,
+        "title": "Birthday presents",
+        "start_page": 313,
+        "end_page": 314,
+        "page_count": 2
+      },
+      {
+        "number": 115,
+        "title": "Birthday presents",
+        "start_page": 315,
+        "end_page": 318,
+        "page_count": 4
+      },
+      {
+        "number": 116,
+        "title": "What\u2019s more in Python?",
+        "start_page": 319,
+        "end_page": 320,
+        "page_count": 2
+      },
+      {
+        "number": 117,
+        "title": "What\u2019s more in Python?",
+        "start_page": 321,
+        "end_page": 322,
+        "page_count": 2
+      },
+      {
+        "number": 118,
+        "title": "What\u2019s more in Python?",
+        "start_page": 323,
+        "end_page": 324,
+        "page_count": 2
+      },
+      {
+        "number": 119,
+        "title": "What\u2019s more in Python?",
+        "start_page": 325,
+        "end_page": 330,
+        "page_count": 6
+      },
+      {
+        "number": 120,
+        "title": "Let\u2019s build an online store!",
+        "start_page": 331,
+        "end_page": 332,
+        "page_count": 2
+      },
+      {
+        "number": 121,
+        "title": "Let\u2019s build an online store!",
+        "start_page": 333,
+        "end_page": 334,
+        "page_count": 2
+      },
+      {
+        "number": 122,
+        "title": "Let\u2019s build an online store!",
+        "start_page": 335,
+        "end_page": 336,
+        "page_count": 2
+      },
+      {
+        "number": 123,
+        "title": "Let\u2019s build an online store!",
+        "start_page": 337,
+        "end_page": 338,
+        "page_count": 2
+      },
+      {
+        "number": 124,
+        "title": "Let\u2019s build an online store!",
+        "start_page": 339,
+        "end_page": 340,
+        "page_count": 2
+      },
+      {
+        "number": 125,
+        "title": "Securing the online store",
+        "start_page": 341,
+        "end_page": 342,
+        "page_count": 2
+      },
+      {
+        "number": 126,
+        "title": "Securing the online store",
+        "start_page": 343,
+        "end_page": 344,
+        "page_count": 2
+      },
+      {
+        "number": 127,
+        "title": "Securing the online store",
+        "start_page": 345,
+        "end_page": 346,
+        "page_count": 2
+      },
+      {
+        "number": 128,
+        "title": "Securing the online store",
+        "start_page": 347,
+        "end_page": 350,
+        "page_count": 4
+      },
+      {
+        "number": 129,
+        "title": "How can I read a book sample?",
+        "start_page": 351,
+        "end_page": 352,
+        "page_count": 2
+      },
+      {
+        "number": 130,
+        "title": "How can I read a book sample?",
+        "start_page": 353,
+        "end_page": 356,
+        "page_count": 4
+      },
+      {
+        "number": 131,
+        "title": "Customizing the coupon for electronics",
+        "start_page": 357,
+        "end_page": 358,
+        "page_count": 2
+      },
+      {
+        "number": 132,
+        "title": "Customizing the coupon for electronics",
+        "start_page": 359,
+        "end_page": 365,
+        "page_count": 7
+      }
+    ],
+    "pages_file": "Learn_Python_with_Jupyter-Serena_Bonaretti_pages.json"
+  },
+  {
+    "id": "linear_programming",
+    "title": "Linear Programming",
+    "author": "Academic Author",
+    "description": "A 466-page Computer Science textbook with 7 chapters.",
+    "total_pages": 466,
+    "processed_pages": 466,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Introduction 3",
+        "start_page": 5,
+        "end_page": 5,
+        "page_count": 1
+      },
+      {
+        "number": 2,
+        "title": "Duality Theory 55",
+        "start_page": 6,
+        "end_page": 6,
+        "page_count": 1
+      },
+      {
+        "number": 3,
+        "title": "Problems in General Form 151",
+        "start_page": 7,
+        "end_page": 7,
+        "page_count": 1
+      },
+      {
+        "number": 4,
+        "title": "Applications 241",
+        "start_page": 8,
+        "end_page": 8,
+        "page_count": 1
+      },
+      {
+        "number": 5,
+        "title": "The KKT System 307",
+        "start_page": 9,
+        "end_page": 9,
+        "page_count": 1
+      },
+      {
+        "number": 6,
+        "title": "Quadratic Programming 395",
+        "start_page": 10,
+        "end_page": 369,
+        "page_count": 360
+      },
+      {
+        "number": 7,
+        "title": "and de\ufb01ne the algorithm in such a way that it keeps the components of",
+        "start_page": 370,
+        "end_page": 466,
+        "page_count": 97
+      }
+    ],
+    "pages_file": "Linear Programming_pages.json"
+  },
+  {
+    "id": "mastering_fastapi_with_python",
+    "title": "Mastering Fastapi With Python",
+    "author": "Academic Author",
+    "description": "A 139-page Computer Science textbook with 5 chapters.",
+    "total_pages": 139,
+    "processed_pages": 139,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-139",
+        "start_page": 121,
+        "end_page": 139,
+        "page_count": 19
+      }
+    ],
+    "pages_file": "Mastering_FastAPI_with_Python_pages.json"
+  },
+  {
+    "id": "ods_java",
+    "title": "Ods Java",
+    "author": "Academic Author",
+    "description": "A 334-page Computer Science textbook with 12 chapters.",
+    "total_pages": 334,
+    "processed_pages": 334,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-334",
+        "start_page": 331,
+        "end_page": 334,
+        "page_count": 4
+      }
+    ],
+    "pages_file": "ods-java_pages.json"
+  },
+  {
+    "id": "open_data_structures",
+    "title": "Open Data Structures",
+    "author": "Academic Author",
+    "description": "A 336-page Computer Science textbook with 12 chapters.",
+    "total_pages": 336,
+    "processed_pages": 336,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-336",
+        "start_page": 331,
+        "end_page": 336,
+        "page_count": 6
+      }
+    ],
+    "pages_file": "Open_Data_Structures_pages.json"
+  },
+  {
+    "id": "optimization_for_machine_learning_compress",
+    "title": "Optimization For Machine Learning Compress",
+    "author": "Academic Author",
+    "description": "A 509-page Computer Science textbook with 17 chapters.",
+    "total_pages": 509,
+    "processed_pages": 509,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-360",
+        "start_page": 331,
+        "end_page": 360,
+        "page_count": 30
+      },
+      {
+        "number": 13,
+        "title": "Pages 361-390",
+        "start_page": 361,
+        "end_page": 390,
+        "page_count": 30
+      },
+      {
+        "number": 14,
+        "title": "Pages 391-420",
+        "start_page": 391,
+        "end_page": 420,
+        "page_count": 30
+      },
+      {
+        "number": 15,
+        "title": "Pages 421-450",
+        "start_page": 421,
+        "end_page": 450,
+        "page_count": 30
+      },
+      {
+        "number": 16,
+        "title": "Pages 451-480",
+        "start_page": 451,
+        "end_page": 480,
+        "page_count": 30
+      },
+      {
+        "number": 17,
+        "title": "Pages 481-509",
+        "start_page": 481,
+        "end_page": 509,
+        "page_count": 29
+      }
+    ],
+    "pages_file": "optimization-for-machine-learning_compress_pages.json"
+  },
+  {
+    "id": "principles_of_data_science_web",
+    "title": "Principles Of Data Science Web",
+    "author": "Academic Author",
+    "description": "A 573-page Computer Science textbook with 1 chapters.",
+    "total_pages": 573,
+    "processed_pages": 573,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "is a pedagogically rich chapter , with a balance of quantitative and qualitative content, co vering the",
+        "start_page": 13,
+        "end_page": 573,
+        "page_count": 561
+      }
+    ],
+    "pages_file": "Principles-of-Data-Science-WEB_pages.json"
+  },
+  {
+    "id": "producing_open_source_software",
+    "title": "Producing Open Source Software",
+    "author": "Academic Author",
+    "description": "A 232-page Computer Science textbook with 9 chapters.",
+    "total_pages": 232,
+    "processed_pages": 232,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Introduction",
+        "start_page": 16,
+        "end_page": 25,
+        "page_count": 10
+      },
+      {
+        "number": 2,
+        "title": "Getting Started",
+        "start_page": 26,
+        "end_page": 51,
+        "page_count": 26
+      },
+      {
+        "number": 3,
+        "title": "Technical Infrastructure",
+        "start_page": 52,
+        "end_page": 87,
+        "page_count": 36
+      },
+      {
+        "number": 4,
+        "title": "Social and Political",
+        "start_page": 88,
+        "end_page": 97,
+        "page_count": 10
+      },
+      {
+        "number": 5,
+        "title": "Organizations and",
+        "start_page": 98,
+        "end_page": 131,
+        "page_count": 34
+      },
+      {
+        "number": 6,
+        "title": "Communications",
+        "start_page": 132,
+        "end_page": 161,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Packaging, Releasing, and",
+        "start_page": 162,
+        "end_page": 181,
+        "page_count": 20
+      },
+      {
+        "number": 8,
+        "title": "Managing Participants",
+        "start_page": 182,
+        "end_page": 208,
+        "page_count": 27
+      },
+      {
+        "number": 9,
+        "title": "Legal Matters: Licenses,",
+        "start_page": 209,
+        "end_page": 232,
+        "page_count": 24
+      }
+    ],
+    "pages_file": "producing Open Source Software_pages.json"
+  },
+  {
+    "id": "producingoss_letter",
+    "title": "Producingoss Letter",
+    "author": "Academic Author",
+    "description": "A 232-page Computer Science textbook with 9 chapters.",
+    "total_pages": 232,
+    "processed_pages": 232,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Introduction",
+        "start_page": 16,
+        "end_page": 25,
+        "page_count": 10
+      },
+      {
+        "number": 2,
+        "title": "Getting Started",
+        "start_page": 26,
+        "end_page": 51,
+        "page_count": 26
+      },
+      {
+        "number": 3,
+        "title": "Technical Infrastructure",
+        "start_page": 52,
+        "end_page": 87,
+        "page_count": 36
+      },
+      {
+        "number": 4,
+        "title": "Social and Political",
+        "start_page": 88,
+        "end_page": 97,
+        "page_count": 10
+      },
+      {
+        "number": 5,
+        "title": "Organizations and",
+        "start_page": 98,
+        "end_page": 131,
+        "page_count": 34
+      },
+      {
+        "number": 6,
+        "title": "Communications",
+        "start_page": 132,
+        "end_page": 161,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Packaging, Releasing, and",
+        "start_page": 162,
+        "end_page": 181,
+        "page_count": 20
+      },
+      {
+        "number": 8,
+        "title": "Managing Participants",
+        "start_page": 182,
+        "end_page": 208,
+        "page_count": 27
+      },
+      {
+        "number": 9,
+        "title": "Legal Matters: Licenses,",
+        "start_page": 209,
+        "end_page": 232,
+        "page_count": 24
+      }
+    ],
+    "pages_file": "producingoss-letter_pages.json"
+  },
+  {
+    "id": "programming_persistent__memory",
+    "title": "Programming Persistent  Memory",
+    "author": "Academic Author",
+    "description": "A 457-page Computer Science textbook with 9 chapters.",
+    "total_pages": 457,
+    "processed_pages": 457,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Persistent Memory Architecture  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd 11",
+        "start_page": 4,
+        "end_page": 4,
+        "page_count": 1
+      },
+      {
+        "number": 2,
+        "title": "Operating System Support for Persistent Memory  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd 31",
+        "start_page": 5,
+        "end_page": 7,
+        "page_count": 3
+      },
+      {
+        "number": 3,
+        "title": "Volatile Use of Persistent Memory  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd 155",
+        "start_page": 8,
+        "end_page": 8,
+        "page_count": 1
+      },
+      {
+        "number": 4,
+        "title": "Debugging Persistent Memory Applications  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd 207",
+        "start_page": 9,
+        "end_page": 9,
+        "page_count": 1
+      },
+      {
+        "number": 5,
+        "title": "Profiling and Performance  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd 295",
+        "start_page": 10,
+        "end_page": 11,
+        "page_count": 2
+      },
+      {
+        "number": 6,
+        "title": "Advanced Topics  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd 373",
+        "start_page": 12,
+        "end_page": 57,
+        "page_count": 46
+      },
+      {
+        "number": 7,
+        "title": "describes ARS in more detail.",
+        "start_page": 58,
+        "end_page": 95,
+        "page_count": 38
+      },
+      {
+        "number": 8,
+        "title": "describes libpmem  in more depth.",
+        "start_page": 96,
+        "end_page": 379,
+        "page_count": 284
+      },
+      {
+        "number": 9,
+        "title": "defines the persistence domain in depth, including how the platform",
+        "start_page": 380,
+        "end_page": 457,
+        "page_count": 78
+      }
+    ],
+    "pages_file": "Programming Persistent  Memory_pages.json"
+  },
+  {
+    "id": "programming_fundamentals_a_modular_structured_approach",
+    "title": "Programming Fundamentals A Modular Structured Approach",
+    "author": "Academic Author",
+    "description": "A 444-page Computer Science textbook with 15 chapters.",
+    "total_pages": 444,
+    "processed_pages": 444,
+    "subject_area": "Computer Science",
+    "difficulty": "Beginner",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-360",
+        "start_page": 331,
+        "end_page": 360,
+        "page_count": 30
+      },
+      {
+        "number": 13,
+        "title": "Pages 361-390",
+        "start_page": 361,
+        "end_page": 390,
+        "page_count": 30
+      },
+      {
+        "number": 14,
+        "title": "Pages 391-420",
+        "start_page": 391,
+        "end_page": 420,
+        "page_count": 30
+      },
+      {
+        "number": 15,
+        "title": "Pages 421-444",
+        "start_page": 421,
+        "end_page": 444,
+        "page_count": 24
+      }
+    ],
+    "pages_file": "programming-fundamentals-a-modular-structured-approach_pages.json"
+  },
+  {
+    "id": "python_for_data_analysis",
+    "title": "Python For Data Analysis",
+    "author": "Academic Author",
+    "description": "A 582-page Computer Science textbook with 20 chapters.",
+    "total_pages": 582,
+    "processed_pages": 582,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-360",
+        "start_page": 331,
+        "end_page": 360,
+        "page_count": 30
+      },
+      {
+        "number": 13,
+        "title": "Pages 361-390",
+        "start_page": 361,
+        "end_page": 390,
+        "page_count": 30
+      },
+      {
+        "number": 14,
+        "title": "Pages 391-420",
+        "start_page": 391,
+        "end_page": 420,
+        "page_count": 30
+      },
+      {
+        "number": 15,
+        "title": "Pages 421-450",
+        "start_page": 421,
+        "end_page": 450,
+        "page_count": 30
+      },
+      {
+        "number": 16,
+        "title": "Pages 451-480",
+        "start_page": 451,
+        "end_page": 480,
+        "page_count": 30
+      },
+      {
+        "number": 17,
+        "title": "Pages 481-510",
+        "start_page": 481,
+        "end_page": 510,
+        "page_count": 30
+      },
+      {
+        "number": 18,
+        "title": "Pages 511-540",
+        "start_page": 511,
+        "end_page": 540,
+        "page_count": 30
+      },
+      {
+        "number": 19,
+        "title": "Pages 541-570",
+        "start_page": 541,
+        "end_page": 570,
+        "page_count": 30
+      },
+      {
+        "number": 20,
+        "title": "Pages 571-582",
+        "start_page": 571,
+        "end_page": 582,
+        "page_count": 12
+      }
+    ],
+    "pages_file": "Python-for-Data-Analysis_pages.json"
+  },
+  {
+    "id": "thinkcscpp",
+    "title": "Thinkcscpp",
+    "author": "Academic Author",
+    "description": "A 191-page Computer Science textbook with 7 chapters.",
+    "total_pages": 191,
+    "processed_pages": 191,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-191",
+        "start_page": 181,
+        "end_page": 191,
+        "page_count": 11
+      }
+    ],
+    "pages_file": "thinkCScpp_pages.json"
+  },
+  {
+    "id": "thinkdast",
+    "title": "Thinkdast",
+    "author": "Academic Author",
+    "description": "A 187-page Computer Science textbook with 7 chapters.",
+    "total_pages": 187,
+    "processed_pages": 187,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-187",
+        "start_page": 181,
+        "end_page": 187,
+        "page_count": 7
+      }
+    ],
+    "pages_file": "thinkdast_pages.json"
+  },
+  {
+    "id": "thinkjava2",
+    "title": "Thinkjava2",
+    "author": "Academic Author",
+    "description": "A 366-page Computer Science textbook with 13 chapters.",
+    "total_pages": 366,
+    "processed_pages": 366,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-270",
+        "start_page": 241,
+        "end_page": 270,
+        "page_count": 30
+      },
+      {
+        "number": 10,
+        "title": "Pages 271-300",
+        "start_page": 271,
+        "end_page": 300,
+        "page_count": 30
+      },
+      {
+        "number": 11,
+        "title": "Pages 301-330",
+        "start_page": 301,
+        "end_page": 330,
+        "page_count": 30
+      },
+      {
+        "number": 12,
+        "title": "Pages 331-360",
+        "start_page": 331,
+        "end_page": 360,
+        "page_count": 30
+      },
+      {
+        "number": 13,
+        "title": "Pages 361-366",
+        "start_page": 361,
+        "end_page": 366,
+        "page_count": 6
+      }
+    ],
+    "pages_file": "thinkjava2_pages.json"
+  },
+  {
+    "id": "thinkpython2",
+    "title": "Thinkpython2",
+    "author": "Academic Author",
+    "description": "A 244-page Computer Science textbook with 9 chapters.",
+    "total_pages": 244,
+    "processed_pages": 244,
+    "subject_area": "Computer Science",
+    "difficulty": "Intermediate",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Pages 1-30",
+        "start_page": 1,
+        "end_page": 30,
+        "page_count": 30
+      },
+      {
+        "number": 2,
+        "title": "Pages 31-60",
+        "start_page": 31,
+        "end_page": 60,
+        "page_count": 30
+      },
+      {
+        "number": 3,
+        "title": "Pages 61-90",
+        "start_page": 61,
+        "end_page": 90,
+        "page_count": 30
+      },
+      {
+        "number": 4,
+        "title": "Pages 91-120",
+        "start_page": 91,
+        "end_page": 120,
+        "page_count": 30
+      },
+      {
+        "number": 5,
+        "title": "Pages 121-150",
+        "start_page": 121,
+        "end_page": 150,
+        "page_count": 30
+      },
+      {
+        "number": 6,
+        "title": "Pages 151-180",
+        "start_page": 151,
+        "end_page": 180,
+        "page_count": 30
+      },
+      {
+        "number": 7,
+        "title": "Pages 181-210",
+        "start_page": 181,
+        "end_page": 210,
+        "page_count": 30
+      },
+      {
+        "number": 8,
+        "title": "Pages 211-240",
+        "start_page": 211,
+        "end_page": 240,
+        "page_count": 30
+      },
+      {
+        "number": 9,
+        "title": "Pages 241-244",
+        "start_page": 241,
+        "end_page": 244,
+        "page_count": 4
+      }
+    ],
+    "pages_file": "thinkpython2_pages.json"
+  }
+]

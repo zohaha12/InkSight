@@ -1,0 +1,1293 @@
+BOOK:    computer_graphics_using_java_2d_and_3d_compress
+CHAPTER: 1 — Overview of Computer Graphics
+PAGES:   7-46
+=================================================================
+
+--- Page 7 ---
+[Page 1]
+Chapter 1. Overview of Computer Graphics
+(This item omitted from WebBook edition)
+Objectives
+To understand the basic objectives and scope of computer graphics.
+To identify computer graphics applications.
+To understand the basic structures of 2D and 3D graphics systems.
+To understand evolution of graphics programming environments.
+To identify common graphics APIs.
+To understand the roles of Java language and the Java 2D and Java 3D packages.
+To identify fields related to computer graphics.
+[Page 2]
+1.1. Introduction
+Computer graphics studies the theory and techniques of modeling, processing, and rendering of graphical
+objects in computers. The basic objective of computer graphics is to build a virtual world of graphics objects
+and to render a scene of the virtual model from a specific view onto a graphic device, as shown in Figure 1.1 .
+Figure 1.1. Main tasks of computer graphics: modeling a virtual world and rendering a scene.
+
+--- Page 8 ---
+A graphics system typically consists of two major components: a modeler and a renderer. The modeler  is
+responsible for the construction of the virtual world models and the renderer  performs the rendering of a scene.
+A "retained-mode" system maintains a persistent model of graphics objects and the modeler's function is
+explicit. An "immediate-mode" system renders the objects immediately and the model is more transient. This
+view of the modeling–rendering paradigm is convenient for studying graphics systems, even if the separation
+may not be clear in some systems.
+Typically the graphics objects to be modeled are in either a 2D or a 3D space. This common space to host all
+the graphics objects is often called the world space . A rendered scene of the world space, the main output of a
+graphics system, is typically in a 2D form. Consequently the techniques involved in 2D and 3D graphics are
+considerably different. Because 3D graphics problems are significantly more complex, 2D and 3D graphics are
+often treated as separate topics.
+The graphics objects to be modeled in a world space are usually geometric entities such as lines and surfaces,
+but they also include other special objects such as lights, texts and images. The graphics objects may possess
+many characteristics and properties such as color, transparency and texture.
+Various mathematical representations are used to model geometric objects. Straight-line segments and simple
+polygon meshes provide simple and compact representations. Only the vertices of the structures need to be
+stored and they are easy to implement. More sophisticated representations include spline curves and surfaces.
+They are versatile and require only the storage of relatively few control points.
+Geometric transformations are applied to the objects to achieve the proper placement of the objects in the
+virtual space. Transformations of this type are called object transformations . Transformations are also used for
+the viewing; these are known as viewing transformations . A useful family of the geometric transforms is the
+affine transforms , which include the most common types such as translations, rotations, scalings and
+reflections. A more general set of transforms, the projective transformations , are useful for 3D viewing.
+A view is used to see the model in the virtual world from a specific perspective. A 2D viewing  process is
+relatively simple. The viewing transformation is usually indistinguishable from the object transformation.
+Rendering features such as composition rules and clipping paths may be applied. A 3D view  is much more
+complicated. Like eyes or cameras, 3D viewing involves a projection process that maps 3D objects to a 2D
+plane. Many parameters such as the projection, view position, orientation, and field of view could affect the 3D
+rendering.
+[Page 3]
+In order to achieve a realistic rendering of the virtual world, numerous rendering issues need to be addressed.
+Relative locations of the objects need to be correctly reflected in the rendered images. For example, an object
+may be hidden behind another object, and the hidden portion should not be shown in the image. Light sources
+of various characteristics should be considered. The properties of the materials of the objects will affect the
+appearance. Many of the methods for solving the problems have significant computational demands.
+The capabilities and characteristics of hardware devices  have great impact on graphics systems. The most
+common output devices for displaying the results of the graphics rendering are video monitors and printers.
+Other output devices include plotters and holographic projectors. For input devices, mice, joysticks and tablets
+with pens are widely available. There are also more sophisticated input devices and sensors such as six-degree-
+of-freedom trackers.
+Animation  is also an important part of computer graphics. Instead of still images, animation produces dynamic
+graphics contents and rendering. In applications such as movie-scene rendering and gaming, animation plays a
+crucial role. Another dynamic aspect of computer graphics is interaction . In response to user inputs, the
+graphics model may change accordingly. The fundamental principle of GUI (graphical user interface) is based on
+the user interactions with graphics systems. Another example of extensive application of interaction is video
+games.
+Computer graphics has a wide range of applications. The popularity of GUI environments has made graphics an
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 9 ---
+integral part of ordinary user programs. CAD (computer-aided design) and other engineering applications
+depend heavily on graphics systems. Data visualization and other scientific applications also make extensive use
+of graphics. With the rapid development of new computer-based instrumentation such CT (computer
+tomography), PET (positron emission tomography), and MRI (magnetic resonance imaging), medical systems
+have increasingly employed computer graphics technologies. Computer graphics is also a crucial ingredient in
+video games and other entertainment applications.
+Traditionally computer graphics has to deal with implementation details, using the low-level algorithms to
+convert primitives such as lines to pixels, to determine the surfaces hidden from the view, to calculate the color
+values of points on a surface, and so on. These algorithms and methods have made the subject technically
+difficult and complex. In this book we shall rely on the Java 2D and Java 3D packages to avoid dealing with
+most of the low-level details directly. This will enable us to focus on the big picture of modeling and rendering
+problems in graphics, rather than the tedious implementation details.
+
+--- Page 10 ---
+[Page 3 (continued)]
+1.2. Evolution of Computer Graphics Programming
+Graphics programming has appeared in almost every level of computer architecture. Generally it is moving from
+low-level, platform-dependent methods toward abstract, high-level, and portable environments.
+Figure 1.2  gives examples of graphics programming environments at various levels of computer architecture.
+The subsections that follow discuss the characteristics of graphics programming at the different levels.
+Figure 1.2. Graphics programming at different levels.
+Platform independent (Java 2D and Java 3D)
+Graphics standard (GKS, PHIGS, OpenGL)
+OS (WIN32, X, Mac OS)
+Hardware (direct register/video buffer programming)
+[Page 4]
+1.2.1. Hardware Level
+Computer graphics programs depend on output devices with graphical capabilities. The most common display
+devices for computer graphics are CRT (cathode ray tube) monitors and LCD (liquid crystal display) panels.
+These are 2D raster devices that provide a display surface consisting of a rectangular array of discrete dots. A
+display device of this kind is usually driven by a dedicated graphics board with its own processor and memory.
+Lower-level graphics applications often program the graphics hardware directly. In the popular environment of
+personal computers running MS-DOS, for example, most graphics applications directly access the display
+memory. Even though BIOS and DOS provide certain primitive support for graphics functions, they are
+considered too slow for graphics-intensive programs. Such programs are typically written in assembly language
+and manipulate the hardware registers and video buffers in a highly machine-dependent way.
+Listing 1.1  gives an assembly program that demonstrates low-level graphics programming. It uses Microsoft
+Macro Assembler and can be executed on any IBM PC compatible machine with a VGA graphics card. It draws a
+circle by directly writing to the memory locations of the video buffer. An ideal circle centered at the origin has
+the equation:
+x2 + y2 = R2
+A computer monitor only displays discrete pixels. Therefore a set of pixels approximating the curve must be
+computed. Only one-eighth of the circle needs to be calculated; other portions can be obtained through
+symmetry. As illustrated in Figure 1.3 , the algorithm generates a series of pixels close to the curve. Consider
+the top right arc of the circle. Starting from the top pixel ( x = 0, y = R), the algorithm attempts to obtain the
+next pixel to the right of the current one. There are only two possible directions of movement: "east" or
+"southeast." Between the two pixels, the one closer to the curve is selected. The two cases can be decided by
+testing the midpoint ( x + 1, y - 0.5). If the midpoint is inside the circle, the "east" pixel should be chosen; if it is
+outside, the "southeast" pixel is the closer one. The equation of the circle is used to perform the test. By using
+certain difference variables, the actual operations of the test can be further simplified to only integer additions.
+Listing 1.1. Circle.asm
+(This item is displayed on pages 4 - 7 in the print version)
+1 .model small,stdcall
+2 .stack 100h
+3 .386
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 11 ---
+5 .data
+6 saveMode BYTE ?  ; saved video mode
+7 xc WORD ?        ; center x
+8 yc WORD ?        ; center y
+9 x SWORD ?        ; x coordinate
+10 y SWORD ?        ; y coordinate
+11 dE SWORD ?       ; east delta
+12 dSE SWORD ?      ; southeast delta
+13 w WORD 320       ; screen width
+15 .code
+16 main PROC
+17   mov ax,@data
+18   mov ds,ax
+20   ;Set Video Mode 320X200
+21   mov ah,0Fh     ; get current video mode
+22   int 10h
+23   mov saveMode,al       ; save mode
+
+[Page 5]
+25   mov ah,0       ; set new video mode
+26   mov al,13h     ; mode 13h
+27   int 10h
+29   push 0A000h    ; video segment address
+30   pop es         ; ES = A000h (video segment)
+32   ;Set Background
+33   mov dx,3c8h    ; video palette port (3C8h)
+34   mov al,0       ; set palette index
+35   out dx,al
+37   ;Set screen background color to dark blue
+38   mov dx,3c9h    ; port address 3C9h
+39   mov al,0       ; red
+40   out dx,al
+41   mov al,0       ; green
+42   out dx,al
+43   mov al,32      ; blue (32/63)
+44   out dx,al
+46   ; Draw Circle
+47   ; Change color at index 1 to yellow (63,63,0)
+48   mov dx,3c8h    ; video palette port (3C8h)
+49   mov al,1       ; set palette index 1
+50   out dx,al
+52   mov dx,3c9h    ; port address 3C9h
+53   mov al,63      ; red
+54   out dx,al
+55   mov al,63      ; green
+56   out dx,al
+57   mov al,0       ; blue
+58   out dx,al
+60   mov xc,160     ; center of screen
+61   mov yc,100
+
+--- Page 12 ---
+63   ; Calculate coordinates
+64   mov x, 0
+65   mov y, 50      ; radius 50
+66   mov bx, -49    ; 1-radius
+67   mov dE, 3
+68   mov dSE, -95
+71   call Draw_Pixels      ; Draw 8 pixels
+73   cmp bx, 0      ; decide E or SE
+74   jns MVSE
+76   add bx, dE     ; move east
+77   add dE, 2
+78   add dSE, 2
+79   inc x
+80   jmp NXT
+82   add bx, dSE    ; move southeast
+83   add dE, 2
+84   add dSE, 4
+85   inc x
+
+[Page 6]
+86   dec y
+88   mov cx, x      ; continue if x < y
+89   cmp cx, y
+90   jb DRAW
+92   ; Restore Video Mode
+93   mov ah,10h     ; wait for keystroke
+94   int 16h
+95   mov ah,0       ; reset video mode
+96   mov al,saveMode       ; to saved mode
+97   int 10h
+100  main ENDP
+102  ; Draw 8 pixels symmetrical about the center
+103  Draw_Pixels PROC
+104   ; Calculate the video buffer offset of the pixel.
+105   mov ax, yc
+106   add ax, y
+107   mul w
+108   add ax, xc
+109   add ax, x
+110   mov di, ax
+111   mov BYTE PTR es:[di],1; store color index
+112   ; Horizontal symmetrical pixel
+113   sub di, x
+114   sub di, x
+115   mov BYTE PTR es:[di],1; store color index
+116   ; Vertical symmetrical pixel
+117   mov ax, yc
+118   sub ax, y
+119   mul w
+120   add ax, xc
+121   add ax, x
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 13 ---
+122   mov di, ax
+123   mov BYTE PTR es:[di],1; store color index
+124   ; Horizontal pixel
+125   sub di, x
+126   sub di, x
+127   mov BYTE PTR es:[di],1; store color index
+128   ; Switch x, y to get other 4 pixels
+129   mov ax, yc
+130   add ax, x
+131   mul w
+132   add ax, xc
+133   add ax, y
+134   mov di, ax
+135   mov BYTE PTR es:[di],1; store color index
+136   sub di, y
+137   sub di, y
+138   mov BYTE PTR es:[di],1; store color index
+139   mov ax, yc
+140   sub ax, x
+141   mul w
+142   add ax, xc
+143   add ax, y
+144   mov di, ax
+145   mov BYTE PTR es:[di],1; store color index
+[Page 7]
+146   sub di, y
+147   sub di, y
+148   mov BYTE PTR es:[di],1; store color index
+150   ret
+151  Draw_Pixels ENDP
+153  END main
+
+Figure 1.3. Determination of the pixels on a circle. From the current pixel, the next pixel will be
+either to the "east" or to the "southeast."
+
+--- Page 14 ---
+The program first saves the current video mode and switches to mode 13h by using the BIOS interrupt 10h
+(line 27). The video mode 13h is an easy-to-use graphics mode with 320 by 200 pixels and 256 colors. Each
+pixel color is represented by a byte value in the video buffer starting from the segment address A000h. Each
+byte value is a color index to represent a color given in a color table. Because the aspect ratio of this mode does
+not match that of a standard monitor, the display may appear to be stretched vertically and the circle may
+actually appear as an ellipse.
+The background color of the screen is set to a dark blue by writing to the register at port address 3c9h (lines
+3844). The color to the circle is set to yellow (lines 4858).
+The circle is centered at the middle of the screen and has a radius 50. The variables (xc, yc) define the center.
+A loop starting at the label DRAW (line 70) is set to calculate and draw the pixels approximating the circle. The
+variables ( x, y) represent current pixel coordinates. The variables dE and dSE represent differences used for
+deciding the next move. The loop calls the procedure Draw_Pixels  to draw the current pixel and seven other
+pixels in the symmetrical positions. It decides the movement for the next pixel and updates the variables. The
+loop terminates when the calculation of one-eighth of the circle is completed.
+The Draw_Pixels  procedure (line 103) draws eight pixels corresponding to the current calculation. It writes a
+color index to the memory locations corresponding to the pixels. A calculation of the proper offset in the video
+buffer is necessary because the memory addresses of the pixels are organized linearly:
+offset  = 320* x + y
+[Page 8]
+The video buffer starts from the segment address A000h , which is placed in the register ES. To draw a pixel, the
+pixel offset is calculated and placed in DI. The color index (the yellow color index 1 in this case) is directly
+written to the memory address.
+After the circle is drawn, the program waits for a keystroke from the user, using an interrupt 16h. Upon
+receiving the keystroke, it will then restore the video mode and terminate.
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 15 ---
+1.2.2. Operating-System Level Support
+The low-level graphics infrastructures provide basic facilities for programming the displays. However, directly
+programming video buffers and hardware registers is not an effective approach for general graphics
+applications. As illustrated in the previous section, programming at the hardware level requires intimate
+knowledge of the devices. It is tedious even for simple tasks. Programs written at this level are not portable,
+even for different devices in the same platform.
+High-level programming interfaces are needed to ease the burden of graphics programming. Because of the
+inherent complexities in graphics problems, it is certainly desirable to provide a layer of abstraction for
+application programming. One natural place to add the abstraction is the operating system.
+With the development and widespread application of graphical user interface ( GUI) in modern computer
+systems, graphics support in operating systems has become common and extensive. Graphics APIs (application
+programming interfaces) provided at the operating-system level offer a uniform interface for graphics
+programming within the same platform. Typically hardware differences are accommodated by using device-
+specific software drivers. A software driver implements a standard interface with the operating system for a
+particular device. Application programs only need to call standard graphics functions provided by the operating
+system and do not have to deal with hardware specifics.
+WIN32  is the API for 32-bit Windows operating systems such as Windows 9x/ME/NT/2000/XP. The code
+example in Listing 1.2  shows a WIN32 program that draws a circle ( Figure 1.4 ). This example is a simple
+Windows program written in the C language. The program creates a standard window and calls WIN32 API
+directly to draw a circle in the client area of the main program window. The circle is centered in the window and
+the size is adjusted automatically if the window is resized.
+Listing 1.2. WinCircle.c
+(This item is displayed on pages 8 - 10 in the print version)
+1 #include <windows.h>
+2 #include <string.h>
+5 MainWndProc (HWND hwnd, UINT nMsg, WPARAM wParam, LPARAM lParam) {
+6   HDC hdc;             /* Device context used for drawing */
+7   PAINTSTRUCT ps;      /* Paint structure used during drawing */
+8   RECT rc;             /* Client area rectangle */
+9   int cx;              /* Center x-coordinate */
+10   int cy;              /* Center y-coordinate */
+11   int r;               /* Radius of circle */
+13    /* Message processing.*/
+14    switch (nMsg) {
+[Page 9]
+16    case WM_DESTROY:
+17      /* The window is being destroyed, close the application */
+18      PostQuitMessage (0);
+19      return 0;
+21    case WM_PAINT:
+22      /* The window needs to be redrawn. */
+23      hdc = BeginPaint (hwnd, &ps);
+24      GetClientRect (hwnd, &rc);
+25      /* Calculate center and radius */
+26      cx = (rc.left + rc.right)/2;
+27      cy = (rc.top + rc.bottom)/2;
+28      if (rc.bottom - rc.top < rc.right - rc.left)
+
+--- Page 16 ---
+29        r = (rc.bottom - rc.top) / 2 - 20;
+30      else
+31        r = (rc.right - rc.left) / 2 - 20;
+33      Ellipse(hdc, cx-r, cy-r, cx+r, cy+r);
+35      EndPaint (hwnd, &ps);
+36      return 0;
+38    }
+40    return DefWindowProc (hwnd, nMsg, wParam, lParam);
+41 }
+43 int WINAPI
+44 WinMain (HINSTANCE hInst, HINSTANCE hPrev, LPSTR lpCmd, int nShow) {
+45    HWND hwndMain;                       /* Main window handle */
+46    MSG msg;                             /* Win32 message structure */
+47    WNDCLASSEX wndclass;                 /* Window class structure */
+48    char* szMainWndClass = "WinCircle";  /* The window class name */
+50    /* Create a window class */
+51    /* Initialize the entire structure to zero */
+52    memset (&wndclass, 0, sizeof(WNDCLASSEX));
+54    /* The class Name */
+55    wndclass.lpszClassName = szMainWndClass;
+57    /* The size of the structure. */
+58    wndclass.cbSize = sizeof(WNDCLASSEX);
+60    /* All windows of this class redraw when resized. */
+61    wndclass.style = CS_HREDRAW | CS_VREDRAW;
+63    /* All windows of this class use the MainWndProc window function. */
+64    wndclass.lpfnWndProc = MainWndProc;
+66    /* This class is used with the current program instance. */
+67    wndclass.hInstance = hInst;
+69    /* Use standard application icon and arrow cursor */
+70    wndclass.hIcon = LoadIcon (NULL, IDI_APPLICATION);
+71    wndclass.hIconSm = LoadIcon (NULL, IDI_APPLICATION);
+72    wndclass.hCursor = LoadCursor (NULL, IDC_ARROW);
+[Page 10]
+74    /* Color the background white */
+75    wndclass.hbrBackground = (HBRUSH) GetStockObject (WHITE_BRUSH);
+77    /* Register the window class */
+78    RegisterClassEx (&wndclass);
+80    /* Create a window using the window class */
+81    hwndMain = CreateWindow (
+82      szMainWndClass,             /* Class name */
+83      "Circle",                   /* Caption */
+84      WS_OVERLAPPEDWINDOW,        /* Style */
+85      CW_USEDEFAULT,              /* Initial x (use default) */
+86      CW_USEDEFAULT,              /* Initial y (use default) */
+87      CW_USEDEFAULT,              /* Initial x size (use default) */
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 17 ---
+88      CW_USEDEFAULT,              /* Initial y size (use default) */
+89      NULL,                       /* No parent window */
+90      NULL,                       /* No menu */
+91      hInst,                      /* This program instance */
+92      NULL                        /* Creation parameters */
+93      );
+95    /* Display the window */
+96    ShowWindow (hwndMain, nShow);
+97    UpdateWindow (hwndMain);
+99    /* The message loop */
+100    while (GetMessage (&msg, NULL, 0, 0)) {
+101      TranslateMessage (&msg);
+102      DispatchMessage (&msg);
+103    }
+104    return msg.wParam;
+105 }
+
+Figure 1.4. A WIN32 program in C displaying a circle.
+[Page 11]
+This is a typical C program for WIN32 API. The WinMain  function (line 44) is the entry point of the program. In
+
+--- Page 18 ---
+the method a window class named "WinCircle" is created with a set of commonly used options. The window class
+is then registered with Windows. A window is created based on the registered window class. The window is
+displayed and updated.
+As in most GUI environments, Windows programming follows an event-driven model. Messages are sent to a
+window and the message handler of the window performs certain actions in response to a message. The loop
+near the end of WinMain  function is a standard message loop which is set up to dispatch the messages received.
+The function MainWndProc  (line 5) is the window procedure responsible for handling the message events of the
+window. It is a callback function specified in the definition of the window class. In this example, it handles two
+types of messages: WM_DESTROY , which is usually sent when the user tries to close the window, and WM_PAINT ,
+which is sent when the system attempts to repaint the window. If a WM_DESTROY  message is received, the
+handler terminates the program by posting a quit message. When a WM_PAINT  message is received, the handler
+draws a circle in the window. The drawing is done through a device context obtained by a call to the
+BeginPaint  function. The Ellipse  function (line 33) draws a circle when the width and the height are the
+same. The EndPaint  function ends the drawing. The center and radius of the circle are calculated based on the
+size of the window client area, which is obtained by calling the function GetClientRect .
+1.2.3. GKS and PHIGS
+Graphics programming based on operating-system APIs is a major step forward from hardware-level
+approaches in terms of device independency and convenience. However, graphics programs that rely on
+operating-system functions are certainly not portable across platforms. Microsoft Windows and Mac OS, for
+example, are both operating systems with graphical user interfaces (GUI). However, their APIs are different and
+incompatible at the level of system calls.
+It is easy to see the advantages of a standard interface for graphics programming. A graphics programming
+standard will provide a layer of abstraction necessary for device and platform independence. In the short
+history of computer graphics, several graphics standards have risen to the prominence. Graphics Kernel System
+(GKS) is the first international standard for computer graphics. GKS (ISO 7942 1985) is a standard for 2D
+graphics. It specifies basic graphics functions independent of computer platforms. Several levels are defined to
+accommodate different capabilities of the hardware systems. A specific implementation of GKS in a
+programming language will certainly require a syntax definition appropriate for the language. A language
+binding  is used to define the specific format of GKS in the programming language. The most common language
+binding for GKS is FORTRAN. Other language bindings such as Pascal and C are also available.
+GKS-3D  (ISO 8805 1988) is an extension of GKS to support 3D graphics. GKS and GKS-3D APIs are designed
+mainly for drawing individual objects with certain attributes. They are useful for static unstructured graphics
+primitives, but they do not directly support more complex graphics models.
+PHIGS  (Programmer's Hierarchical Interactive Graphics System, ISO 9592 1991) is a graphics standard similar
+to GKS. PHIGS and PHIGS+ include the capabilities of GKS, even though they are not strict supersets of GKS.
+They have additional functionalities for hierarchical organizations of graphics primitives and dynamic editing.
+Listing 1.3  demonstrates GKS programming in the FORTRAN binding. The simple FORTRAN program draws a red
+circle using a GKS polyline primitive ( Figure 1.5 ). The points on the circle are calculated with high-level
+trigonometric functions provided by FORTRAN.
+[Page 12]
+x
+=
+x0
++
+r cos θ
+y
+=
+y0
++
+r sin θ
+Listing 1.3. circle.f
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 19 ---
+3 C  Define error file, Fortran unit number, and workstation type,
+4 C  and workstation ID.
+6       PARAMETER (IERRF=6, LUNIT=2, IWTYPE=1, IWKID=1)
+10 C  Open GKS, open and activate a workstation.
+16 C  Define colors.
+21 C  Draw a circle.
+38 C  Deactivate and close the workstation, close GKS.
+
+[Page 13]
+Figure 1.5. A simple GKS program displaying a circle.
+
+--- Page 20 ---
+The GKS routines usually have a "G" prefix in their names. The calls to GOPKS , GOPWK  and GACWK  (lines 1214) set
+up the GKS environment. The GSCR calls define color indices. The circle is defined as a polyline of 120 points,
+which are calculated directly using COS and SIN functions. An extra point is added to close the curve. The GPL
+call (line 36) draws the polyline.
+The program is compiled under the Linux operating system using the NCAR graphics package.
+1.2.4. OpenGL
+OpenGL  is a popular 2D/3D graphics API derived from GL (Graphics Library) of Silicon Graphics Inc. GL is the
+graphics programming interface used on SGI's successful graphics workstations. OpenGL is designed to be an
+open and vendor-neutral industry standard. It is available virtually on all computer platforms. In fact, many
+hardware vendors offer OpenGL interfaces for their graphics cards and devices. With over 200 functions,
+OpenGL provides a much more powerful graphics API than the earlier standards such as GKS.
+OpenGL is a relatively low-level API with a procedural-oriented interface. Different language bindings for
+OpenGL are possible, as for GKS. There is an official FORTRAN binding and currently there is a Java binding
+under development. However, the deep root of OpenGL in the C language is still apparent. The C binding is the
+most popular one.
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 21 ---
+OpenGL consists of two libraries: GL and GLU (OpenGL Utility Library). The GL library contains the core functions
+for basic graphics features, and the GLU library contains higher-level utility functions built on top of GL
+functions. OpenGL itself does not have functions for constructing a user interface. A simple portable package
+called GLUT  (OpenGL Utility Toolkit) can be used with OpenGL to construct a complete graphics program.
+Listing 1.4  is a simple OpenGL example that draws a circle ( Figure 1.6 ). The program uses GLUT to construct
+the user interface and uses GL and GLU functions to construct the display. The function names from the GL,
+GLU, and GLUT libraries usually have their library names as prefixes.
+[Page 14]
+Listing 1.4. OpenGLCircle.c
+1 #include <GL/glut.h>
+2 #include <math.h>
+4 void display(void) {
+5     int i;
+6     int n = 80;
+7     float a = 2*3.1415926535/n;
+8     float x;
+9     float y;
+11     glClear(GL_COLOR_BUFFER_BIT);
+12     glColor3f(1.0,0,0);
+14     glBegin(GL_LINE_LOOP);
+15     for (i = 0; i < n; i++) {
+16            x = cos(i*a);
+17            y = sin(i*a);
+18            glVertex2f(x, y);
+19     }
+20     glEnd();
+21     glFlush();
+22 }
+24 int main(int argc, char** argv) {
+25     glutInit(&argc, argv);
+26     glutCreateWindow("Circle");
+27     glutDisplayFunc(display);
+28     glMatrixMode(GL_PROJECTION);
+29     glLoadIdentity();
+30     gluOrtho2D(-1.2, 1.2, -1.2, 1.2);
+31     glClearColor(1.0, 1.0, 1.0, 0.0);
+32     glutMainLoop();
+33 }
+
+Figure 1.6. An OpenGL circle program.
+
+--- Page 22 ---
+[Page 15]
+The main function calls several GLUT functions to set up the display window, the display function, and the
+message loop. The glutInit  function (line 25) initializes GLUT. The glutCreateWindow  function creates a
+window. The glutDisplayFunc  function sets the display function, which is a callback function for graphics
+drawing. The glutMainloop  function (line 32) starts the event loop.
+The projection matrix of the display is set to a 2D orthogonal projection using several GL functions and the GLU
+function gluOrtho2D .
+The function display  (line 4) is defined as the display function for this program. It draws a circle by using a
+sequence of vertices in the mode GL_LINE_LOOP . The vertices are calculated with a parametric equation for the
+circle and set with the function glVertex2f .
+Of course OpenGL, as a 3D API, is capable of much more than drawing a circle. Another simple OpenGL
+example is given in Listing 1.5 . It displays a spinning 3D sphere ( Figure 1.7 ).
+Listing 1.5. OpenGLSphere.c
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 23 ---
+1 #include <GL/glut.h>
+3 GLUquadricObj* sphere;
+5 void display(void) {
+6     glClear(GL_COLOR_BUFFER_BIT);
+7     glMatrixMode(GL_MODELVIEW);
+8     glRotatef(0.2, 0.0, 0.0, 1.0);
+9     gluSphere(sphere, 1.8, 24, 24);
+10     glutSwapBuffers();
+11 }
+13 void idle(void) {
+14     glutPostRedisplay();
+15 }
+17 int main(int argc, char** argv) {
+18     glutInit(&argc, argv);
+19     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB);
+20     glutCreateWindow("Spinning Sphere");
+21     glutDisplayFunc(display);
+22     glMatrixMode(GL_PROJECTION);
+23     glLoadIdentity();
+24     glOrtho(-2.0, 2.0, -2.0, 2.0, -2.0, 2.0);
+25     glClearColor(1.0, 1.0, 1.0, 0.0);
+26     glColor3f(1.0, 0.5, 0.5);
+27     sphere = gluNewQuadric();
+28     gluQuadricDrawStyle(sphere, GLU_LINE);
+29     glutIdleFunc(idle);
+30     glEnable(GL_CULL_FACE);
+31     glCullFace(GL_BACK);
+32     glMatrixMode(GL_MODELVIEW);
+33     glLoadIdentity();
+34     gluLookAt(1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0);
+35     glutMainLoop();
+36 }
+
+[Page 16]
+Figure 1.7. An OpenGL program displaying a 3D spinning sphere.
+
+--- Page 24 ---
+Double buffering is applied in this example through the function glutInitDisplayMode  (line 19). The projection
+matrix of the display is set to an orthogonal projection using GL functions. The function call gluLookAt  (line 34)
+defines the view to have the eye positioned at (1, 1, 1) looking at (0, 0, 0). A sphere object is created with GLU
+functions.
+In this case, in addition to the display callback, an idle callback is also defined to drive the animation. The idle
+function (line 13) calls glutPostRedisplay  to request a call to the display function. In the display function, the
+model view matrix is rotated by a small angle. The sphere is then redrawn on the hidden buffer. Finally the two
+buffers are swapped to show the new drawing.
+1.2.5. Java
+OpenGL provides a standard and efficient rendering interface to graphics hardware. However, with the rapid
+development of computer hardware and software technology, it can be argued that an even higher level
+abstraction of graphics programming is now feasible. OpenGL offers a C-like procedural abstraction. It is not
+designed to directly accommodate the graphics modeling in an object-oriented programming paradigm. A high-
+level OOP-based graphics API (potentially built on top of OpenGL) may offer great benefits to application
+programmers.
+Java 2D and Java 3D are newer graphics APIs associated with the Java programming language. They are high-
+level object-oriented APIs with high portability. Java 2D and Java 3D will be the APIs used in this book. Java 3D
+is typically implemented on top of other lower-level APIs such as OpenGL. Figure 1.8  shows a typical graphics-
+system layout.
+Figure 1.8. Graphics-system
+layers.
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 25 ---
+Graphics application
+Java APIs
+Java 3D
+Java VM
+OpenGL
+
+Display driver
+
+Graphics card
+
+Display
+
+An overview of the Java language and its graphics facilities is given in the next three sections.
+
+--- Page 26 ---
+[Page 16 (continued)]
+1.3. Java Programming Language
+Java is a full-featured, general-purpose programming language that is capable of developing robust mission-
+critical applications. In recent years, Java has gained enormous popularity and has quickly become the
+programming language of choice for a wide range of applications. Today, it is used not only for Web
+programming, but also for developing standalone applications across platforms on servers, desktops, and
+mobile devices.
+[Page 17]
+A Java program is compiled to a standard, platform-independent format called "byte code." The compiled byte
+code can be executed without any change on any machine with a Java Virtual Machine . This platform
+independence makes Java the ideal language for delivering applications over the Internet.
+Java is designed from the ground up to support object-oriented programming (OOP). A Java program consists
+entirely of class definitions. Object instantiations and interactions constitute the main actions of a Java program.
+The Java language also maintains the simplicity, elegance, and efficiency of its predecessor, the C programming
+language. At the same time, Java avoids many of the pitfalls and deficiencies of C and C++.
+While the language itself is very simple, the Java platform offers a comprehensive set of APIs (application
+programming interfaces). The Java APIs cover a wide range of tasks and applications: file I/O, graphics,
+multimedia, database, network, security, and so on.
+Java contains two nearly parallel sets of facilities for GUI programming: AWT and Swing . The early versions of
+Java offered limited graphics support. Only minimal graphics features were included in JDK 1.x. Graphical user
+interface (GUI) support and graphics drawing features were provided in the Abstract Window Toolkit (AWT)
+package. GUI components in AWT are heavyweight—they are mapped to native components of the operating
+system. Besides a simple set of features to create GUI elements, AWT offers capabilities to control certain
+rendering attributes such as drawing color and to draw simple graphics primitives such as lines, rectangles, and
+ovals. There is also some support for images. However, these features are severely limited. For example, there
+is no way to control the width of drawing lines. Because of the limitations, early Java versions certainly did not
+provide adequate support for modern computer graphics programming. The Swing package is a completely
+redesigned GUI programming API included in the Java 2 platform. Most Swing components are
+lightweight—they are not implemented as native components. The graphics support in Java 2 is also greatly
+enhanced. The Java 2D package provides comprehensive 2D graphics features. Listing 1.6  shows a simple Java
+GUI program using AWT only. A Swing example will be given in the next section.
+The program in Listing 1.6  is a simple Java GUI application using only the drawing facilities provided by AWT
+without more advanced features from Java 2D. It draws a circle in a frame ( Figure 1.9 ). If the user clicks on the
+frame, the circle will move to a new location with the center at the mouse pointer. A menu is added to the
+frame with an item "Exit," which will terminate the program when selected.
+Listing 1.6. AWTDemo.java
+(This item is displayed on pages 17 - 18 in the print version)
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 27 ---
+1 package chapter1;
+3 import java.awt.*;
+4 import java.awt.event.*;
+6 public class AWTDemo extends Frame implements ActionListener{
+7   int x = 100;
+8   int y = 100;
+10   public static void main(String[] args) {
+11     Frame frame = new AWTDemo();
+12     frame.setSize(640, 480);
+13     frame.setVisible(true);
+14   }
+16   public AWTDemo() {
+17     setTitle("AWT Demo");
+18     // create menu
+19     MenuBar mb = new MenuBar();
+[Page 18]
+20     setMenuBar(mb);
+21     Menu menu = new Menu("File");
+22     mb.add(menu);
+23     MenuItem mi = new MenuItem("Exit");
+24     mi.addActionListener(this);
+25     menu.add(mi);
+26     // end program when window is closed
+27     WindowListener l = new WindowAdapter() {
+28       public void windowClosing(WindowEvent ev) {
+29         System.exit(0);
+30       }
+31     };
+32     this.addWindowListener(l);
+33     // mouse event handler
+34     MouseListener mouseListener = new MouseAdapter() {
+35       public void mouseClicked(MouseEvent ev) {
+36         x = ev.getX();
+37         y = ev.getY();
+38         repaint();
+39       }
+40     };
+41     addMouseListener(mouseListener);
+42   }
+44   public void paint(Graphics g) {
+45     g.drawOval(x-50, y-50, 100, 100);
+46   }
+48   public void actionPerformed(ActionEvent ev) {
+49     String command = ev.getActionCommand();
+50     if ("Exit".equals(command)) {
+51       System.exit(0);
+52     }
+53   }
+54 }
+
+--- Page 28 ---
+Figure 1.9. A simple Java GUI program with AWT.
+[Page 19]
+This program is a GUI application using AWT. It has a main window with a menu and a circle. The menu contains
+only one item, "Exit," which closes the window when selected. The graphical drawing responds to a mouse click
+by redrawing the figure at the mouse location.
+The AWTDemo  class is defined to be a subclass of Frame  (line 6). It defines the main program window. The menu
+in the frame is created with objects of the classes MenuBar , Menu, and MenuItem  (lines 19–25). The AWTDemo
+class implements the Action Listener  interface to process the ActionEvent  generated by menu selections.
+The actionPerformed  method defined in the interface is the handler for the events. When the "Exit" menu item
+is selected, the program exits by calling the method System. exit(0) .
+Two other event handlers are defined in the constructor of the AWTDemo  class. A WindowListener  is defined as
+an anonymous inner class from WindowAdapter  (lines 27–32). It overrides the windowClosing  method to
+terminate the program upon receiving the closing event for the window. The other listener is a MouseListener ,
+derived from the MouseAdapter  class (lines 34–41). The mouseClicked  method is overridden to handle the
+mouse-click events. In the mouseClicked  method, the mouse location is saved to the variables x and y, and a
+call to the repaint  method is made to refresh the drawing and to move the figure to the new location.
+The method paint  (line 44) draws a circle of radius 50 with the method drawOval  in the Graphics  object. The
+center of the circle is determined by the variables x and y.
+The main method creates and displays an instance of AWTDemo . The frame is set to the size 640 by 480.
+One graphics programming option for Java is OpenGL. There are several projects to develop Java language
+bindings for OpenGL. JOGL is an implementation of JSR 231: Java language bindings for OpenGL. JOGL provides
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 29 ---
+the classes GL and GLU to encapsulate the functions in GL and GLU. The two components GLCanvas  and
+GLJPanel  provide the drawing surfaces for the OpenGL calls. The GLCanvas  is a heavyweight component that
+will use the hardware acceleration. The GLJPanel  is a lightweight component implemented in memory. No
+hardware acceleration is available to GLJPanel . A typical procedure for programming JOGL is outlined below.
+1.
+Create a GLCanvas  or GLJPanel  object through the GLDrawableFactory  class.
+2.
+Add a GLEvent  listener to the canvas object.
+3.
+Implement the listener by implementing the four methods: init, display , reshape , and
+displayChanged .
+Listing 1.7  is the JOGL equivalent of Listing 1.4 .
+Listing 1.7. JOGLDemo.java
+(This item is displayed on pages 19 - 20 in the print version)
+1 package chapter1;
+3 import java.awt.*;
+4 import java.awt.event.*;
+5 import javax.swing.*;
+6 import net.java.games.jogl.*;
+8 public class JOGLDemo {
+10   public static void main(String[] args) {
+11     Frame frame = new Frame("JOGL Demo");
+12     GLCapabilities cap = new GLCapabilities();
+[Page 20]
+13     GLCanvas canvas =
+14     GLDrawableFactory.getFactory().createGLCanvas(cap);
+15     canvas.setSize(300, 300);
+16     canvas.addGLEventListener(new Renderer());
+17     frame.add(canvas);
+18     frame.pack();
+19     frame.addWindowListener(new WindowAdapter() {
+20       public void windowClosing(WindowEvent e) {
+21         System.exit(0);
+22       }
+23     });
+24     frame.show();
+25   }
+27   static class Renderer implements GLEventListener {
+28     private GL gl;
+29     private GLU glu;
+30     private GLDrawable gldrawable;
+32     public void init(GLDrawable drawable) {
+33       gl = drawable.getGL();
+34       glu = drawable.getGLU();
+35       this.gldrawable = drawable;
+36       gl.glMatrixMode(GL.GL_PROJECTION);
+37       gl.glLoadIdentity();
+38       glu.gluOrtho2D(-1.2, 1.2, -1.2, 1.2);
+39       gl.glClearColor(1.0f, 1.0f, 1.0f, 0.0f);
+
+--- Page 30 ---
+40     }
+42     public void display(GLDrawable drawable) {
+43       int i;
+44       int n = 80;
+45       float a = (float)(2*3.1415926535/n);
+46       float x;
+47       float y;
+49       gl.glClear(GL.GL_COLOR_BUFFER_BIT);
+50       gl.glColor3f(1.0f,0,0);
+51       gl.glBegin(GL.GL_LINE_LOOP);
+52       for (i = 0; i < n; i++) {
+53         x = (float)Math.cos(i*a);
+54         y = (float)Math.sin(i*a);
+55         gl.glVertex2f(x, y);
+56       }
+57       gl.glEnd();
+58       gl.glFlush();
+59     }
+61     public void reshape(GLDrawable drawable, int x, int y, int width,
+62       int height) {}
+63     public void displayChanged(GLDrawable drawable,
+64       boolean modeChanged, boolean deviceChanged) {}
+65   }
+66 }
+
+JOGL, as a language binding for OpenGL, has the same advantages and shortcomings as OpenGL. It is an
+efficient renderer, but it does not offer a full-fledged modeler with Java's OOP features.
+
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 31 ---
+[Page 21]
+1.4. Java 2D
+The Java 2 platform brings significant improvements in graphics capabilities with the introduction of Swing and
+Java 2D and 3D APIs. The well-designed APIs offer comprehensive support for many tasks of computer
+graphics. Together with the unique advantages of the Java programming language, they have made the
+combination of Java with Java 2D and Java 3D a very attractive option for graphics programming and learning
+computer graphics.
+The graphics support in early versions of Java is very primitive and limited. Java 2D provides a rather complete
+set of functionalities to manipulate and render 2D graphics. Specifically the enhancements include:
+A separate class hierarchy for geometric objects is defined in Java 2D.
+The rendering process is much more refined.
+Completely new image-processing features are introduced.
+Color models, fonts, printing, and other graphics-related supports are also greatly improved.
+The Graphics2D  class, a subclass of the Graphics  class, is the rendering engine for Java 2D. It provides
+methods to render geometric shapes, images, and texts. The rendering process can be controlled by selecting
+transformation, paint, line properties, composition, clipping path, and other properties.
+The Swing  components and Java 2D included in the Java 2 platform are more advanced than the graphics
+facilities in earlier Java platforms. The Java 2D examples in this book will use the Swing classes and avoid the
+old AWT components whenever possible.
+Listing 1.8  is a simple demonstration of Java 2D graphics features. It uses certain advanced capabilities of Java
+2D such as transparency, gradient paint, transformation, and font glyphs that are not available in AWT. (See
+Figure 1.10 .)
+Listing 1.8. Demo2D.java
+(This item is displayed on pages 21 - 22 in the print version)
+1 package chapter1;
+3 import java.awt.*;
+4 import java.awt.event.*;
+5 import javax.swing.*;
+6 import java.awt.font.*;
+7 import java.awt.geom.*;
+9 public class Demo2D extends JApplet {
+10   public static void main(String s[]) {
+11     JFrame frame = new JFrame();
+12     frame.setTitle("Java 2D Demo");
+13     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+14     JApplet applet = new Demo2D();
+15     applet.init();
+16     frame.getContentPane().add(applet);
+17     frame.pack();
+18     frame.setVisible(true);
+19   }
+21   public void init() {
+
+--- Page 32 ---
+22     JPanel panel = new Panel2D();
+23     getContentPane().add(panel);
+24   }
+25 }
+27 class Panel2D extends JPanel{
+[Page 22]
+28   public Panel2D() {
+29     setPreferredSize(new Dimension(500, 400));
+30     setBackground(Color.white);
+31   }
+33   public void paintComponent(Graphics g) {
+34     super.paintComponent(g);
+35     Graphics2D g2 = (Graphics2D)g;
+36     // draw an ellipse
+37     Shape ellipse = new Ellipse2D.Double(150, 100, 200, 200);
+38     GradientPaint paint =
+39     new GradientPaint(100,100, Color.white, 400, 400, Color.gray);
+40     g2.setPaint(paint);
+41     g2.fill(ellipse);
+42     // set transparency
+43     AlphaComposite ac =
+44     AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.4f);
+45     g2.setComposite(ac);
+46     g2.setColor(Color.blue);
+47     // draw transparent text
+48     Font font = new Font("Serif", Font.BOLD, 120);
+49     g2.setFont(font);
+50     g2.drawString("Java", 120, 200);
+51     // get outline of text glyph
+52     FontRenderContext frc = g2.getFontRenderContext();
+53     GlyphVector gv = font.createGlyphVector(frc, "2D");
+54     Shape glyph = gv.getOutline(150,300);
+55     // draw rotated glyph
+56     g2.rotate(Math.PI/6, 200, 300);
+57     g2.fill(glyph);
+58   }
+59 }
+
+Figure 1.10. A Java 2D program. The circle is filled with a gradient paint and the text is
+semitransparent.
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 33 ---
+The class names of Swing components typically have a prefix "J." The class Panel2D  (line 27) extends the
+JPanel  class and overrides the paintComponent  method (line 33). The Graphics  parameter in the method is
+cast to Graphics2D  to take advantage of the extended functionality in Java 2D. A circle is drawn with a gradient
+paint that changes its color based on locations. The composite rule is then set to achieve a degree of
+transparency. The font glyphs for text string "2D" are retrieved and the outlines are used as geometric shapes.
+The shape for the string "2D" is rotated 30 degrees (p/6). The details of Java 2D programming are introduced
+in the later chapters.
+[Page 23]
+A Java program can often be written as both an applet and an application. This program is an example of such
+"dual-purpose" programs. The Demo2D  class is a subclass of JApplet  (line 9) and can be executed as an applet.
+However, it also contains a main method (line 10) so it can also be executed as an application. The main method
+creates an instance of JFrame  and adds an instance of Demo2D  to the frame. It simulates the execution of the
+applet by calling the init method. The results from the application and the applet are almost identical. Most
+examples in this book will use this format.
+Java 2D is a standard part of the core Java 2 platform. Any Java 2 Standard Edition (J2SE) Software
+Development Kit (SDK) or Java Runtime Environment (JRE) installation automatically includes Java 2D. This
+example can be compiled under such an SDK without additional packages.
+
+--- Page 34 ---
+[Page 23 (continued)]
+1.5. Java 3D
+Java 3D is an optional package of the Java platform. It can be obtained from the site:
+http://www.javasoft.com/java3d . Java 3D provides an incredibly comprehensive framework for 3D graphics,
+including such advanced features as animation, 3D interaction, and sophisticated viewing. Yet it still provides a
+relatively simple and intuitive programming interface.
+The Java 3D programming paradigm is very different from that of Java 2D. It closely follows the
+modeling–rendering paradigm. An abstract model known as the scene graph  is used to organize and retain the
+visual objects and behaviors in the virtual scene. The scene graph contains the complete information of the
+virtual graphics world. The Java 3D rendering engine renders the scene graph automatically.
+Java 3D renders a scene on a Canvas3D  object. Canvas3D  is a heavyweight component that does not work well
+with the new Swing components. For this reason, the Java 3D examples in this book will use AWT objects.
+Note
+The reason that Java 3D still does not have a lightweight canvas is to take
+advantage of hardware acceleration. With heavyweight components, the hardware
+graphics acceleration provided through the native platform support is automatically
+used. It is possible to mix heavyweight and lightweight components, but care must
+be taken to avoid some undesirable effects. See Appendix B  for more details.
+Listing 1.9  is a simple Java 3D application. It displays a rotating globe and a 3D text string "Java 3D" in front of
+the globe as shown in Figure 1.11 .
+Listing 1.9. Demo3D.java
+(This item is displayed on pages 23 - 25 in the print version)
+1 package chapter1;
+3 import javax.vecmath.*;
+4 import java.awt.*;
+5 import java.applet.*;
+6 import java.awt.event.*;
+7 import java.net.URL;
+8 import javax.media.j3d.*;
+9 import com.sun.j3d.utils.universe.*;
+10 import com.sun.j3d.utils.geometry.*;
+11 import com.sun.j3d.utils.image.*;
+12 import com.sun.j3d.utils.applet.MainFrame;
+13 public class Demo3D extends Applet {
+14   public static void main(String[] args) {
+[Page 24]
+15     new MainFrame(new Demo3D(), 480, 480);
+16   }
+18   private SimpleUniverse su;
+20   public void init() {
+21     GraphicsConfiguration gc =
+22     SimpleUniverse.getPreferredConfiguration();
+23     Canvas3D cv = new Canvas3D(gc);
+24     setLayout(new BorderLayout());
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 35 ---
+25     add(cv);
+26     BranchGroup bg = createSceneGraph();
+27     bg.compile();
+28     su = new SimpleUniverse(cv);
+29     su.getViewingPlatform().setNominalViewingTransform();
+30     su.addBranchGraph(bg);
+31   }
+33   public void destroy() {
+34     su.cleanup();
+35   }
+37   private BranchGroup createSceneGraph() {
+38     BranchGroup root = new BranchGroup();
+39     TransformGroup spin = new TransformGroup();
+40     spin.setCapability(TransformGroup.ALLOW_TRANSFORM_WRITE);
+41     root.addChild(spin);
+42     // 3d text
+43     Appearance ap = new Appearance();
+44     ap.setMaterial(new Material());
+45     Font3D font = new Font3D(new Font("Helvetica", Font.PLAIN, 1),
+46     new FontExtrusion());
+47     Text3D text = new Text3D(font, "Java 3D");
+48     Shape3D shape = new Shape3D(text, ap);
+49     // transform for text
+50     Transform3D tr = new Transform3D();
+51     tr.setScale(0.2);
+52     tr.setTranslation(new Vector3d(-0.35,-0.15,0.75));
+53     TransformGroup tg = new TransformGroup(tr);
+54     root.addChild(tg);
+55     tg.addChild(shape);
+56     // globe
+57     ap = createAppearance();
+58     spin.addChild(new Sphere(0.7f,
+59     Primitive.GENERATE_TEXTURE_COORDS, 50, ap));
+60     // rotation
+61     Alpha alpha = new Alpha(-1, 6000);
+62     RotationInterpolator rotator =
+63     new RotationInterpolator(alpha, spin);
+64     BoundingSphere bounds = new BoundingSphere();
+65     rotator.setSchedulingBounds(bounds);
+66     spin.addChild(rotator);
+67     // background and lights
+68     Background background = new Background(1.0f, 1.0f, 1.0f);
+69     background.setApplicationBounds(bounds);
+70     root.addChild(background);
+71     AmbientLight light =
+72     new AmbientLight(true, new Color3f(Color.red));
+73     light.setInfluencingBounds(bounds);
+74     root.addChild(light);
+[Page 25]
+75     PointLight ptlight = new PointLight(new Color3f(Color.white),
+76     new Point3f(3f,3f,3f), new Point3f(1f,0f,0f));
+77     ptlight.setInfluencingBounds(bounds);
+78     root.addChild(ptlight);
+79     return root;
+80   }
+82   private Appearance createAppearance(){
+83     Appearance ap = new Appearance();
+
+--- Page 36 ---
+84     URL filename =
+85     getClass().getClassLoader().getResource("images/earth.jpg");
+86     TextureLoader loader = new TextureLoader(filename, this);
+87     ImageComponent2D image = loader.getImage();
+88     Texture2D texture =
+89     new Texture2D(Texture.BASE_LEVEL, Texture.RGBA,
+90     image.getWidth(), image.getHeight());
+91     texture.setImage(0, image);
+92     texture.setEnable(true);
+93     texture.setMagFilter(Texture.BASE_LEVEL_LINEAR);
+94     texture.setMinFilter(Texture.BASE_LEVEL_LINEAR);
+95     ap.setTexture(texture);
+96     return ap;
+97   }
+98 }
+
+Figure 1.11. A Java 3D program that displays a rotating globe and a 3D text string.
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 37 ---
+This is a typical Java 3D application. The main task of the program is centered on the construction of a
+conceptual data structure called scene graph. The visual effects of the program are achieved by creating a
+scene graph and placing the appropriate graphics elements into it. The scene graph for the program is shown in
+Figure 1.12 . It is a treelike structure containing objects such as the sphere, the 3D text, appearance,
+transforms, background, lights, and so on.
+[Page 26]
+Figure 1.12. The scene graph of the Java 3D program.
+The rendering of the scene is done automatically by the Java 3D engine. The results are shown in Figure 1.11 .
+The concepts and techniques of programming Java 3D with scene graphs will be introduced in the later
+chapters.
+The program is also constructed as a dual-purpose applet/application. The class Demo3D  is defined as a subclass
+of Applet . A main method also exists in Demo3D  to run the class as an application. The utility class MainFrame
+(line 16) included in Java 3D provides the necessary functionality to run an applet in a frame.
+
+--- Page 38 ---
+[Page 26 (continued)]
+1.6. Related Fields
+Computer graphics, image processing, and computer vision are all computer-related fields that deal with
+graphical objects. They are different in their objectives and techniques. However, close relationships exist
+among them, and the lines between them have been increasingly blurred.
+Image processing  is concerned with techniques of processing digital raster images. It typically deals with
+problems such as image enhancement, noise reduction, image compression, and edge detection. Image
+processing takes an existing image as input and performs appropriate actions. Computer graphics, on the other
+hand, generates synthetic images from a virtual world.
+Image processing is closely related to computer graphics. The results of graphics rendering are usually images.
+Raster images are used extensively in computer graphics as graphics primitives. They are also used as textures
+to enhance graphics rendering. Listing 1.9  shows a globe that is constructed as a sphere with an earth image
+mapped on its surface. Examples of basic image-processing techniques will be given in Chapter 4 .
+Computer vision  attempts to derive an understanding from images of the real world. In a way a computer vision
+system is the inverse of a computer graphics system. Its main goal is to reconstruct a virtual world from real-
+world images. Therefore, computer vision and computer graphics are complementary to each other. They
+provide different perspectives to a common system.
+[Page 27]
+The theory and practice of computer graphics depend heavily on certain important mathematical concepts.
+Closely related mathematics areas include analytic geometry and linear algebra. Analytic geometry  provides a
+numerical representation for graphical objects. Linear algebra  studies the operations and transformations of
+vector spaces, which are important in many fundamental problems of computer graphics. Relevant
+mathematical topics will be introduced in the chapters associated with the graphics problems. Appendix A
+provides a summary of graphics-related mathematical background.
+
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 39 ---
+[Page 27 (continued)]
+1.7. Resources
+A classical reference for computer graphics is:
+J. Foley, A. van Dam, S. Feiner, and J. Hughs, Computer Graphics, Principles and Practices , 2d ed.,
+Reading, MA: Addison-Wesley, 1990.
+Many current computer graphics textbooks use OpenGL:
+E. Angel, Interactive Computer Graphics, A Top-Down Approach with OpenGL , 2d ed., Reading, MA:
+Addison-Wesley, 2000.
+D. Hearn and M. P. Baker, Computer Graphics with OpenGL , 3d ed., Upper Saddle River, NJ: Prentice Hall,
+2003.
+F. S. Hill, Computer Graphics Using OpenGL , 2d ed., Upper Saddle River, NJ: Prentice Hall, 2001.
+GKS and other ISO standards are available at the ISO site:
+http://www.iso.ch/
+The NCAR Graphics package contains an implementation of GKS and is available at:
+http://ngwww.ucar.edu/ng4.4/
+The classical OpenGL books include:
+OpenGL Architecture Review Board, OpenGL Programming Guide , 4th ed., Reading, MA: Addison-Wesley,
+2004.
+OpenGL Architecture Review Board, OpenGL Reference Manual , 4th ed., Reading, MA: Addison-Wesley,
+2004.
+Many websites for OpenGL are available. The official OpenGL site contains useful information and links:
+http://opengl.org/
+The website for the JOGL project is:
+http://jogl.dev.java.net/
+You may find tutorials, documentations, software downloads, and other useful information at the official
+Java developer site:
+http://java.sun.com/
+A useful reference book on Java 3D is the API specification:
+H. Sowizral, K. Rushforth, and M. Deering, The Java 3D API Specification , 2d ed., Reading, MA: Addison-
+Wesley, 2000.
+[Page 28]
+Web resources for Java 3D include:
+http://java.sun.com/products/java-media/3D/index.jsp
+
+--- Page 40 ---
+http://j3d.org/
+https://java3d.dev.java.net/
+
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 41 ---
+[Page 28 (continued)]
+Key Classes and Methods
+javax.swing.JFrame  A Swing class for the main window of an application.
+javax.swing.JFrame.setDefaultCloseOperation(int)  A method to set the operation in response to the
+window close event.
+java.lang.System.exit(int)  A method to end the program.
+java.awt.Frame  An AWT class for the main window of an application.
+javax.swing.JPanel  A Swing component that can be used as a container or a base class for a custom
+drawing canvas.
+javax.awt.Graphics  A class for all graphics drawing facilities in AWT.
+javax.awt.event.MouseListener  An interface for listening and handling mouse events.
+javax.awt.event.MouseListener.mouseClicked(MouseEvent)  The method to implement the handler for
+mouse clicking.
+
+--- Page 42 ---
+[Page 28 (continued)]
+Key Terms
+modeling
+The process of constructing a graphics model.
+rendering
+The process of constructing an image of a scene from a graphics model.
+virtual world
+A graphics model constructed in a computer.
+Application Programmer's Interface. A standardized software interface to specify the usage of
+functionalities provided by a software package.
+Graphics Kernel System. A standard graphics API.
+Programmer's Hierarchical Interactive Graphics System. A graphics API.
+OpenGL
+A popular graphics API derived from Silicon Graphics' GL (Graphics Library). It has a programming
+interface typically associated with the C language.
+A Java language binding for OpenGL.
+image processing
+A field of electrical engineering and computer science to study the computer processing of digital images.
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 43 ---
+computer vision
+A computer and engineering field to study the perception and reconstruction of a scene from captured
+images.
+Abstract Window Toolkit. A Java graphics package existing since the early versions of Java API.
+Swing
+A new enhanced Java graphics package.
+Object-oriented programming. A software engineering paradigm that views a program as a system of
+interrelated objects.
+
+--- Page 44 ---
+[Page 28 (continued)]
+Chapter Summary
+This chapter provides an overview of computer graphics, its basic structures, its applications, its
+relationships with other fields, and the graphics supports in the Java platform.
+[Page 29]
+The fundamental objectives of computer graphics include the construction of a virtual world of graphics
+objects and the rendering of a scene from the virtual world. Modeling and rendering are the two major
+topics of computer graphics.
+The characteristics of problems involved in 2D and 3D graphics systems may be quite different. Usually 2D
+and 3D graphics systems have different structures and they may be implemented as separate packages.
+This is the case in the Java platform. Java 2D and Java 3D are separate packages with different
+programming models.
+The graphics programming environment has been evolving from low-level hardware-specific methods to
+high-level object-oriented paradigms. To reduce platform dependency and to achieve high levels of
+abstraction, many graphics APIs have been developed. Examples of the standard graphics packages
+include GKS, PHIGS, OpenGL, Java 2D, and Java 3D.
+Unlike early Java versions, the Java 2 platform offers extensive graphics support. The Java 2D and Java
+3D packages are high-level, full-featured graphics systems. This book will use Java 2D and Java 3D as the
+main tools to introduce graphics programming.
+Computer graphics, as a computer discipline, is different from image processing and computer vision. But
+it maintains close ties to these fields, which also deal with visual images.
+
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+
+--- Page 45 ---
+[Page 29 (continued)]
+Review Questions
+1.1
+List three applications that use 2D computer graphics.
+1.2
+Name a nongame application that uses 3D computer graphics.
+1.3
+Search the Internet to assemble a list of movies that have applied computer graphics.
+1.4
+Identify the fields (computer graphics, image processing, and computer vision) that are
+applicable to the following applications:
+Locate small bright spots in a mammogram image.a.
+Construct a 3D model of a building from a set of its pictures.b.
+Display a simulation of the solar system with the sun and nine planets in motion.c.
+Recognize the brain region in a MRI scan and display a 3D model of the brain.d.
+Use computers to generate the scene of a car collision.e.
+Make a computer identification of a person from a photograph.f.
+1.5
+Search the Internet to find an example program that uses GKS.
+1.6
+Search the Internet to find an example program that uses PHIGS.
+1.7
+Compare OpenGL and Java 3D. List the advantages of each API.
+1.8
+Discuss the advantages and disadvantages of including graphics support in a standard language
+platform such as Java.
+1.9
+List the major GUI components of AWT and find their approximate equivalents in Swing.
+1.10
+Read the documentation of Java 3D and list the Java packages in Java 3D.
+
+--- Page 46 ---
+[Page 30]
+Programming Exercises
+1.1
+Write a console-based Java program that fills a double array with 100 random values and prints
+their mean and standard deviation.
+1.2
+Write a Java AWT program that draws a circle in the middle of the window.
+1.3
+Write a Java Swing program that draws a circle in the middle of the window.
+1.4
+Write a Java GUI program that responds to a mouse click by drawing a filled circle at the mouse
+location.
+1.5
+Edit, compile, and run the Java 2D program in Listing 1.8  on your local machine.
+1.6
+Edit, compile, and run the Java 3D program in Listing 1.9  on your local machine.
+
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE
+UNREGISTERED VERSION OF CHM TO PDF CONVERTER PRO BY THETA-SOFTWARE

@@ -1,0 +1,1026 @@
+
+
+---PAGE_3---
+
+	
+	      Introduction to Computer Science          SENIOR CONTRIBUTING AUTHOR DR. JEAN-CLAUDE FRANCHITTI, NYU COURANT INSTITUTE          
+
+
+
+---PAGE_4---
+
+	
+	OpenStax Rice University 6100 Main Street MS-375 Houston, Texas 77005  To learn more about OpenStax, visit https://openstax.org. Individual print copies and bulk orders can be purchased through our website.  ©2024 Rice University. Textbook content produced by OpenStax is licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0). Under this license, any user of this textbook or the textbook contents herein must provide proper attribution as follows:   - If you redistribute this textbook in a digital format (including but not limited to PDF and HTML), then you must retain on every page the following attribution:  “Access for free at openstax.org.” - If you redistribute this textbook in a print format, then you must include on every physical page the following attribution: “Access for free at openstax.org.” - If you redistribute part of this textbook, then you must retain in every digital format page view (including but not limited to PDF and HTML) and on every physical printed page the following attribution:  “Access for free at openstax.org.” - If you use this textbook as a bibliographic reference, please include https://openstax.org/details/books/introduction-computer-science in your citation.  For questions regarding this licensing, please contact support@openstax.org.  Trademarks The OpenStax name, OpenStax logo, OpenStax book covers, OpenStax CNX name, OpenStax CNX logo, OpenStax Tutor name, Openstax Tutor logo, Connexions name, Connexions logo, Rice University name, and Rice University logo are not subject to the license and may not be reproduced without the prior and express written consent of Rice University.  Kendall Hunt and the Kendall Hunt Logo are trademarks of Kendall Hunt. The Kendall Hunt mark is registered in the United States, Canada, and the European Union. These trademarks may not be used without the prior and express written consent of Kendall Hunt.   COLOR PAPERBACK BOOK ISBN-13 978-1-711471-83-9 B&W PAPERBACK BOOK ISBN-13 978-1-711471-82-2 DIGITAL VERSION ISBN-13 978-1-961584-58-7 ORIGINAL PUBLICATION YEAR 2024 1 2 3 4 5 6 7 8 9 10 CJP 24             
+
+
+---PAGE_5---
+
+	
+	OPENSTAX  OpenStax provides free, peer-reviewed, openly licensed textbooks for introductory college and Advanced Placement® courses and low-cost, personalized courseware that helps students learn. A nonprofit ed tech initiative based at Rice University, we’re committed to helping students access the tools they need to complete their courses and meet their educational goals.  RICE UNIVERSITY  OpenStax is an initiative of Rice University. As a leading research university with a distinctive commitment to undergraduate education, Rice University aspires to path-breaking research, unsurpassed teaching, and contributions to the betterment of our world. It seeks to fulfill this mission by cultivating a diverse community of learning and discovery that produces leaders across the spectrum of human endeavor.    PHILANTHROPIC SUPPORT  OpenStax is grateful for the generous philanthropic partners who advance our mission to improve educational access and learning for everyone. To see the impact of our supporter community and our most updated list of partners, please visit openstax.org/foundation.  Arnold Ventures Chan Zuckerberg Initiative Chegg, Inc. Arthur and Carlyse Ciocca Charitable Foundation Digital Promise Ann and John Doerr Bill & Melinda Gates Foundation Girard Foundation Google Inc. The William and Flora Hewlett Foundation The Hewlett-Packard Company Intel Inc. Rusty and John Jaggers The Calvin K. Kazanjian Economics Foundation Charles Koch Foundation Leon Lowenstein Foundation, Inc. The Maxfield Foundation Burt and Deedee McMurtry Michelson 20MM Foundation National Science Foundation The Open Society Foundations Jumee Yhu and David E. Park III Brian D. Patterson USA-International Foundation The Bill and Stephanie Sick Fund Steven L. Smith & Diana T. Go Stand Together Robin and Sandy Stuart Foundation The Stuart Family Foundation Tammy and Guillermo Treviño Valhalla Charitable Foundation White Star Education Foundation Schmidt Futures William Marsh Rice University 
+
+
+
+---PAGE_6---
+
+Study where you want, what 
+you want, when you want. 
+Access. The future of education.
+openstax.org          When you access your book in our web view, you can use our new online
+highlighting and note-taking features to create your own study guides.
+Our books are free and flexible, forever. 
+Get started at openstax.org/details/books/introduction-computer-science
+
+
+
+---PAGE_7---
+
+CON TENTS
+Preface 1
+PART1PROBLEM SOL VING AND AL GORI THMS
+Introduction to Computer Science 9 1
+Introduction 9
+1.1Computer Science 10
+1.2Computer Science acr oss the Disciplines 20
+1.3Computer Science and the Futur e of Society 25
+Chapter Re view33
+Computational Thinking and Design Reusability 39 2
+Introduction 39
+2.1Computational Thinking 40
+2.2Architecting Solutions with Adaptive Design Reuse in Mind 53
+2.3Evolving Ar chitectur es into Useable Pr oducts 73
+Chapter Re view83
+Data Structur es and Algorithms 91 3
+Introduction 91
+3.1Introduction to Data Structur es and Algorithms 91
+3.2Algorithm Design and Disco very 100
+3.3Formal Pr operties of Algorithms 107
+3.4Algorithmic Par adigms 113
+3.5Sample Algorithms b y Problem 119
+3.6Computer Science Theory 127
+Chapter Re view131
+PART2REALIZ ATIONS OF AL GORI THMS
+Linguistic Realization of Algorithms: Lo w-Le vel Pr ogramming Languages
+1454
+Introduction 145
+4.1Models of Computation 146
+4.2Building C Pr ograms 158
+4.3Parallel Pr ogramming Models 175
+4.4Applications of Pr ogramming Models 181
+Chapter Re view184
+Hardwar e Realizations of Algorithms: Computer Systems Design 195 5
+Introduction 195
+
+
+---PAGE_8---
+
+5.1Computer Systems Or ganization 196
+5.2Computer Le vels of Abstr action 200
+5.3Machine-Le vel Information Repr esentation 208
+5.4Machine-Le vel Pr ogram Repr esentation 214
+5.5Memory Hier archy 221
+5.6Processor Ar chitectur es 230
+Chapter Re view234
+Infrastructur e Abstr action Layer: Oper ating Systems 243 6
+Introduction 243
+6.1What Is an Oper ating System? 244
+6.2Fundamental OS Concepts 250
+6.3Processes and Concurr ency 262
+6.4Memory Management 272
+6.5File Systems 279
+6.6Reliability and Security 284
+Chapter Re view290
+PART3DESIGNING AND DEVEL OPING SOF TWARE SOL UTIONS
+High-Le vel Pr ogramming Languages 303 7
+Introduction 303
+7.1Programming Language Foundations 304
+7.2Programming Language Constructs 317
+7.3Alternative Pr ogramming Models 337
+7.4Programming Language Implementation 346
+Chapter Re view353
+Data Management 365 8
+Introduction 365
+8.1Data Management Focus 366
+8.2Data Management Systems 372
+8.3Relational Database Management Systems 378
+8.4Nonr elational Database Management Systems 396
+8.5Data W arehousing, Data Lakes, and Business Intelligence 403
+8.6Data Management for Shallo w and Deep Learning Applications 408
+8.7Informatics and Data Management 418
+Chapter Re view420
+Softwar e Engineering 435 9
+Introduction 435
+9.1Softwar e Engineering Fundamentals 436
+9.2Softwar e Engineering Pr ocess 446
+Access for fr ee at openstax.or g
+
+
+---PAGE_9---
+
+9.3Special T opics 474
+Chapter Re view496
+Enterprise and Solution Ar chitectur es Management 507 10
+Introduction 507
+10.1 Patterns Management 508
+10.2 Enterprise Ar chitectur e Management Fr ame works 516
+10.3 Solution Ar chitectur e Management 551
+Chapter Re view556
+PART4BUILDING MODERN END-T O-END SOL UTIONS T O BUSINESS AND SOCI AL PROBLEMS
+Web Applications De velopment 565 11
+Introduction 565
+11.1 Modern W eb Applications Ar chitectur es 566
+11.2 Sample Responsive W AD with Bootstr ap and Django 584
+11.3 Sample Responsive W AD with Bootstr ap/React and Node 610
+11.4 Sample Responsive W AD with Bootstr ap/React and Django 625
+11.5 Sample Native W AD with React Native and Node or Django 630
+11.6 Sample Ether eum Blockchain W eb 2.0/W eb 3.0 Application 643
+Chapter Re view656
+Cloud-Native Applications De velopment 665 12
+Introduction 665
+12.1 Introduction to Cloud-Native Applications 666
+12.2 Cloud-Based and Cloud-Native Applications Deplo yment T echnologies 690
+12.3 Example PaaS and FaaS Deplo yments of Cloud-Native Applications 711
+Chapter Re view750
+Hybrid Multicloud Digital Solutions De velopment 761 13
+Introduction 761
+13.1 Hybrid Multicloud Solutions and Cloud Mashups 762
+13.2 Big Cloud IaaS Mainstr eam Capabilities 766
+13.3 Big Cloud PaaS Mainstr eam Capabilities 774
+13.4 Towards Intelligent Autonomous Networked Super Systems 790
+Chapter Re view805
+PART5HUM AN-CEN TERED RESPONSIBLE COMPUTING
+Cyber Resour ces Qualities and Cyber Computing Go vernance 817 14
+Introduction 817
+14.1 Cyber Resour ces Management Fr ame works 818
+14.2 Cybersecurity Deep Dive 839
+
+
+---PAGE_10---
+
+14.3 Governing the Use of Cyber Resour ces 899
+Chapter Re view906
+Appendix A: Network Design Application of Algorithms 917 A
+Inde x923
+Access for fr ee at openstax.or g
+
+
+---PAGE_11---
+
+Preface
+About OpenStax
+OpenStax is part of Rice University , which is a 501(c)(3) nonpr ofit charitable corpor ation. As an educational
+initiative, it 's our mission to impr ove educational access and learning for e veryone. Thr ough our partnerships
+with philanthr opic or ganizations and our alliance with other educational r esour ce companies, we 're breaking
+down the most common barriers to learning. Because we belie ve that e veryone should and can have access to
+knowledge.
+About OpenStax Resour ces
+Customization
+Introduction to Computer Science is licensed under a Cr eative Commons Attribution 4.0 International (C C BY)
+license, which means that you can distribute, r emix, and build upon the content, as long as you pr ovide
+attribution to OpenStax and its content contributors.
+Because our books ar e openly licensed, you ar e free to use the entir e book or select only the sections that ar e
+most r elevant to the needs of your course. Feel fr ee to r emix the content b y assigning your students certain
+chapters and sections in your syllabus, in the or der that you pr efer. You can e ven pr ovide a dir ect link in your
+syllabus to the sections in the web vie w of your book.
+Instructors also have the option of cr eating a customized version of their OpenStax book. Visit the Instructor
+Resour ces section of your book page on OpenStax.or g for mor e information.
+Art Attribution
+InIntroduction to Computer Science, art contains attribution to its title, cr eator or rights holder , host platform,
+and license within the caption. Because the art is openly licensed, anyone may r euse the art as long as the y
+provide the same attribution to its original sour ce.
+Errata
+All OpenStax te xtbooks under go a rigor ous r eview pr ocess. Ho wever, like any pr ofessional-gr ade te xtbook,
+errors sometimes occur . In addition, the wide r ange of e vidence, standar ds, pr actices, data, and legal
+circumstances in computer science change fr equently , and portions of the te xt may become out of date. Since
+our books ar e web-based, we can make updates periodically when deemed pedagogically necessary . If you
+have a corr ection to suggest, submit it thr ough the link on your book page on OpenStax.or g. Subject matter
+experts r eview all err ata suggestions. OpenStax is committed to r emaining tr anspar ent about all updates, so
+you will also find a list of past and pending err ata changes on your book page on OpenStax.or g.
+Format
+You can access this te xtbook for fr ee in web vie w or PDF thr ough OpenStax.or g, and for a lo w cost in print. The
+web vie w is the r ecommended format because it is the most accessible—including being W CAG 2.2 AA
+compliant – and most curr ent. Print versions ar e available for individual pur chase, or the y may be or dered
+through your campus bookstor e.
+About Introduction to Computer Science
+Introduction to Computer Science provides a compr ehensive foundation in cor e computer science concepts
+and principles, aligning with the scope and sequence of most intr oductory computer science courses. The
+textbook serves as an engaging entry point for students pursuing diverse fields of study and emplo yment,
+including computer science, business, engineering, data science, social sciences, and r elated disciplines. By
+addr essing a br oad learner audience—r anging fr om computer science majors to non-majors—the book offers
+a thor ough intr oduction to computational thinking and its applications acr oss multiple domains.Preface 1
+
+
+---PAGE_12---
+
+Introduction to Computer Science is designed to be both inter active and pr actical, focusing on r eal-world
+applications that sho wcase ho w cor e computer science concepts can be used to solve comple x problems.
+Students will e xplor e foundational topics, such as algorithms, data structur es, computer systems or ganization,
+and softwar e de velopment, using an arr ay of engaging, hands-on activities. The te xtbook integr ates
+meaningful learning e xperiences thr ough chapter-based scenarios, pr oblem-solving e xercises, and pr oject-
+based assessments that encour age students to apply what the y learn in authentic conte xts.
+Featur es such as embedded coding e xercises, industry insights, and e xplor ations of emer ging technology
+trends pr ovide a holistic appr oach to learning that e xtends be yond theory . With a forwar d-looking perspective,
+Introduction to Computer Science pr epar es students to engage with advanced topics in computer science,
+such as machine learning, cybersecurity , and cloud computing, ensuring the y have a solid foundation for
+continued study and futur e professional success.
+Coverage and Scope
+The authors and contributors consulted with other educators and industry pr ofessionals fr om a r ange of
+institutions and or ganizations in or der to ensur e that Introduction to Computer Science meets the diverse
+needs of both computer science majors and non-majors. The book is structur ed into five main parts, each
+focusing on critical ar eas of the discipline:
+•Part 1: Pr oblem Solving and Algorithms This section intr oduces students to the foundations of
+computer science, focusing on computational thinking, pr oblem-solving techniques, and algorithm
+design. T opics include data structur es, formal pr operties of algorithms, and algorithmic par adigms.
+Through pr actical e xamples and e xercises, students will de velop the skills needed to construct and analyze
+algorithms and understand their applications acr oss various domains.
+•Part 2: Realizations of Algorithms In this part, students e xplor e ho w algorithms ar e realized in har dwar e
+and softwar e, starting with lo w-level pr ogramming languages and mo ving into har dwar e design and
+computer systems or ganization. Students will learn about models of computation, machine-le vel
+representation, pr ocessor ar chitectur es, and memory hier archy. This foundational understanding enables
+students to see the connections between abstr act algorithms and their physical implementations.
+•Part 3: Designing and De veloping Softwar e Solutions This section co vers the principles of softwar e
+development, high-le vel pr ogramming languages, and data management. Students will learn the
+fundamentals of softwar e engineering and gain hands-on e xperience with both r elational and non-
+relational database systems. Emphasis is placed on designing r obust softwar e solutions and managing
+comple x data structur es, ensuring students ar e well-pr epar ed for futur e roles in softwar e de velopment
+and engineering.
+•Part 4: Building Modern End-to-End Solutions to Business and Social Pr oblems Students apply their
+knowledge to design and build web and cloud-native applications. This part includes e xamples of modern
+web ar chitectur es, r esponsive design techniques, and cloud-based solutions using PaaS and FaaS
+technologies. Additionally , students will e xplor e the de velopment of hybrid multi-cloud digital solutions,
+providing them with e xperience in addr essing comple x business and social challenges using modern
+computing technologies.
+•Part 5: Human-Center ed Responsible Computing The final section delves into the ethical and societal
+implications of computing. T opics include cybersecurity , governance of cyber r esour ces, and r esponsible
+computing pr actices. Students will learn to navigate the comple xities of cybersecurity and go vernance
+while considering the br oader impacts of technology on society .
+Each cor e concept is designed to build on the pr evious one, ensuring a coher ent learning e xperience that
+provides students with a clear vie w of the field. The book’ s appr oach enables students to not only understand
+the principles of computer science but also see ho w the y can be applied to addr ess pr actical, r eal-world
+problems.2Preface
+Access for fr ee at openstax.or g
+
+
+---PAGE_13---
+
+Pedagogical Foundation and Featur es
+The Introduction to Computer Science textbook is designed to engage students thr ough a combination of
+practical, r eal-world applications and thought-pr ovoking scenarios that pr omote critical thinking and a deeper
+understanding of cor e concepts. The pedagogical appr oach is center ed on making computer science r elevant
+and accessible for students fr om diverse backgr ounds, whether the y are pursuing a degr ee in computer
+science or e xploring ho w computational thinking can be applied to their r espective fields. T o support this
+vision, the te xtbook incorpor ates se veral ke y featur es:
+•Concepts in Pr actice featur es pr esent ho w computer science concepts ar e applied in r eal-world conte xts
+by both pr ofessionals and non-pr ofessionals. Each bo x profiles personas and pr actical applications that
+demonstr ate ho w cor e topics, such as algorithms, data management, and softwar e engineering, ar e
+utilized acr oss various industries. The purpose is to inspir e students—particularly non-majors—b y
+showing them the value of computer science in solving e veryday challenges and to foster a gr eater
+appr eciation for the discipline.
+•Global Issues in T echnology featur es help students think globally about the societal impact of
+technology . These bo xes highlight ho w technology affects communities and economies ar ound the world
+and may intr oduce topics such as digital equity , envir onmental sustainability , and global data security .
+Students ar e encour aged to consider the br oader implications of technological advancements and to think
+critically about their potential to drive positive change or cr eate ne w challenges in global conte xts.
+•Industry Spotlight boxes focus on specific industry challenges and ho w technology pr ogress or
+application can help solve them. Industry Spotlight featur es intr oduce students to various sectors—such
+as healthcar e, finance, education, and law—pr oviding a glimpse into ho w computer science can drive
+inno vation and efficiency . By connecting theor etical concepts to industry-specific pr oblems, these featur es
+encour age students to e xplor e the wide-r anging applications of computer science and understand its
+value acr oss differ ent fields.
+•Link to Learning featur es pr ovide a very brief intr oduction to online r esour ces—videos, inter actives,
+collections, maps, and other engaging r esour ces that ar e pertinent to students’ e xplor ation of the topic at
+hand.
+•Technology in Everyday Life featur es connect computer science principles to students’ personal
+experiences and the world ar ound them. These bo xes explor e ho w technology intersects with daily life or
+current e vents, making computer science concepts mor e relatable and r elevant. Some featur es may
+prompt students to think cr eatively and pr opose their o wn ideas for applying computer science solutions
+to familiar scenarios.
+•Think It Thr ough scenarios pr esent students with thought-pr ovoking dilemmas or comple x problems
+related to the use of technology . Students ar e asked to r eflect on ethical questions, pr oblem-solving
+strategies, and r eal-world decision-making pr ocesses. These featur es emphasize that not all pr oblems
+have str aightforwar d answers and encour age students to weigh the pr os and cons of differ ent
+appr oaches. By navigating these scenarios, students learn to de velop judgment skills that ar e crucial in
+business and technology envir onments.
+Over all, these featur es ar e integr ated thr oughout the material to foster active learning, critical thinking, and
+an appr eciation for the pr actical applications of computer science. By connecting theory to pr actice and
+encour aging students to e xplor e real-world issues, Introduction to Computer Science provides a meaningful
+and supportive learning e xperience that equips students with the kno wledge and skills necessary for success
+in their academic and pr ofessional journe ys.
+Answers to Questions in the Book
+The end-of-chapter Re view, Conceptual Questions, Pr actice Ex ercises, Pr oblem Sets, Thought Pr ovokers, and
+Labs ar e intended for home work assignments or classr oom discussion; thus, student-facing answers ar e not
+provided in the book. Answers and sample answers ar e provided in the Instructor Answer Guide, forPreface 3
+
+
+---PAGE_14---
+
+instructors to shar e with students at their discr etion, as is standar d for such r esour ces.
+About the Author
+Senior Contributing Author
+Senior contributing author: Dr . Jean-Claude Fr anchitti
+Dr. Jean-Claude Fr anchitti is a Clinical Associate Pr ofessor of Computer Science and the Associate Dir ector of
+Graduate Studies for the CS Master ’s program in Information Systems at NYU Cour ant Institute. He earned his
+M.S. in Electrical Engineering (1985) and his M.S. and PhD . in Computer Science fr om the University of
+Color ado at Boulder (1988, 1993). He is the founder and CEO of Ar chemy , Inc., and has o ver 40 years of
+experience in a myriad of industries, and o ver 30 years of teaching and corpor ate tr aining e xperience. He held
+executive positions in lar ge US-based corpor ations and leading business technology consulting firms such as
+Computer Sciences Corpor ation. He has been involved in many lar ge business technology str ategy and
+modernization pr ojects and has a pr oven r ecor d of delivering lar ge scale business solutions. He was the
+original designer and de veloper of jcr ew.com and the suite of pr oducts no w kno wn as IBM InfoSpher e
+DataStage. He also cr eated the Agile Enterprise Ar chitectur e Management (AEAM) methodology and a
+corresponding fr ame work that ar e patented components of the Ar chemy business e volution platform. He has
+developed partnerships with many companies at Ne w York University to incubate ne w methodologies,
+transition r esear ch into business solutions, help r ecruit skilled gr aduates, and incr ease the companies’
+visibility . Dr. Franchitti has been a r eviewer member on se veral industry standar ds committees including OMG,
+ODMG, and X3H2. Dr . Franchitti taught at CU-Boulder , Denver University , Columbia University , NYU SCPS,
+befor e joining NYU Cour ant Institute in 1997. He has e xtensive e xperience with corpor ate tr aining and
+developed and deliver ed tr aining and mentoring pr ograms for the top corpor ate education pr oviders. He
+conducted r esear ch as part of se veral NSF- and D ARPA-funded r esear ch pr ograms.
+Dr. Franchitti’ s teaching and r esear ch inter ests include machine learning, artificial intelligence, data
+management systems and softwar e engineering with an emphasis on lar ge-scale softwar e architectur es and
+business solutions. He has published articles in numer ous r efereed publications including the Pr oceedings of
+Third Int. Conf . on Cooper ative Information Systems, Pr oceedings of the Sixth International W orkshop on
+Persistent Object Systems, and the 16th International Confer ence on Softwar e Engineering. Dr . Franchitti
+received an awar d for Outstanding Service fr om NYU’ s School of Continuing and Pr ofessional Studies.
+Contributing Authors
+Amal Alhosban, University of Michigan–Flint
+Mark Buckler , Grand Canyon University
+Joanna Gilberti, Ar chemy , Inc.
+Scott Gr ay, Nashua Community College
+Matthe w Hertz, University at Buffalo
+Andr ew Hur d, Empir e State University
+Kevin Lin, University of W ashington4Preface
+Access for fr ee at openstax.or g
+
+
+---PAGE_15---
+
+Sai Mukkavilli, Geor gia Southwestern State University
+Phuc (Brian) Nguyen, UC Irvine
+Shahab T ayeb, Fr esno State
+Zdeněk T roníček, T arleton State University
+Kevin W ortman, Cal State Fullerton
+Mohamed Zahr an, Ne w York University
+Reviewers
+Reni Abr aham, Houston Community College
+Shakil Akhtar , Clayton State University
+Kiavash Bahr eini, Florida International University
+Tammie Bolling, Pellissippi State Community College
+Phillip Br adfor d, UConn
+Quiana Br adshaw , Campbellsville University
+Christopher Bunton, Austin Community College
+Komal Chhibber , South Mountain Community College
+Chen-Fu Chiang, SUNY Polytechnic Institute
+Gabriel de la Cruz, North Idaho College
+Gabriel Ferr er, Hendrix College
+David Fogarty , New York University
+Yuexing Hao, Massachusetts Institute of T echnology
+Nazli Har dy, Millersville University
+Angela Heath, Baptist Health System
+Rania Hodhod, Columbus State University
+Benita Hubbar d, Southern Ne w Hampshir e University
+Sumit Jha, Florida International University
+Mohamed E. Khalefa, SUNY Old W estbury
+Steven Ko, Simon Fr aser University
+Jessica Kong, University of W ashington
+Alex Krasnok, Florida International University
+Blaise Liffick, Millersville University
+Sue McCr ory, Missouri State University
+Morgan McKie, Florida International University
+Sandeep Mitr a, SUNY Br ockport
+Mourya Nar asar eddygari, Rider UniversityPreface 5
+
+
+---PAGE_16---
+
+Saty Raghavachary , University of Southern California
+Muhammad Rahman, Clayton State University
+Amir Rahmati, Stony Br ook University
+Caryl Rahn, Florida International University
+Jerry Reed, V alencia College
+Jordan Ringenber g, University of Findlay
+Eman Saleh, University of Geor gia
+Vincent Sanche z, Florida International University
+John Schriner , Queensbor ough Community College
+Tiffanie R. Smith, Lincoln University
+Hann So, De Anza College
+Jayesh Soni, Florida International University
+Derrick Ste vens, Mohawk V alley Community College
+Kathleen T amerlano, Cuyahoga Community College
+Chintan Thakkar , Rasmussen University
+Jingnan Xie, Millersville University
+Ning Xie, Florida International University
+Additional Resour ces
+Student and Instructor Resour ces
+We have compiled additional r esour ces for both students and instructors, including Getting Started Guides, an
+instructor ’s answer guide, test bank, and image slides. Instructor r esour ces r equir e a verified instructor
+account, which you can apply for when you log in or cr eate your account on OpenStax.or g. Take advantage of
+these r esour ces to supplement your OpenStax book.
+Instructor ’s answer guide. Each component of the instructor ’s guide is designed to pr ovide maximum
+guidance for delivering the content in an inter esting and dynamic manner .
+Test bank. With hundr eds of assessment items, instructors can customize tests to support a variety of course
+objectives. The test bank includes r eview questions (multiple-choice, identification, fill-in-the-blank, true/false),
+short answer questions, and long answer questions to assess students on a variety of le vels. The test bank is
+available in W ord format.
+PowerPoint lectur e slides. The Po werPoint slides pr ovide learning objectives, images and descriptions,
+featur e focuses, and discussion questions as a starting place for instructors to build their lectur es.
+Academic Integrity
+Academic integrity builds trust, understanding, equity , and genuine learning. While students may encounter
+significant challenges in their courses and their lives, doing their o wn work and maintaining a high degr ee of
+authenticity will r esult in meaningful outcomes that will e xtend far be yond their college car eer. Faculty ,
+administr ators, r esour ce pr oviders, and students should work together to maintain a fair and positive
+experience.
+We realize that students benefit when academic integrity gr ound rules ar e established early in the course. T o6Preface
+Access for fr ee at openstax.or g
+
+
+---PAGE_17---
+
+that end, OpenStax has cr eated an inter active to aid with academic integrity discussions in your course.
+Visit our academic integrity slider (https://vie w.genial.ly/61e08a7af6db870d591078c1/inter active-image-defining-academic-integrity-
+inter active-slider) . Click and dr ag icons along the continuum to align these pr actices with your institution and course policies. Y ou
+may then include the gr aphic on your syllabus, pr esent it in your first course meeting, or cr eate a handout for students. (attribution:
+Copyright Rice University , OpenStax, under C C BY 4.0 license)
+At OpenStax we ar e also de veloping r esour ces supporting authentic learning e xperiences and assessment.
+Please visit this book’ s page for updates. For an in-depth r eview of academic integrity str ategies, we highly
+recommend visiting the International Center of Academic Integrity (ICAI) website at
+https://academicintegrity .org/(https://academicintegrity .org/).
+Community Hubs
+OpenStax partners with the Institute for the Study of Kno wledge Management in Education (ISKME) to offer
+Community Hubs on OER Commons—a platform for instructors to shar e community-cr eated r esour ces that
+support OpenStax books, fr ee of char ge. Thr ough our Community Hubs, instructors can upload their o wn
+materials or do wnload r esour ces to use in their o wn courses, including additional ancillaries, teaching
+material, multimedia, and r elevant course content. W e encour age instructors to join the hubs for the subjects
+most r elevant to your teaching and r esear ch as an opportunity both to enrich your courses and to engage with
+other faculty . To reach the Community Hubs, visit www .oercommons.or g/hubs/openstax.
+Technology partners
+As allies in making high-quality learning materials accessible, our technology partners offer optional lo w-cost
+tools that ar e integr ated with OpenStax books. T o access the technology options for your te xt, visit your book
+page on OpenStax.or g.Preface 7
+
+
+---PAGE_18---
+
+8Preface
+Access for fr ee at openstax.or g
+
+
+---PAGE_19---
+
+Figur e1.1Computing is e verywher e, affecting e veryone, for better and for worse. (cr edit: modification of " Wher eas design is
+expansive, engineering is narr owing" b y Jessie Huynh/Critically Conscious Computing, C C0)
+Chapter Outline
+1.1Computer Science
+1.2Computer Science acr oss the Disciplines
+1.3Computer Science and the Futur e of Society
+Introduction
+This te xtbook will intr oduce you to the e xciting and comple x world of computer science. In this chapter , you’ll
+review the history of computer science, learn about its use in differ ent fields, and e xplor e ho w computer
+science will impact the futur e of society . Computer science is a po werful tool, and computer scientists have
+used their vast kno wledge of technology to cr eate and implement technology that has tr ansformed societies
+around the world.
+This book will also intr oduce the computational thinking aspects of pr oblem-solving and analytical thinking
+that enable the study of algorithms, which ar e step-b y-step instructions for solving specific pr oblems or
+carrying out computations. Ther efore, this book also co vers algorithms and their r ealization via pr ogramming
+languages, computer systems ar chitectur es, networks, and oper ating systems. The book subsequently delves
+into computer science ar eas that enable the design and de velopment of softwar e solutions using high-le vel
+programming languages (i.e., coding languages designed to be mor e intuitive for humans), ar chitectur al styles
+and r elated models, data management systems, and softwar e engineering. Finally , the book demonstr ates
+how to le verage computer science r ealizations and ar eas to build modern end-to-end solutions to business
+and social pr oblems. In particular , the book focuses on modern web applications de velopment, cloud-native
+applications de velopment, and hybrid Cloud/on-pr emise digital solutions. The various chapters emphasize
+how to achie ve softwar e solution qualities such as performance and scalability . The last chapter e xplains ho w
+to secur e softwar e applications and their applications in the conte xt of various cyber thr eats. It also e xplains
+how to make the right decisions about using computers and information in society to navigate social, ethical,
+economic, and political issues that could r esult fr om the misuse of technology . To conclude this te xtbook, we ’ll
+introduce you to cybersecurity and help you understand why r esponsible computing is essential to pr omote
+Introduction t o Computer Science1
+
+
+
+---PAGE_20---
+
+ethical behavior in computer science. The book is designed to help students gr asp the full meaning of
+computer science as a tool that can help them think, build meaningful solutions to comple x problems, and
+motivate their car eers in information technology (IT).
+You’re alr eady familiar with computer science. Whene ver you use a laptop, tablet, cell phone, cr edit car d
+reader , and other technology , you inter act with items made possible b y computer science. Computer science is
+a challenging field, and the outputs of computer science offer many benefits for society . At the same time, we
+have to be cautious about ho w we use computer science to ensur e it impacts society in ethical ways. T o help
+you understand this, the ne xt section will e xplain ho w computer science came to be and discuss the field’ s
+potential.
+1.1 Computer Science
+Learning Objectives
+By the end of this section, you will be able to:
+•Discuss the history that led to the cr eation of computer science as a field
+•Define computer science
+•Assess what computer science can do, as well as what it should not do
+The field of computer science (CS) is the study of computing , which includes all phenomena r elated to
+computers, such as the Internet. With foundations in engineering and mathematics, computer science focuses
+on studying algorithms. An algorithm is a sequence of pr ecise instructions that enables computing. This
+includes components computers use to pr ocess information. By studying and applying algorithms, computer
+science cr eates applications and solutions that impact all ar eas of society . For e xample, computer science
+developed the pr ograms that enable online shopping, te xting with friends, str eaming music, and other
+technological pr ocesses.
+While computers ar e common today , the y wer en’t always this pervasive. For those whose lives have been
+shaped b y computer technology , it can sometimes seem like computer technology is ahistorical: computing
+often focuses on r apid inno vation and impr ovement, wasting no time looking back and r eflecting on the past.
+Yet the foundations of computer science defined o ver 50, and as much as 100, years ago very much shape
+what is possible with computing today .
+The Early History of Computing
+The first computing de vices wer e not at all like the computers we kno w today . The y wer e physical calculation
+devices such as the abacus , which first appear ed in many societies acr oss the world thousands of years ago.
+They allo wed people to tally , count, or add numbers ( Figur e 1.2 ). Today , abaci ar e still used in some situations,
+such as helping small childr en learn basic arithmetic, keeping scor e in games, and as a calculating tool for
+people with visual impairments. Ho wever, abaci ar e not common today because of the invention of number
+systems such as the Ar abic number system (0, 1, 2, 3, . . .), which included zer o and place values that cannot be
+computed with abaci. The concept of an algorithm was also invented ar ound this time. Algorithms use inputs
+and a finite number of steps to carry out arithmetic oper ations like addition, subtr action, multiplication, and
+division, and pr oduce outputs used in computing. T oday ’s computers still r ely on the same foundations of
+numbers, calculations, and algorithms, e xcept at the scale of billions of numbers and billions of calculations
+per second.
+To intr oduce a concr ete e xample of an algorithm, let us consider binary sear ch algorithm , which is used to
+locate a number in a sorted arr ay of integers efficiently . The algorithm oper ates b y repeatedly dividing the
+sear ch interval in half to perform the sear ch. If the number being sear ched is less than the integer in the
+middle of the interval, the interval is narr owed to the lo wer half . In the alternative, the interval is narr owed to
+the upper half . The algorithm r epeatedly checks until the number is found or the interval is empty .10 1 • Intr oduction to Computer Science
+Access for fr ee at openstax.or g
+
+
+---PAGE_21---
+
+Algorithms may sound complicated, but the y can be quite simple. For e xample, r ecipes to pr epar e food ar e
+algorithms with pr ecise dir ections for ingr edient amounts, the pr ocess to combine these, and the
+temper atures and cooking methods needed to tr ansform the combined ingr edients into a specific dish. The
+dish is the output pr oduced b y follo wing the algorithm of a r ecipe.
+Figur e1.2An abacus is one of the first calculators. (cr edit: “ Traditional Chinese abacus illustr ating the suspended bead use ” by
+Jccsvq/Wikimedia Commons, C C0)
+The ne xt major de velopment in the e volution of computing occurr ed in 1614 when John Napier , a Scottish
+mathematician, de veloped logarithms , which e xpress e xponents b y denoting the po wer that a number must
+be raised to obtain another value. Logarithms pr ovided a shortcut for making tedious calculations and became
+the foundation for multiple analog calculating machines invented during the 1600s.
+Scientists continued to e xplor e differ ent ways to speed up or automate calculations. In the 1820s, English
+mathematician Charles Babbage invented the Differ ence Engine with the goal of pr eventing human err ors in
+manual calculations. The Differ ence Engine pr ovided a means to automate the calculations of polynomial
+functions and astr onomical calculations.
+Babbage follo wed the Differ ence Engine with his invention of the Analytical Engine . With assistance fr om Ada
+Lovelace, the Analytical Engine was pr ogram-contr olled and included featur es like an integr ated memory and
+an arithmetic logic unit. Lo velace used punched car ds to cr eate sequencing instructions that could be r ead b y
+the Analytical Engine to automatically perform any calculation included in the pr ogramming code. With her
+work on the Analytical Engine, Lo velace became the world’ s first computer pr ogrammer .
+The ne xt major de velopment in computing occurr ed in the late 1800s when Herman Hollerith, an emplo yee of
+the U .S. Census Office, de veloped a machine that could punch car ds and count them. In 1890, Hollerith ’s
+invention was used to tabulate and pr epar e statistics for the U .S. census.
+By the end of the 1800s and leading into the early 1900s, calculators, adding machines, type writers, and
+related machines became mor e commonplace, setting the stage for the invention of the computer . In the
+1940s, multiple computers became available, including IBM’ s Harvar d Mark 1. These wer e the for erunners to
+the advent of the digital computer in the 1950s, which changed e verything and e volved into the computers
+and r elated technology we have today .
+Around this time, computer science emer ged as an academic discipline r ooted in the principles of
+mathematics, situated primarily in elite institutions, and funded b y demand fr om the military for use in missile
+guidance systems, airplanes, and other military applications. As computers could e xecute pr ograms faster
+than humans, computer science r eplaced human-po wered calculation with computer-po wered pr oblem-
+solving methods. In this way , the earliest academic computer scientists envisioned computer science as a
+discipline that was far mor e intellectual and cognitive compar ed to the manual calculation work that pr eceded
+it.1.1 • Computer Science 11
+
+
+---PAGE_22---
+
+Richar d Bellman was a significant contributor to this effort. A mathematics pr ofessor at Princeton and later at
+Stanfor d in the 1940s, Bellman later went to work for the Rand Corpor ation, wher e he studied the theory of
+multistage decision pr ocesses. In 1953, Bellman invented dynamic pr ogramming ,1which is a mathematical
+optimization methodology and a technique for computer pr ogramming. With dynamic pr ogramming, comple x
+problems ar e divided into mor e manageable subpr oblems. Each subpr oblem is solved, and the r esults ar e
+stored, ultimately r esulting in a solution to the o verall comple x problem.2With this appr oach, Bellman helped
+revolutionize computer pr ogramming and enable computer science to become a r obust field.
+What Is Computer Science?
+The term computer science was popularized b y Geor ge E. Forsythe in 1961. A mathematician who founded
+Stanfor d University ’s computer science department, Forsythe defined computer science as “the theory of
+programming, numerical analysis, data pr ocessing, and the design of computer systems.” He also ar gued that
+computer science was distinguished fr om other disciplines b y the emphasis on algorithms, which ar e essential
+for effective computer pr ogramming.3
+Computer science is not only about the study of ho w computers work, but also e verything surr ounding
+computers, including the people who design computers, the people who write pr ograms that run on
+computers, the people who test the pr ograms to ensur e corr ectness, and the people who ar e dir ectly and
+indir ectly affected b y computers. In this way , computer science is as much about people and ho w the y work
+with computers as it is about just computers.
+Not e veryone agr ees with this definition. Some people ar gue that computer science is mor e about computers
+or softwar e than the people it affects. Ho wever, even if we wer e to study just the “things” of computer science,
+the people ar e still ther e. When someone designs a computer system, the y are thinking about what kinds of
+programs people might want to run. T ypically , effort is made to design the computer system so it is mor e
+efficient at running certain kinds of pr ograms. A computer optimized for calculating missile tr ajectories, for
+example, won ’t be optimized for running social media apps.
+Many computing inno vations wer e initially de veloped for military r esear ch and communication purposes,
+including the pr edecessor to the Internet, the ARPANET (Figur e 1.3 ).
+1S. Golomb, “Richar d E. Bellman 1920–1984,” n.d. https://www .nae.edu/189177/RICHARD-E-BELLMAN-19201984
+2Geeks for Geeks, “Dynamic Pr ogramming or DP ,” 2024. https://www .geeksfor geeks.or g/dynamic-pr ogramming/
+3D. E. Knuth, “Geor ge Forsythe and the De velopment of Computer Science,” Communications of the A CM, vol. 15, no.8, pp.
+722–723. 1972. https://dl.acm.or g/doi/pdf/10.1145/361532.36153812 1 • Intr oduction to Computer Science
+Access for fr ee at openstax.or g
+
+
+---PAGE_23---
+
+Figur e1.3The ARP ANET , circa 1974, was an early pr edecessor to the Internet. It allo wed computers at Pentagon-funded r esear ch
+facilities to communicate o ver phone lines. (cr edit: modification of " Arpanet 1974" b y Yngvar/Wikipedia, Public Domain)
+What Is a Computer?
+While computer science is about much mor e than just computers, it helps to kno w a bit mor e about computers
+because the y are an important component of computer science. All computers ar e made of physical, r eal-
+world material that we r efer to as hardwar e. Har dwar e—which has four components, including pr ocessor ,
+memory , network, and stor age—is the computer component that enables computations. The processor can
+be regar ded as the computer ’s “br ain,” as it follo ws instructions fr om algorithms and pr ocesses data. The
+memory is a means of addr essing information in a computer b y storing it in consistent locations, while the
+network refers to the various technological de vices that ar e connected and shar e information. The har dwar e
+and physical components of a computer that permanently house a computer ’s data ar e called stor age.
+One way to understand computers is fr om a har dwar e perspective: computers le verage digital electr onics and
+the physics of materials used to de velop tr ansistors. For e xample, many of today ’s computers r ely on the
+physical pr operties of a brittle, crystalline metalloid called silicon, which makes it suitable for r epresenting
+information. The batteries that po wer many of today ’s smartphones and mobile de vices r ely on lithium, a soft,
+silvery metal mostly harvested fr om miner als in Austr alia, Zimbab we, and Br azil, as well as fr om continental
+brine deposits in Chile, Ar gentina, and Bolivia. Computer engineers combine these substances to build
+circuitry and information pathways at the micr oscopic scale to form the physical basis for modern computers.
+However, the physical basis of computers was not always silicon. The Electr onic Numerical Integr ator and
+Computer (ENIA C) was completed in 1945, making it one of the earliest digital computers. The ENIA C oper ated
+on differ ent physical principles. Instead of silicon, the ENIA C used the technology of a vacuum tube , a physical
+device like a light bulb that was used as memory in early digital computers. When the “light ” in the vacuum
+tube is off , the vacuum tube r epresents the number 0. When the “light ” is on, the vacuum tube r epresents the
+number 1. When thousands of vacuum tubes ar e combined in a logical way , we suddenly have memory . The
+ENIA C is notable in computer history because it was the first gener al-purpose computer , meaning that it could
+run not just a single pr ogram but r ather any pr ogram specified b y a pr ogrammer . The ENIA C was often run
+and pr ogrammed b y women pr ogrammers ( Figur e 1.4 ). Despite its age and differ ences in har dwar e properties,
+it shar es a fundamental and surprising similarity with modern computers. Anything that can be computed on1.1 • Computer Science 13
+
+
+---PAGE_24---
+
+today ’s computers can also be computed b y the ENIA C given the right cir cumstances—just trillions of times
+more slo wly.
+Figur e1.4This image depicts women pr ogrammers holding boar ds used in computers such as the ENIA C, many of which wer e
+designed e xpressly for ballistics and or dinance guidance r esear ch. T oday , these r oom-size computers can be r eproduced at a liter ally
+micr oscopic scale—basically invisible to the human e ye. (cr edit: modification of " Women holding parts of the first four Army
+computers" b y U.S. Army/Wikimedia Commons, Public Domain)
+How is this possible? The algorithmic principles that determine ho w results ar e computed makes up softwar e.
+Almost all computers, fr om the ENIA C to today ’s computers, ar e consider edTuring-complete (or
+Computationally Universal, as opposed to specialized computing de vices such as scientific calculators) because
+they shar e the same fundamental model for computing r esults and e very computer has the ability to run any
+algorithm . Alan Mathison T uring was an English mathematician who was highly influential in the de velopment
+of theor etical computer science, which focuses on the mathematical pr ocesses behind softwar e, and pr ovided
+a formalization of the concepts of algorithm and computation with the T uring machine. A T uring-complete
+computer stor es data in memory (either using vacuum tubes or silicon) and manipulates that data accor ding
+to a computer pr ogram, which is an algorithm that can be run on a computer . These pr ograms ar e
+represented using symbols and instructions written in a programming language consisting of symbols and
+instructions that can be interpr eted b y the computer . Programs ar e also stor ed in memory , which allo ws
+programmers to modify and impr ove pr ograms b y changing the instructions.
+While both har dwar e and softwar e are important to the pr actical oper ation of computers, computer science ’s
+historical r oots in mathematics also emphasize a thir d perspective. Wher eas softwar e focuses on the pr ogram
+details for solving pr oblems with computers, theor etical computer science focuses on the mathematical
+processes behind softwar e. The idea of T uring-completeness is a foundational concept in theor etical computer
+science, which considers ho w computers in gener al—not just the ENIA Cor today ’s computers, but e ven
+tomorr ow’s computers that we haven ’t yet invented—can solve pr oblems. This theor etical perspective e xpands
+computer science kno wledge b y contributing ideas about (1) whether a pr oblem can be computed b y a T uring-
+complete computer at all, (2) ho w that pr oblem might be computed using an algorithm, and (3) ho w quickly or
+efficiently a computer can run such an algorithm. The answers to these questions suggest the limits of what
+we can achie ve with computers fr om a technical perspective: Using mathematical ideas, is it possible to use a
+computer to compute all pr oblems? If the answer to a pr oblem is yes, ho w much of a computing r esour ce is
+needed to get the answer?
+Clearly both humans and computers have their str engths and limitations. An e xample of a pr oblem that
+humans can solve but computers struggle with is interpr eting subtle emotions or making mor al judgments in
+comple x social situations. While computers can pr ocess data and r ecognize patterns, the y cannot fully
+understand the nuances of human emotions or ethics, which often involve conte xt, empathy , and e xperience.14 1 • Intr oduction to Computer Science
+Access for fr ee at openstax.or g
+
+
+---PAGE_25---
+
+On the flip side, ther e are tasks that neither computers nor humans can perform, such as accur ately pr edicting
+chaotic systems like long-term weather patterns. Despite advancements in artificial intelligence (AI) ,
+computer functions that perform tasks, such as visual per ception and decision-making pr ocesses that usually
+are performed b y human intelligence, these pr oblems r emain be yond our collective r each due to the inher ent
+unpr edictability and comple xity of certain natur al systems.
+Theor etical computer science is often emphasized in under graduate computer science pr ograms because
+academic computer science emer ged fr om mathematics, often to the detriment of perspectives that center on
+the social and technical values embodied b y applications of computer technology . These perspectives,
+however, are gradually changing. Just as the design of ARPANET shaped the design of the Internet, computer
+scientists ar e also learning that the physical aspects of computer hardwar edetermine what can be efficiently
+computed. For e xample, many of today ’s artificial intelligence technologies r ely on highly specialized computer
+hardwar e that is fundamentally differ ent at the physical le vel compar ed to the gener al-purpose pr ogrammable
+silicon that has been the tr aditional focus of computer science. Or ganizations that de velop human-computer
+inter action (HCI) , a subfield of computer science that emphasizes the social aspects of computation, no w host
+annual confer ences that bring together thousands of r esear chers in academia and pr ofessionals in the
+industry . Computer science education is another subfield that emphasizes the cognitive, social, and communal
+aspects of learning computer science. Although these human-center ed subfields ar e not yet in e very computer
+science department, their incr easing r epresentation r eflects computer scientists’ gr owing desir e to serve not
+only mor e engaged students, but also a mor e engaged public in making sense of the values of computer
+technologies.
+The Capabilities and Limitations of Computer Science
+Computers can be understood as sour ces, tools, and opportunities for changing social conditions. Many
+people have used computer science to achie ve diverse goals be yond this dominant vision for computer
+science. For e xample, consider computers in education.
+Around the same time that the ARP ANET began de velopment in the late 1960s, W ally Feurzeig, Se ymour
+Papert, and Cynthia Solomon designed the L OGO programming language to enable ne w kinds of computer-
+mediated e xpression and communication. Compar ed to contempor ary pr ogramming languages such as
+FORTRAN (FORmula TRANslation System) that emphasized computation to ward scientific and engineering
+applications, L OGO is well kno wn for its use of turtle gr aphics, wher eby programs wer e used to contr ol the
+actions of a digital turtle using instructions such as mo ving forwar d some number of units and turning left or
+right some number of degr ees. Papert ar gued that this turtle pr ogramming enabled body-syntonic r easoning ,
+a kind of e xperience that could help students mor e effectively learn concepts in mathematics such as angles,
+distance, and geometric shapes b y instructing the turtle to dr aw them, and physics b y constructing their o wn
+understandings via r easoning thr ough the physical motion of turtle pr ograms b y sho wing concepts of velocity ,
+repeated commands to mo ve forwar d the same amount; acceler ation, b y making the turtle mo ve forwar d in
+increasing amounts; and e ven friction, b y having the turtle slo w do wn b y mo ving forwar d by decr easing
+amounts. In this way , computers could not only be used to further education in computer science , but also
+offer ne w, mor e dynamic ways to learn other subjects. Papert ’s ideas have been e xpanded be yond the r ealm of
+mathematics and physics to ar eas such as the social sciences, wher e inter active data visualization can help
+students identify inter esting corr elations and patterns that pr ecipitated social change and turning points in
+history while also learning ne w data fluencies and the limits of data-based appr oaches.4
+Yet despite these r oots in aspir ations for computers as a medium for learning anything and e verything, the
+study of computer science education emer ged in the 1970s as a field narr owly concerned with pr oducing mor e
+effective softwar e engineers. Higher-education computer science faculty , motivated b y the demand for
+4B. Naimipour , M. Guzdial, and T . Shr einer . 2019. Helping Social Studies T eachers to Design Learning Experiences Ar ound Data:
+Participatory Design for Ne w Teacher-Centric Pr ogramming Languages. In Proceedings of the 2019 A CM Confer ence on International
+Computing Education Resear ch (ICER '19) . Association for Computing Machinery , New York, NY , USA, 313. DOI: https://doi.or g/
+10.1145/3291279.33412111.1 • Computer Science 15
+
+
+---PAGE_26---
+
+softwar e engineers, designed their computer science curricula to teach the concepts that early computer
+companies such as IBM desper ately needed. These courses had an emphasis on efficiency , performance, and
+scalability , because a university computer science education was only intended to pr oduce softwar e engineers.
+We live with the consequences of this design e ven today: the structur e of this te xtbook inherits the bor ders
+between concepts originally imagined in the 1970s when university computer science education was only
+intended to pr epar e students for softwar e de velopment jobs. W e no w kno w that ther e are many mor e roles for
+computer scientists to play in society—not only softwar e engineers, but also data analysts, pr oduct managers,
+entrepreneurs, political advisors or politicians, envir onmental engineers, social activists, and scientists acr oss
+every field fr om accounting to zoology .
+Although the r ole of computers e xpanded with the intr oduction of the Internet in the late 1990s, Papert ’s
+vision for computation as a learning medium has been challenging to implement, at least partly because of
+funding constr aints. But as computers e volve, primary and secondary education in the United States is striving
+for ways to help teachers use computers to mor e effectively teach all things—not just computers for their o wn
+sake, but using computers to learn e verything.
+Computers and Racial Justice
+Our histories so far have center ed the inter ests of White American men in computer science. But ther e are also
+countless untold, mar ginalized histories of people of other backgr ounds, r aces, ethnicities, and genders in
+computing . The book and mo vieHidden Figur esshar es the stories of important Black women who wer e not
+only human computers, but also some of the first computer scientists for the early digital computers that
+powered human spaceflight at NASA ( Figur e 1.5 ).
+Figur e1.5Katherine Johnson, a Black computer scientist, r ecalculated the computations done b y early digital computers for space
+flight planning at NASA. Her contributions wer e portr ayed in the book and mo vieHidden Figur es. (credit: “Katherine Johnson at
+NASA, in 1966” b y NASA/Wikimedia Commons, Public Domain)16 1 • Intr oduction to Computer Science
+Access for fr ee at openstax.or g
+
+
+---PAGE_27---
+
+In one chapter of Black Softwar e, Charlton McIlwain shar es stories fr om “ The V anguar d” of Black men and
+women who made a mark on computer science in its early years fr om the 1950s thr ough the 1990s thr ough
+the rise of personal computing and the Internet, but whose histories have lar gely been er ased b y the
+dominant Silicon V alley narr atives. Their accomplishments include leading computer stor es and de veloping
+early Internet social media platforms, ne ws, and blog websites. For e xample, Ro y L. Clay Sr ., a member of the
+Silicon V alley Engineering Hall of Fame, helped He wlett-Packar d de velop its first computer lab and cr eate the
+company ’s first computers. Later , Clay pr ovided information to ventur e capitalists that motivated them to
+invest in start-ups such as Intel and Compaq.5In another e xample, Mark Dean was an engineer for IBM whose
+work was instrumental in helping IBM de velop the Industry Standar d Architectur e (ISA) bus, which cr eated a
+method of connecting a computer ’sprocessor with other components and enabling them to communicate.
+This led to the cr eation of PCs, with Dean o wning thr ee of the nine patents used to cr eate the original PC.6
+Yet their efforts wer e often hamper ed b y the way that computer science failed to center , or e ven
+accommodate, Black people. Historically , American Indians and Hispanic people did not have the same access
+as even Black Americans to computers and higher education. Kamal Al-Mansour , a technical contr act
+negotiator at the NASA Jet Pr opulsion Lab, worked on space pr ojects while Ronald Reagan was pr esident. He
+recounts:
+“It was conflicting . . . doing a gig . . . supporting missiles in the sky , (while) trying to find my o wn identity and
+cultur e . . . JPL was some what hostile . . . and I would come home each day [thinking] What did I accomplish
+that benefited people like me? And the answer e very day would be ‘Nothing.’”7
+Al-Mansour would go on to start a ne w company , AfroLink, finding purpose in cr eating softwar ethat center ed
+on Black and African history and cultur e. This story of computer technologies in service of African American
+communities is r eflected in the cr eation of the Afr onet (an early social media for connecting Black
+technologists) and the NetNoir (a website that sought to popularize Black cultur e). These e xamples serve as
+early indicators of the ways that Black technologists invented computer technologies for Black people in the
+United States. Y etBlack Softwar ealso r aises challenging political implications of the historical e xclusion of
+Black technologists. Black cultur e on the Internet has gr eatly influenced mainstr eam media and cultur e in the
+United States, but these Black cultur al pr oducts ar e ultimately driving attention and mone y to dominant
+platforms such as X and TikT ok rather than those that dir ectly benefit Black people, content cr eators, and
+entrepreneurs. Computer technologies risk r eproducing social inequities thr ough the ways in which the y
+distribute benefits and harms.
+The digital divide has emer ged as a significant issue, as many aspects of society -- including education,
+emplo yment, and social mobility -- become tied to computing, computer science, and connectivity . The divide
+refers to the une ven and unequal access and distribution of technology acr oss populations fr om differ ent
+geogr aphies, socioeconomic statuses, r aces, ethnicities, and other differ entiators. While technological access
+gener ally impr oves o ver time, communities within the United States and ar ound the world have differ ent le vels
+of access to high-speed Internet, cell to wers, and functioning school computers. Unr eliable electricity can also
+play a significant r ole in computer and Internet usage. And be yond systemic infr astructur e-based differ ences,
+individual pr oduct or service access can cr eate a divide within communities. For e xample, if po werful AI-based
+sear ch and optimization tools ar e only accessible thr ough high-priced subscriptions, specific populations can
+be limited in benefiting fr om those tools.
+5J. Dreyfuss, “Blacks in Silicon V alley,” 2011. https://www .ther oot.com/blacks-in-silicon-valle y-1790868140
+6IBMers, “Mark Dean,” n.d. https://www .ibm.com/history/mark-dean
+7C. D. McIlwain, (2019). Black softwar e: The Internet and r acial justice, fr om the Afr oNet to Black Lives Matter , New York: Oxfor d
+University Pr ess.1.1 • Computer Science 17
+
+
+---PAGE_28---
+
+GLOBAL ISSUES IN TECHNOL OGY
+H-1B Visas Addr ess W orker Shor tages
+Accor ding to the U .S. Bur eau of Labor Statistics (BLS), b y 2033, the number of jobs available for computer
+and information r esear ch scientists is e xpected to incr ease b y 26%. This is much faster job gr owth than the
+aver age e xpected in total for all occupations. BLS pr edicts that this will r esult in about 3,400 job openings
+per year in technology , including computer science.8
+To fill some of these jobs, U .S. emplo yers likely will continue to r ely on H-1B visas. This visa enables
+emplo yers to r ecruit well-educated pr ofessionals fr om other countries. These pr ofessionals tempor arily
+reside in the United States and work in specialty occupations, like computer science, that r equir e a
+minimum education of a bachelor ’s degr ee or its equivalent.9To participate in the visa pr ogram, emplo yers
+must r egister and file a petition to hir e H-1B visa holders. Each year , the U .S. Citizenship and Immigr ation
+Services accepts applications fr om individuals fr om other countries who compete for a pool of 65,000 visa
+numbers, as well as an additional pool of 20,000 master ’s exemption visa numbers awar ded that year and
+valid for a period of thr ee years. At the end of thr ee years, emplo yers can petition to have each worker ’s
+visa e xtended for a period of thr ee additional years.10This pr ogram helps U .S. emplo yers fill vacancies in
+many fields, including computer science while pr oviding job opportunities for highly skilled workers ar ound
+the world.
+Computers and Global De velopment
+Computer technology , like any other cutting-edge technology , changes the balance of po wer in society . But
+access to ne w technologies is r arely e ver equal. Computer science has impr oved the quality of life for many
+people who have access to computer technology and the means of contr olling it to serve their inter ests. But
+for e veryone else in the world, particularly people living in the Global South, computer technologies need
+conte xt-sensitive designs to meet their needs. In the 1990s, for instance, consumer access to the Internet was
+primarily based on “ dial-up ” systems that r an on top of public telephone network systems. Y et many parts of
+the world, e ven today , lack telephone co verage, let alone Internet connectivity . Resear ch in computers for
+global de velopment aims to impr ove the quality of life for people all o ver the world b y designing computer
+solutions for lo w-income and underserved populations acr oss the world—not just those living in the wealthiest
+countries.
+Computer technologies for global de velopment r equir e designing ar ound unique r esour ce constr aints such as
+a lack of r eliable po wer, limited or none xistent Internet connectivity , and lo w liter acy. Computer scientists
+emplo y a variety of methods dr awing fr om the social sciences to pr oduce effective solutions. Ho wever,
+designing for diverse communities is difficult, particularly when the designers have little dir ect e xperience with
+the people the y wish to serve. In The Charisma Machine , Mor gan Ames criticizes the One Laptop Per Child
+(OLPC) pr oject, a nonpr ofit initiative announced in 2005 b y the Massachusetts Institute of T echnology Media
+Lab. The pr oject attempted to bring computer technology in the form of small, stur dy, and cheap laptops that
+were po wered b y a hand cr ank to childr en in the Global South. Based on her fieldwork in Par aguay , Ames
+argues that the pr oject failed to achie ve its goals for a variety of r easons, such as electricity infr astructur e
+problems, hardwar ereliability issues, softwar efrustr ations, and a lack of curricular materials. Ames ar gues
+that “ charismatic technologies ar e deceptive: the y make both technological adoption and social change appear
+straightforwar d instead of as a difficult pr ocess fr aught with choices and politics.” When the computers did
+8U.S. Bur eau of Labor Statistics, “Computer and Information Resear ch Scientists: Job Outlook,” 2024. https://www .bls.go v/ooh/
+computer-and-information-technology/computer-and-information-r esear ch-scientists.htm#tab-6
+9U.S. Citizenship and Immigr ation Services, “H-1B Specialty Occupations,” 2024. https://www .uscis.go v/working-in-the-united-
+states/h-1b-specialty-occupations
+10American Immigr ation Council, “ The H-1B Visa Pr ogram and Its Impact on the U .S. Economy ,” 2024.
+https://www .americanimmigr ationcouncil.or g/resear ch/h1b-visa-pr ogram-fact-sheet18 1 • Intr oduction to Computer Science
+Access for fr ee at openstax.or g
+
+
+---PAGE_29---
+
+work, OLPC’ s vision for education ne ver truly materialized because childr en often used the computers for their
+own entertainment r ather than the learning e xperiences the designers intended. Though Ames’ s account of
+the OLPC pr oject ( Figur e 1.6 ) itself has been criticized for pr esenting an o versimplified narr ative, it still
+represents a valuable ar gument for the risks and potential pitfalls associated with designing technologies for
+global de velopment: technology does not act on its o wn but is embedded in a complicated social conte xt and
+history .
+Figur e1.6In 2005, MIT’ s Media Lab started the OLPC initiative to bring laptops to childr en in the Global South. An une xpected
+outcome the y disco vered was that designing technologies for global communities is not as str aightforwar d as designers may initially
+belie ve. (cr edit: "One Laptop per Child" b y OLE Nepal Co ver/Flickr , CC BY 2.0)
+THINK I T THROUGH
+Internet Commer ce
+Many pr oducts and companies offer services or pr oducts o ver the Internet. While online shopping pr ovides
+additional sales opportunities for businesses, while offering consumers a convenient shopping option, it is
+not without risks. For e xample, online businesses and their shoppers may be victims of data br eaches and
+identity theft. Other risks include fake r eviews that motivate consumers to make a pur chase, phishing that
+leads to hacking, and fake online stor es that take consumers’ mone y without delivering a pr oduct. What can
+we do to mitigate the risks and dangers of online shopping?
+Addr essing these risks is not as simple as pr acticing humility and including communities in the design pr ocess.
+Many challenges in computing for global de velopment ar e sociopolitical or technopolitical r ather than pur ely
+technical. For e xample, carrying out a pilot test to e valuate the effectiveness of a design can appear as
+favoritism to ward the pilot gr oup participants. These issues and social tensions ar e especially e xacerbated in
+the Global South, wher e the legacies of imperialism and r acial hier archies continue to pr oduce or e xpand
+social inequities and injustices.
+The identities of people cr eating computer technologies for global de velopment ar e ultimately just as
+important as the technologies the y create. In Design Justice , Sasha Costanza-Chock r eiter ates the call for
+computer scientists to “build with, not for ,” the communities the y wish to impr ove. In this way ,Design Justice
+seeks to addr ess the social justice tensions r aised when asking the question, “ Who does technology ultimately
+benefit?” b y centering the ingenuity of the mar ginalized “ user ” rather than the dominant “ designer .”1.1 • Computer Science 19
+
+
+---PAGE_30---
+
+In some cases, under developed countries can quickly catch up without spending the mone y that was invested
+to de velop the original technologies. For e xample, we can set up ad hoc networks quickly today and at a
+portion of the cost in Middle Eastern and African countries using technology that was de veloped (at a high
+cost) in the United States and Eur ope o ver the past se veral decades. This means that sometimes, pr ogress in
+one part of the world can be shar ed with another part of the world, enabling that ar ea to quickly pr ogress and
+advance technologically .
+LINK T O LEARNING
+The Design Justice Network (https://openstax.or g/r/76DesignJust) is an or ganization that aims to advance
+the principles of design justice and to include people who ar e mar ginalized in the technology design
+process.
+1.2 Computer Science acr oss the Disciplines
+Learning Objectives
+By the end of this section, you will be able to:
+•Differ entiate between disco very and invention
+•Describe ho w science, mathematics, and engineering each play a r ole in computer science
+•Discuss ho w data science, computational science, and information science each r elate to computer
+science
+•Explain why the various ar eas of computer science ar e syner gistic
+Computer science is an incr edibly diverse field not because of what it can achie ve on its o wn but because of
+how it contributes to e very other field of human kno wledge and e xpertise. Fr om its early days, it was
+understood that ther e would be cr oss-collabor ation between computer scientists and colleagues in other
+disciplines. T oday , almost all modern technologies either depend on computer technologies or benefit
+significantly fr om them. Computer technologies and the study of computer science have r eshaped almost all
+facets of life today for e veryone.
+Data Science
+Across business, financial, go vernmental, scientific, and nonpr ofit workplaces, millions of people ar e
+programming, and most of the time, the y don ’t even kno w it! A spreadsheet is an e xample of a data-centric
+programming envir onment wher e data is or ganized into cells in a table. Instead of pr esenting pr ograms as
+primarily about algorithms, spr eadsheets pr esent pr ograms as primarily about data. Spr eadsheets ar e often
+used for data analysis by offering a way to or ganize, shar e, and communicate ideas about data. Spr eadsheets
+are uniquely effective and accessible because the y allo w for the visual or ganization of data in whiche ver
+structur e makes the most sense to the user . Instead of hiding data behind code, spr eadsheets make data as
+transpar ent and up to date as possible.
+Although spr eadsheets make computation accessible for millions of people acr oss the world, the y have se veral
+shortcomings. Unless limits ar e remo ved, many popular spr eadsheet softwar eproducts such as Micr osoft
+Excel may have a limitation to the number of r ows of data the y can stor e that is less than the data of modern
+computers. One such e xample occurr ed in October 2020 when Public Health England failed to r eport 15,841
+positive cases of C OVID-19 in the United Kingdom due to mismanaged r ow limits in the spr eadsheet used. This
+shortcoming attests not only to the technical limit on the number of r ows supported b y spr eadsheets, but also
+to the design limitations of softwar e that fails to communicate data loss, irr egularities, or err ors to users.
+Errors in spr eadsheet softwar e data entry can often go unnoticed because spr eadsheets do not enfor ce data
+types. Cells can contain any content: numbers, curr encies, names, per centages, labels, and legends. The20 1 • Intr oduction to Computer Science
+Access for fr ee at openstax.or g
+
+
+---PAGE_31---
+
+meaning of a cell is determined lar gely b y the user r ather than the softwar e. Spr eadsheets ar e an e xpressive
+and accessible technology for data analysis, but this cr eative po wer that spr eadsheets affor d to users is the
+very same po wer that limits spr eadsheets as a data management and lar ge-scale data analysis tool. The mor e
+data and the mor e people involved in a spr eadsheet, the gr eater the potential for spr eadsheet pr oblems.
+The inter disciplinary field that applies computing to managing data and e xtracting information fr om data is
+called data science . Data scientists ar e practitioners who combine computing and data analysis skills with the
+domain kno wledge specific to their field or business. The demand for data scientists is becoming incr easingly
+important as mor e and mor e resear ch and business conte xts involve analyzing big data , or very lar ge datasets
+that ar e not easily pr ocessed using spr eadsheets. These datasets often involve high-volume measur ements of
+user inter actions on the Internet at a very fine gr ain, such as tr acking a customer ’s web br owser history acr oss
+an online stor efront. Data scientists can then analyze br owser patterns using machine learning methods in
+order to r ecommend r elated pr oducts, tar get advertisements to specific customers o ver social media, and
+reengage customers o ver email or other means. Machine learning (ML) is a subset of artificial intelligence that
+relies on algorithms and data to make it possible for artificial intelligence to learn, actually mimicking the way
+humans learn. For e xample, ML is used to identify fr audulent versus legitimate banking tr ansactions. Once a
+computer learns ho w to distinguish fr audulent tr ansactions, it can be alert and call attention to suspicious
+banking activity .
+GLOBAL ISSUES IN TECHNOL OGY
+Targeted Adv ertising
+Although data scientists can pr oduce immense value for business and r esear ch alike, their work also r aises
+significant social concerns. For e xample, web br owser history tr acking enables companies to tar get
+advertising of pr oducts to people and also allo ws for tar geting of political advertisements. In Antisocial
+Media , Siva V aidhyanathan ar gues that the “impact of Facebook on democr acy is corr osive [because
+political campaigns] can issue small, cheap advertisements via platforms like Facebook and Instagr am that
+may tar get “ groups as small as twenty , and then disappear , so the y are ne ver e xamined or debated.” This
+undermines the pr ocess of discussions among voters in democr acies like the United States, as well as
+countries like Germany , United Kingdom, and Spain, which spent the most on tar geted political advertising
+on Facebook in the spring of 2019.11Given their lack of tr anspar ency , such ads ar e a questionable pr actice.
+Another inter esting topic worth mentioning her e is tar geted advertising to ward childr en.12It is important
+to consider the ethical implications of using the data collected thr ough tr acking, especially when it comes to
+targeting at-risk populations. It r aises questions about the accountability of platforms and advertisers in
+safeguar ding users’ rights and ensuring tr anspar ency in ho w data is used for these purposes.
+Computational Science
+Beyond data science ,computer science can also fundamentally change ho w science is r esear ched and
+developed. The field of computational science refers to the application of computing concepts and
+technologies to advance scientific r esear ch and pr actical applications of scientific kno wledge in a wide r ange of
+fields, including civil engineering, finance, and medicine (among many others). For e xample, algorithms and
+computer softwar eplay a ke y role in enabling numerical weather pr ediction (Figur e 1.7 ) or the use of
+mathematical models to for ecast weather based on curr ent conditions in or der to assist peoples’ e veryday
+lives and contribute to our understanding of the climate models, climate changes, and climate catastr ophes.
+These algorithms may r ely on a lar ge amount of computer hardwar epower that might not be available in a
+11Statista, “Eur opean Elections: Countries that spent the most on tar geted political advertising on Facebook fr om Mar ch 1 to May
+26, 2019*,” 2019. https://www .statista.com/statistics/1037329/tar geted-political-ad-spend-on-facebook-b y-eu-countries/
+12Maya Br ownstein. Harvar d study is first to estimate annual ad r evenue attributable to young users of these platforms. January 2,
+2024. https://ne ws.harvar d.edu/gazette/story/2024/01/social-media-platforms-make-11b-in-ad-r evenue-fr om-u-s-teens/1.2 • Computer Science acr oss the Disciplines 21
+
+
+---PAGE_32---
+
+single system, so the work may need to be distributed acr oss many computers. Computational science studies
+methods for r ealizing these algorithms and computer softwar e.
+Figur e1.7Meteor ologists collect data fr om a variety of sour ces and use the data, algorithms, and computers to pr edict the weather .
+(data sour ce: Climate For ecast System, National Centers for Envir onmental Information, National Oceanic and Atmospheric
+Administr ation, https://www .ncei.noaa.go v/products/weather-climate-models/climate-for ecast-system; cr edit: modification of "CFSR
+Atmospheric Pr ecipitable W ater" by NO AA/ncei.noaa.go v, Public Domain)
+INDUSTR Y SPO TLIGH T
+Computer Science and Climate Change
+Computer science fights climate change and limits the impacts of climate catastr ophes b y enabling
+technologies for decarbonization thr ough po wer consumption optimization and advancing r enewable
+ener gy sour ces. Numerical weather for ecasting not only supports our e veryday lives but also helps climate
+scientists determine the pr ecise locations for wind turbines and simulate ho w the y should be designed to
+enable the gr eatest ener gy pr oduction. T o support the po wer grid, data science methods can help pr edict
+peak po wer consumption, optimize po wer sour ces to pr oduce e xactly the right amount of po wer needed,
+and adjust po wer storage to reduce the amount of ener gy that needs to be gener ated fr om nonr enewable
+sour ces. Computer models and algorithms assist ener gy engineers in optimizing building air conditioning
+and po wer demands so that the y efficiently serve the people living, working, and playing within them.
+Although computer science has been used to support scientific disco very , the theory of kno wledge of
+computer science has historically been consider ed quite differ ent fr om that of the natur al sciences, such as
+biology , physics, and chemistry . Computer science does not study natur al objects, so to most, it would not be
+consider ed a natur al science but r ather an applied science. Unlike natur al sciences such as biology , physics,
+and chemistry , which emphasize the disco very of natur al phenomena, computer science often emphasizes
+invention orengineering .
+However, computer science is today deeply inter disciplinary and involves methods fr om acr oss science,
+mathematics, and engineering. Computer scientists design, analyze, and e valuate computational struc

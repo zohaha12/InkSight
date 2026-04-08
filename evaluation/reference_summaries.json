@@ -1,0 +1,52 @@
+[
+  {
+    "id": "producing_oss_ch1",
+    "book_id": "producing_open_source_software",
+    "chapter_number": 1,
+    "chapter_title": "Introduction",
+    "pages": "16-25",
+    "reference_summary":"This Chapter talks about open source softwarre and why it is free. It shows the history of open source and why it is huge part of modern computer infrastructure, it shows the difference between free and open source software .",
+    "written_by": "Zoha Khatoon",
+    "notes": "Named chapter with real title. 10 pages of prose — good content for summarisation. From 'Producing Open Source Software' book."
+  },
+  {
+    "id": "producing_oss_ch2",
+    "book_id": "producing_open_source_software",
+    "chapter_number": 2,
+    "chapter_title": "Getting Started",
+    "pages": "26-51",
+    "reference_summary": "This chapter is talking about how to start open book source project and it covers things like choosing license and how to announce the project for getting contributors. It tells about why the first impression of a project matters for attarcting developers.",
+    "written_by": "Zoha Khatoon",
+    "notes": "Named chapter. 26 pages. Practical software engineering content about launching an open source project."
+  },
+  {
+    "id": "comp_graphics_ch1",
+    "book_id": "computer_graphics_using_java_2d_and_3d_compress",
+    "chapter_number": 1,
+    "chapter_title": "Overview of Computer Graphics",
+    "pages": "7-46",
+    "reference_summary": "This chapter tells about basics of computer graphics and how the field changed. It covers the java programming language as the main tool used in the book and also overview of java 2d and java 3d apis.",
+    "written_by": "Zoha Khatoon",
+    "notes": "Named chapter. 40 pages. Broad conceptual overview — good variety for the test set."
+  },
+  {
+    "id": "comp_graphics_ch2",
+    "book_id": "computer_graphics_using_java_2d_and_3d_compress",
+    "chapter_number": 2,
+    "chapter_title": "2D Graphics: Basics",
+    "pages": "47-84",
+    "reference_summary": "This chapter shows the fundamentals of 2d graphics and coordinate systems. It introduces graphics 2d class in java and has code examples showing how to implement operations in java.",
+    "written_by": "Zoha Khatoon",
+    "notes": "Named chapter. 38 pages. Different topic from Ch1 — ensures variety across test set."
+  },
+  {
+    "id": "algorithms_ch2",
+    "book_id": "algorithms_and_data_structures",
+    "chapter_number": 2,
+    "chapter_title": "Programming",
+    "pages": "7-32",
+    "reference_summary": "This chapter introduce main programming concepts to study algorithms and data structures and it talks about basic structure and data types of a program and shows examples .",
+    "written_by": "Zoha Khatoon",
+    "notes": "Named chapter. 26 pages. Algorithms and data structures domain — third book in test set for variety."
+  }
+]
